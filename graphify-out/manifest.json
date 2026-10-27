@@ -1,0 +1,404 @@
+{
+  "LLM4CIAN.py": {
+    "mtime": 1793114948.5264914,
+    "seen": 1793115457.626116,
+    "ast_hash": "2af781932e785b005a7c88080cbd806b",
+    "semantic_hash": ""
+  },
+  "Ontology.py": {
+    "mtime": 1793114516.9799924,
+    "seen": 1793115457.6261194,
+    "ast_hash": "985d22dfad5bbe112f2cfa2c55be76e1",
+    "semantic_hash": ""
+  },
+  "llm4cia/__init__.py": {
+    "mtime": 1793114565.9406748,
+    "seen": 1793115457.6261208,
+    "ast_hash": "bb526f5d5262e1f7ce1da9b66aeae271",
+    "semantic_hash": ""
+  },
+  "llm4cia/agents.py": {
+    "mtime": 1793125267.8234992,
+    "seen": 1793125963.9825113,
+    "ast_hash": "55630d385d70edca0f3348b4bc10237c",
+    "semantic_hash": ""
+  },
+  "llm4cia/changes.py": {
+    "mtime": 1793125554.0116875,
+    "seen": 1793125963.9825134,
+    "ast_hash": "28505105dd8195fb8b875b2090dfcfaa",
+    "semantic_hash": ""
+  },
+  "llm4cia/config.py": {
+    "mtime": 1793125267.8220828,
+    "seen": 1793125963.982514,
+    "ast_hash": "4b326b8bc5b5b65b06fcd57fbe79a9ee",
+    "semantic_hash": ""
+  },
+  "llm4cia/evidence.py": {
+    "mtime": 1793122355.250878,
+    "seen": 1793122667.0962746,
+    "ast_hash": "1565db6277f1f78c4ca240be89ae1ce1",
+    "semantic_hash": ""
+  },
+  "llm4cia/graph.py": {
+    "mtime": 1793122430.553965,
+    "seen": 1793122667.096275,
+    "ast_hash": "ec6b05dead48cd3f2db9b95e150fec87",
+    "semantic_hash": ""
+  },
+  "llm4cia/ontology.py": {
+    "mtime": 1793132773.810202,
+    "seen": 1793132778.9541044,
+    "ast_hash": "d96641600c111663633693519df0f1a5",
+    "semantic_hash": ""
+  },
+  "llm4cia/presentation.py": {
+    "mtime": 1793114839.5187843,
+    "seen": 1793115457.6261258,
+    "ast_hash": "0755847988a4df47f4f9925135ee3eb7",
+    "semantic_hash": ""
+  },
+  "llm4cia/prompts.py": {
+    "mtime": 1793125554.0116875,
+    "seen": 1793125963.98252,
+    "ast_hash": "f040b9b7625d93a978b454eda1c9c980",
+    "semantic_hash": ""
+  },
+  "llm4cia/providers.py": {
+    "mtime": 1793122430.5529635,
+    "seen": 1793122667.0962794,
+    "ast_hash": "53485db92d69cc76c2f0d61ead94cf63",
+    "semantic_hash": ""
+  },
+  "llm4cia/query.py": {
+    "mtime": 1793118390.3036346,
+    "seen": 1793119739.814982,
+    "ast_hash": "e03b98c4e4b35fe2b7b3cffb980e5063",
+    "semantic_hash": ""
+  },
+  "llm4cia/selection.py": {
+    "mtime": 1793119678.1136818,
+    "seen": 1793119739.8149834,
+    "ast_hash": "baa71b1504fc5418aef27f9c2f30c362",
+    "semantic_hash": ""
+  },
+  "llm4cia/service.py": {
+    "mtime": 1793125554.0116875,
+    "seen": 1793125963.9825256,
+    "ast_hash": "2fc05e9901f9e97ed5ae5c66f51e689e",
+    "semantic_hash": ""
+  },
+  "llm4cia/static/app.js": {
+    "mtime": 1793123102.449842,
+    "seen": 1793123370.780473,
+    "ast_hash": "6ab59471f1455c9ec87a4fec3ba6c43c",
+    "semantic_hash": ""
+  },
+  "llm4cia/web.py": {
+    "mtime": 1793122638.0974314,
+    "seen": 1793122667.0962856,
+    "ast_hash": "9c91ceb2a15860f91941048627b71f5c",
+    "semantic_hash": ""
+  },
+  "pyproject.toml": {
+    "mtime": 1793119211.688394,
+    "seen": 1793119739.8149865,
+    "ast_hash": "a868c83aae5448724db87264a16bad1f",
+    "semantic_hash": ""
+  },
+  "scripts/run_analysis.py": {
+    "mtime": 1793119650.8414357,
+    "seen": 1793119739.814987,
+    "ast_hash": "5f90af4e9210be27b7d122a36a51b498",
+    "semantic_hash": ""
+  },
+  "tests/test_agents.py": {
+    "mtime": 1793123619.2849555,
+    "seen": 1793123649.109935,
+    "ast_hash": "f80379bd5146a628c09234974e92432f",
+    "semantic_hash": ""
+  },
+  "tests/test_changes.py": {
+    "mtime": 1793125554.0126882,
+    "seen": 1793125963.9825318,
+    "ast_hash": "134686f7456cb202a99442326a7161bd",
+    "semantic_hash": ""
+  },
+  "tests/test_config.py": {
+    "mtime": 1793122925.2760937,
+    "seen": 1793123060.8218825,
+    "ast_hash": "d547f5f2cf6cec49981ba003be878d2d",
+    "semantic_hash": ""
+  },
+  "tests/test_evidence.py": {
+    "mtime": 1793117763.9652584,
+    "seen": 1793119739.8149908,
+    "ast_hash": "c115db0ee0def2d67635a3c74a18c0c9",
+    "semantic_hash": ""
+  },
+  "tests/test_graph.py": {
+    "mtime": 1793114671.0834541,
+    "seen": 1793115457.6261349,
+    "ast_hash": "eced3e7fc96abd7ed903a64ad67425dc",
+    "semantic_hash": ""
+  },
+  "tests/test_ontology.py": {
+    "mtime": 1793117446.6451986,
+    "seen": 1793119739.8149931,
+    "ast_hash": "1f2bea22c91a968e0835a3402816c02e",
+    "semantic_hash": ""
+  },
+  "tests/test_presentation.py": {
+    "mtime": 1793115008.0726273,
+    "seen": 1793115457.626136,
+    "ast_hash": "c6489df76de1b66eb37b3229d8b66630",
+    "semantic_hash": ""
+  },
+  "tests/test_providers.py": {
+    "mtime": 1793122430.5529635,
+    "seen": 1793122667.0962975,
+    "ast_hash": "9c1698e2d2a1b9ab867ac27f371461a3",
+    "semantic_hash": ""
+  },
+  "tests/test_query.py": {
+    "mtime": 1793118390.3036346,
+    "seen": 1793119739.8149955,
+    "ast_hash": "b7be5ba8e3b1e21f8b540c645fa6aaf2",
+    "semantic_hash": ""
+  },
+  "tests/test_selection.py": {
+    "mtime": 1793119678.1146824,
+    "seen": 1793119739.8149967,
+    "ast_hash": "86427ae3dfd69bf8c1cf18b6ee9173ab",
+    "semantic_hash": ""
+  },
+  "tests/test_service.py": {
+    "mtime": 1793125554.0126882,
+    "seen": 1793125963.9825447,
+    "ast_hash": "77c2e1a5fb4b2e86761ef6a7d3ef848f",
+    "semantic_hash": ""
+  },
+  "tests/test_web.py": {
+    "mtime": 1793122855.2512531,
+    "seen": 1793123060.8218951,
+    "ast_hash": "d4c9852034b9d50cf0c4e207a05c0384",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1793125958.5413208,
+    "seen": 1793125963.9825468,
+    "ast_hash": "3d0b850e1c36ec8467fe880d9e99cb89",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1793125267.8245032,
+    "seen": 1793125963.9825475,
+    "ast_hash": "b8ee5bf41af2b7e040cc36d3bce27bd8",
+    "semantic_hash": ""
+  },
+  "docs/CODE_REVIEW.md": {
+    "mtime": 1793115961.5758207,
+    "seen": 1793116627.8312669,
+    "ast_hash": "d4ffe74f03c7c08d0f59cac0531172ed",
+    "semantic_hash": ""
+  },
+  "docs/LLM4CIA_PAPER.md": {
+    "mtime": 1793112015.699243,
+    "seen": 1793115457.6261418,
+    "ast_hash": "5925c253274865ea14303e41c8aceb03",
+    "semantic_hash": ""
+  },
+  "docs/PROJECT_CONTEXT.md": {
+    "mtime": 1793132428.9093332,
+    "seen": 1793132778.9541416,
+    "ast_hash": "15f30d12c0fc0608ffa541e8f13b9763",
+    "semantic_hash": ""
+  },
+  "llm4cia/templates/index.html": {
+    "mtime": 1793132773.810202,
+    "seen": 1793132778.9541435,
+    "ast_hash": "c034787723b3d2094c754912f90e6baf",
+    "semantic_hash": ""
+  },
+  "LLM4CIA.pdf": {
+    "mtime": 1793111382.6950033,
+    "seen": 1793115457.6261435,
+    "ast_hash": "9286ace4e320422ee5d5aeeeb5d8fe91",
+    "semantic_hash": ""
+  },
+  "docs/paper-assets/figure-1-system-components.png": {
+    "mtime": 1793112028.5494206,
+    "seen": 1793115457.6261442,
+    "ast_hash": "20b7fb781b6ba5617b98bb9573d8d74d",
+    "semantic_hash": ""
+  },
+  "docs/paper-assets/figure-2-user-interface.png": {
+    "mtime": 1793112028.60022,
+    "seen": 1793115457.6261451,
+    "ast_hash": "7efb385e44e69596402b82e5644ff823",
+    "semantic_hash": ""
+  },
+  "docs/paper-assets/figure-3-vera-plant.png": {
+    "mtime": 1793112028.6466873,
+    "seen": 1793115457.6261458,
+    "ast_hash": "f681f51d19917a3f0a331893396b9ea3",
+    "semantic_hash": ""
+  },
+  "docs/paper-assets/figure-4-vera-pid.png": {
+    "mtime": 1793112028.6846888,
+    "seen": 1793115457.6261463,
+    "ast_hash": "f0003f21a8f6647abc0fb060cf782466",
+    "semantic_hash": ""
+  },
+  "llm4cia/scope.py": {
+    "mtime": 1793119678.1136818,
+    "seen": 1793119739.814983,
+    "ast_hash": "72201b214267ae1a15f343358d330e28",
+    "semantic_hash": ""
+  },
+  "tests/test_end_to_end.py": {
+    "mtime": 1793123102.4488423,
+    "seen": 1793123370.7804813,
+    "ast_hash": "548e3a86a1504d049ae395a952fbec8b",
+    "semantic_hash": ""
+  },
+  "tests/test_scope.py": {
+    "mtime": 1793119678.1146824,
+    "seen": 1793119739.8149962,
+    "ast_hash": "e709176e8589edde6f0af2a2f9aa1dcf",
+    "semantic_hash": ""
+  },
+  "docs/IMPLEMENTATION_ALIGNMENT.md": {
+    "mtime": 1793125382.0136576,
+    "seen": 1793125963.982549,
+    "ast_hash": "6c1c9d2a0404c02e8c8c2c8073631a80",
+    "semantic_hash": ""
+  },
+  "llm4cia/graph_worker.py": {
+    "mtime": 1793119317.1071103,
+    "seen": 1793119739.814978,
+    "ast_hash": "9200c671669b9e248acda66ae3dc0781",
+    "semantic_hash": ""
+  },
+  "tests/test_graph_bounded.py": {
+    "mtime": 1793119317.1071103,
+    "seen": 1793119739.8149924,
+    "ast_hash": "64b27763f8a95271ef8513a5e7b8a15c",
+    "semantic_hash": ""
+  },
+  "docs/verification-assets/live-summary.json": {
+    "mtime": 1793126082.5202243,
+    "seen": 1793132778.9540942,
+    "ast_hash": "f5901c072517eb8110280cd4941d2229",
+    "semantic_hash": ""
+  },
+  "docs/VERIFICATION.md": {
+    "mtime": 1793125958.5413208,
+    "seen": 1793125963.9825513,
+    "ast_hash": "5a61bfeb5239afcb2234e7ac9d1af5b8",
+    "semantic_hash": ""
+  },
+  "docs/verification-assets/live-ui.png": {
+    "mtime": 1793119920.4939487,
+    "seen": 1793120138.1731553,
+    "ast_hash": "35c9adb1fa73e7dc9d35f8f4b200187c",
+    "semantic_hash": ""
+  },
+  "llm4cia/cache.py": {
+    "mtime": 1793122925.2730901,
+    "seen": 1793123060.8218617,
+    "ast_hash": "652e09a1fc334167cddaa7068e6f4538",
+    "semantic_hash": ""
+  },
+  "llm4cia/context.py": {
+    "mtime": 1793125188.0470262,
+    "seen": 1793125963.9825146,
+    "ast_hash": "a3c9218ce8f530d484371359b2a2e1a2",
+    "semantic_hash": ""
+  },
+  "llm4cia/retrieval.py": {
+    "mtime": 1793124213.038512,
+    "seen": 1793125963.9825222,
+    "ast_hash": "e2ea8a46bbf76312dacaed98d957bdfc",
+    "semantic_hash": ""
+  },
+  "llm4cia/usage.py": {
+    "mtime": 1793125267.8220828,
+    "seen": 1793125963.982527,
+    "ast_hash": "e398a1a057b14b4567d714fe0709453f",
+    "semantic_hash": ""
+  },
+  "tests/test_cache.py": {
+    "mtime": 1793122925.2740943,
+    "seen": 1793123060.8218808,
+    "ast_hash": "5c75405f61842db705b604b4f7e57d23",
+    "semantic_hash": ""
+  },
+  "tests/test_context.py": {
+    "mtime": 1793125187.63461,
+    "seen": 1793125963.9825335,
+    "ast_hash": "2a42120379206c3a1079b486109bec1e",
+    "semantic_hash": ""
+  },
+  "tests/test_prompts.py": {
+    "mtime": 1793132773.811199,
+    "seen": 1793132778.9541276,
+    "ast_hash": "c3bfa436c8a0b409b07b54acef6f5429",
+    "semantic_hash": ""
+  },
+  "tests/test_retrieval.py": {
+    "mtime": 1793124272.607351,
+    "seen": 1793125963.9825413,
+    "ast_hash": "3ffd48fbdb4b6feffa9aa5f167d72c3b",
+    "semantic_hash": ""
+  },
+  "tests/test_usage.py": {
+    "mtime": 1793123010.2957225,
+    "seen": 1793123060.8218944,
+    "ast_hash": "f8ebf93fe10d4b698c7a4eb7f3ae5ec9",
+    "semantic_hash": ""
+  },
+  "llm4cia/schema.py": {
+    "mtime": 1793123016.1080105,
+    "seen": 1793123060.821873,
+    "ast_hash": "02ef926a269308cac2c39edb56e6f9b7",
+    "semantic_hash": ""
+  },
+  "docs/verification-assets/cost-profile.json": {
+    "mtime": 1793125695.2447987,
+    "seen": 1793125963.9825082,
+    "ast_hash": "c02123a26a71d31f73280660ea77c233",
+    "semantic_hash": ""
+  },
+  "tests/test_schema.py": {
+    "mtime": 1793123096.3864157,
+    "seen": 1793123370.7804892,
+    "ast_hash": "c1a46865e512171d5b79e65ba8c66451",
+    "semantic_hash": ""
+  },
+  "docs/verification-assets/cost-live-summary.json": {
+    "mtime": 1793126081.8808787,
+    "seen": 1793132778.9540908,
+    "ast_hash": "913e5f268b021eaa8a935e76f27cd0d7",
+    "semantic_hash": ""
+  },
+  "docs/verification-assets/cost-live-cache-ui.png": {
+    "mtime": 1793125823.8156438,
+    "seen": 1793125963.9825573,
+    "ast_hash": "46af833634a8b2ba4bd055d438344ae9",
+    "semantic_hash": ""
+  },
+  "docs/verification-assets/cost-live-fresh-ui.png": {
+    "mtime": 1793125727.1494448,
+    "seen": 1793125963.982558,
+    "ast_hash": "c6fbef463ac26d45de908f1a2828985b",
+    "semantic_hash": ""
+  },
+  "docs/PAPER_REVISION_PLAN.md": {
+    "mtime": 1793132449.9333265,
+    "seen": 1793132778.9541407,
+    "ast_hash": "b7596e7d8d6c19f9b04ad5e3b44b089c",
+    "semantic_hash": ""
+  }
+}
