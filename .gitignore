@@ -1,0 +1,18 @@
+# Local secrets and environments
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Temporary document extraction and local tooling caches
+tmp/
+.coverage
+htmlcov/
+coverage.xml
+.pytest_cache/
+*.egg-info/
+build/
+dist/
