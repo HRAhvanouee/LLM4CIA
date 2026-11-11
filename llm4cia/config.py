@@ -14,16 +14,16 @@ from dotenv import dotenv_values
 
 
 KICONNECT_MODELS = (
-    "ki.inferenz.nrw-mistralai-mistral-small-4-119b-2603",
-    "e5-mistral-7b-instruct",
+    "mistralai-mistral-small-4-119b-2603",
+    "qwen-qwen3-8-27b",
     "openai-gpt-oss-120b",
-    "gpt-5.5-2026-04-24",
-    "gpt-5.4-mini-2026-03-17",
-    "gpt-5.4-nano-2026-03-17",
-    "gpt-5.3-codex-2026-02-24",
-    "gpt-5.2-2025-12-11",
+    "e5-mistral-7b-instruct",
+    "text-embedding-3-small",
+    "qwen-qwen3-embedding-8b",
+    "its-sl-ai-gpt-6-luna",
+    "its-sl-ai-gpt-6-sol",
 )
-KICONNECT_DEFAULT_MODEL = "gpt-5.5-2026-04-24"
+KICONNECT_DEFAULT_MODEL = "its-sl-ai-gpt-6-sol"
 # Configurable rather than inferred from an account's /models response.
 OPENAI_MODELS = ("gpt-6-sol", "gpt-5.5", "gpt-5.4-mini")
 OPENAI_DEFAULT_MODEL = "gpt-6-sol"
