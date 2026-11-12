@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LLM4CIA | Industrial Knowledge Interface</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+
+<body>
+<div class="shell">
+
+<header class="header">
+    <div class="brand">
+        <div class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none">
+                <path d="M5 7.5 12 4l7 3.5-7 3.5-7-3.5Z" stroke="#38a6ff" stroke-width="1.5"/>
+                <path d="M5 12l7 3.5 7-3.5M5 16.5l7 3.5 7-3.5" stroke="#27c3a2" stroke-width="1.5"/>
+                <circle cx="12" cy="7.5" r="1.5" fill="#eaf2f6"/>
+            </svg>
+        </div>
+        <div>
+            <div class="brand-title">LLM4CIA</div>
+            <div class="brand-sub">Industrial Knowledge Graph-Driven Change Impact Analysis</div>
+        </div>
+    </div>
+    <div class="header-right">
+        <a class="github-header-link" href="https://github.com/HRAhvanouee/LLM4CIA" target="_blank" rel="noopener noreferrer" aria-label="LLM4CIA GitHub Repository" title="LLM4CIA GitHub Repository">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.13c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.95.1-.74.4-1.25.73-1.54-2.56-.29-5.26-1.28-5.26-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.47.11-3.06 0 0 .96-.31 3.15 1.18a10.94 10.94 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.77.11 3.06.73.81 1.18 1.84 1.18 3.1 0 4.42-2.71 5.4-5.28 5.68.41.35.78 1.04.78 2.1v3.11c0 .3.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+            </svg>
+        </a>
+    </div>
+</header>
+
+<main class="workspace">
+
+    <section class="column">
+
+<article class="card model-card">
+            <div class="card-head">
+                <div class="card-title-wrap">
+                    <div class="card-title">
+                        <span class="card-number" aria-label="AI inference engine">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+            <rect x="5" y="5" width="14" height="14" rx="4" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M9 3v2M12 3v2M15 3v2M9 19v2M12 19v2M15 19v2M3 9h2M3 12h2M3 15h2M19 9h2M19 12h2M19 15h2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="12" cy="12" r="1.4" fill="currentColor"/>
+        </svg>
+    </span>
+                        <span>AI Inference Engine</span>
+                    </div>
+                </div>
+                <span class="card-tag">Model Selection</span>
+            </div>
+            <div class="card-body">
+                <label class="field-label" for="provider">Provider</label>
+                <select id="provider" class="model-select provider-select">
+                    {% for provider_name, provider in providers.items() %}
+                    <option value="{{ provider_name }}" {% if provider_name == default_provider %}selected{% endif %}>{{ provider.label }}</option>
+                    {% endfor %}
+                </select>
+                <label class="field-label" for="model">Model</label>
+                <div class="model-row">
+                    <select id="model" class="model-select">
+                        {% for model in models %}
+                        <option value="{{ model }}" {% if model == default_model %}selected{% endif %}>{{ model }}</option>
+                        {% endfor %}
+                    </select>
+                    <button class="action-btn" onclick="selectModel()">Apply</button>
+                </div>
+
+
+                <div class="model-health" aria-live="polite">
+                    <div class="model-health-main">
+                        <div class="model-health-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="5.5" rx="7" ry="3" stroke="currentColor" stroke-width="1.5"/><path d="M5 5.5v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6M5 11.5v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6" stroke="currentColor" stroke-width="1.5"/></svg>
+                        </div>
+                        <div class="model-health-copy">
+                            <div class="model-health-title"><span id="graphdbDot" class="graphdb-dot"></span><span>GraphDB</span></div>
+                            <div id="graphdbEndpoint" class="model-health-sub">Checking repository connection…</div>
+                        </div>
+                    </div>
+                    <div class="model-health-actions">
+                        <span id="graphdbStatus" class="graphdb-status checking"><span class="graphdb-status-dot"></span> Checking</span>
+                        <button id="graphdbRefresh" class="graphdb-refresh" onclick="checkGraphDB()" aria-label="Refresh GraphDB status" title="Refresh GraphDB status"><svg viewBox="0 0 24 24" fill="none"><path d="M20 11a8 8 0 0 0-14.9-4M4 5v4h4M4 13a8 8 0 0 0 14.9 4M20 19v-4h-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    </div>
+                </div>
+                <div class="model-status-row" aria-live="polite">
+                    <div class="model-status-main">
+                        <div class="model-status-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none"><rect x="5" y="5" width="14" height="14" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M9 3v2M12 3v2M15 3v2M9 19v2M12 19v2M15 19v2M3 9h2M3 12h2M3 15h2M19 9h2M19 12h2M19 15h2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+                        </div>
+                        <div class="model-status-copy">
+                            <div class="model-status-title"><span class="model-status-dot"></span><span>AI Model</span></div>
+                            <div id="modelEndpoint" class="model-status-sub">Checking selected model connectivity…</div>
+                        </div>
+                    </div>
+                    <div class="model-status-actions">
+                        <span id="modelStatus" class="model-status checking"><span class="model-status-dot"></span> Checking</span>
+                        <button id="modelRefresh" class="model-refresh" onclick="checkModel()" aria-label="Refresh AI model status" title="Refresh AI model status"><svg viewBox="0 0 24 24" fill="none"><path d="M20 11a8 8 0 0 0-14.9-4M4 5v4h4M4 13a8 8 0 0 0 14.9 4M20 19v-4h-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+<article class="card request-card">
+            <div class="card-head">
+                <div class="card-title-wrap">
+                    <div class="card-title">
+                        <span class="card-number" aria-label="USER REQUEST">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+            <path d="M5 6.5h14A2.5 2.5 0 0 1 21.5 9v6a2.5 2.5 0 0 1-2.5 2.5H11l-5 3v-3.2A2.5 2.5 0 0 1 3.5 15V9A2.5 2.5 0 0 1 5 6.5Z" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M7 10h10M7 13h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+    </span>
+                        <span>USER Request</span>
+                    </div>
+                </div>
+                <span class="card-tag">Operator Input</span>
+            </div>
+            <div class="card-body request-body">
+                <div class="prompt-hint">
+                    Describe which analysis you want to perform on the knowledge graph.
+                    LLM4CIA converts the request into executable SPARQL and sends it to GraphDB.
+                </div>
+                <textarea id="userRequest" class="prompt-area" maxlength="20000" aria-label="Analysis request"
+                    placeholder="Example:
+Show all assets that will be considered for changes.
+
+You can also ask:
+• Find all affected tanks, if the considered changes will be performed.
+• Which parameters of tanks will be affected, if the considered changes will be performed?
+• Show how tank properties would change after the selected changes."></textarea>
+                <div class="change-selection">
+                    <label class="field-label" for="changeNumbers">Change records (optional)</label>
+                    <input id="changeNumbers" class="change-input" type="text" inputmode="numeric" placeholder="1, 3" autocomplete="off" aria-describedby="changeHint">
+                    <div id="changeHint" class="prompt-hint">Use unique change record numbers, or describe the changes in your request.</div>
+                    <details class="list-selection">
+                        <summary>Change list URI (optional)</summary>
+                        <label class="field-label" for="changeListUri">Use this when the graph contains multiple change lists</label>
+                        <input id="changeListUri" class="change-input" type="text" maxlength="2048" placeholder="urn:example:change-list" autocomplete="off">
+                    </details>
+                    <button id="changeCatalogButton" class="catalog-button" type="button">List available changes</button>
+                    <pre id="changeCatalog" class="change-catalog" aria-live="polite" hidden></pre>
+                </div>
+                <div class="prompt-footer">
+                    <div class="shortcut"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> to execute</div>
+                    <button id="insertButton" class="run-btn" onclick="generateQuery()">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                            <path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Generate &amp; Execute
+                    </button>
+                </div>
+            </div>
+        </article>
+
+    </section>
+
+    <section class="column">
+
+<article class="card query-card">
+            <div class="card-head">
+                <div class="card-title-wrap">
+                    <div class="card-title">
+                        <span class="card-number" aria-label="Generated SPARQL">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+            <path d="M9 5 4 12l5 7M15 5l5 7-5 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="m13 4-2 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+    </span>
+                        <span>Generated SPARQL</span>
+                    </div>
+                </div>
+                <span class="card-tag">AI Output</span>
+            </div>
+            <div class="query-picker">
+                <label class="field-label" for="queryPacket">Evidence query</label>
+                <select id="queryPacket" class="query-packet-select" disabled>
+                    <option value="">No executable query</option>
+                </select>
+            </div>
+            <div class="code-wrap">
+                <textarea id="sparql" class="code-area" readonly
+                    placeholder="# Generated SPARQL query will appear here"></textarea>
+                <button id="copyQueryButton" class="copy-btn" onclick="copyQuery()" disabled>Copy Query</button>
+            </div>
+        </article>
+
+<article class="card results-card">
+            <div class="card-head">
+                <div class="card-title-wrap">
+                    <div class="card-title">
+                        <span class="card-number" aria-label="Change impact analysis">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M12 7v5l3.2 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M5 5 3.5 3.5M19 5l1.5-1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+    </span>
+                        <span>Change Impact Analysis</span>
+                    </div>
+                </div>
+                <span id="resultState" class="card-tag">Awaiting Query</span>
+            </div>
+            <div class="result-toolbar">
+                <span>GraphDB Result Stream</span>
+                <span id="resultCount" class="result-count">0 RECORDS</span>
+            </div>
+            <div id="impact" class="results-body">
+                <div class="placeholder">
+                    <div>
+                        <div class="placeholder-icon">
+                            <svg width="44" height="44" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="8" stroke="#55707f" stroke-width="1.2"/>
+                                <path d="M12 8v4l2.5 2" stroke="#55707f" stroke-width="1.2"/>
+                            </svg>
+                        </div>
+                        <strong>ANALYSIS READY</strong>
+                        <span>Enter an operational request to start a knowledge-graph analysis.</span>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+    </section>
+</main>
+
+</div>
+
+<div id="loading" class="loading">
+    <div class="loading-card">
+        <div class="loader-row">
+            <div class="spinner"></div>
+            <span>RUNNING KNOWLEDGE-GRAPH ANALYSIS</span>
+        </div>
+        <div class="loading-sub">AI → SPARQL → GRAPHDB → RESULTS</div>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script id="llm4cia-config" type="application/json">{{ ui_config|tojson }}</script>
+<script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>

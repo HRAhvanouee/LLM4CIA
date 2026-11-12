@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm4cia"
+version = "0.1.0"
+description = "Evidence-grounded engineering change impact analysis"
+requires-python = ">=3.11"
+dependencies = [
+  "Flask>=3.1,<4",
+  "langchain>=1.2,<2",
+  "langchain-openai>=1.1,<2",
+  "SPARQLWrapper>=2,<3",
+  "rdflib>=7.1,<8",
+  "pyoxigraph>=0.5.13,<0.6",
+  "python-dotenv>=1.1,<2",
+  "requests>=2.32,<3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "pytest-cov>=6,<8"]
+
+[tool.setuptools.packages.find]
+include = ["llm4cia*"]
+
+[tool.setuptools.package-data]
+llm4cia = ["templates/*.html", "static/*.css", "static/*.js"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["integration: tests using the checked-in RDF fixtures", "live: explicit opt-in live model tests"]
+
+[tool.coverage.run]
+source = ["llm4cia"]
+branch = true
+omit = ["llm4cia/ontology.py", "llm4cia/prompts.py"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
