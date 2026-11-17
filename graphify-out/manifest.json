@@ -18,33 +18,33 @@
     "semantic_hash": ""
   },
   "llm4cia/agents.py": {
-    "mtime": 1793125267.8234992,
-    "seen": 1793125963.9825113,
-    "ast_hash": "55630d385d70edca0f3348b4bc10237c",
+    "mtime": 1794932750.3706002,
+    "seen": 1794932816.1794012,
+    "ast_hash": "f078b01f3ecfa7a403632ea3b87a5ca9",
     "semantic_hash": ""
   },
   "llm4cia/changes.py": {
-    "mtime": 1793125554.0116875,
-    "seen": 1793125963.9825134,
-    "ast_hash": "28505105dd8195fb8b875b2090dfcfaa",
+    "mtime": 1794930691.5549898,
+    "seen": 1794931092.5385835,
+    "ast_hash": "92d783a4491c27c1dd9ebf3fa1527cb6",
     "semantic_hash": ""
   },
   "llm4cia/config.py": {
-    "mtime": 1793125267.8220828,
-    "seen": 1793125963.982514,
-    "ast_hash": "4b326b8bc5b5b65b06fcd57fbe79a9ee",
+    "mtime": 1794929354.3839865,
+    "seen": 1794931092.5385842,
+    "ast_hash": "fb403867b249b42a9178bb7ff2c9003e",
     "semantic_hash": ""
   },
   "llm4cia/evidence.py": {
-    "mtime": 1793122355.250878,
-    "seen": 1793122667.0962746,
-    "ast_hash": "1565db6277f1f78c4ca240be89ae1ce1",
+    "mtime": 1794932339.3135245,
+    "seen": 1794932478.9836152,
+    "ast_hash": "7abd346451a3ef888fe5af73d53b8c46",
     "semantic_hash": ""
   },
   "llm4cia/graph.py": {
-    "mtime": 1793122430.553965,
-    "seen": 1793122667.096275,
-    "ast_hash": "ec6b05dead48cd3f2db9b95e150fec87",
+    "mtime": 1794930691.6615639,
+    "seen": 1794931092.5385869,
+    "ast_hash": "412247a5d30628635515485f1c58177d",
     "semantic_hash": ""
   },
   "llm4cia/ontology.py": {
@@ -84,9 +84,9 @@
     "semantic_hash": ""
   },
   "llm4cia/service.py": {
-    "mtime": 1793125554.0116875,
-    "seen": 1793125963.9825256,
-    "ast_hash": "2fc05e9901f9e97ed5ae5c66f51e689e",
+    "mtime": 1794932297.37162,
+    "seen": 1794932478.9836252,
+    "ast_hash": "c024497b00c56626d6df345e4e28b7e5",
     "semantic_hash": ""
   },
   "llm4cia/static/app.js": {
@@ -114,9 +114,9 @@
     "semantic_hash": ""
   },
   "tests/test_agents.py": {
-    "mtime": 1793123619.2849555,
-    "seen": 1793123649.109935,
-    "ast_hash": "f80379bd5146a628c09234974e92432f",
+    "mtime": 1794932750.479721,
+    "seen": 1794932816.1794221,
+    "ast_hash": "92630b48936cc3d98b391b817d078297",
     "semantic_hash": ""
   },
   "tests/test_changes.py": {
@@ -132,9 +132,9 @@
     "semantic_hash": ""
   },
   "tests/test_evidence.py": {
-    "mtime": 1793117763.9652584,
-    "seen": 1793119739.8149908,
-    "ast_hash": "c115db0ee0def2d67635a3c74a18c0c9",
+    "mtime": 1794932369.0214386,
+    "seen": 1794932478.983638,
+    "ast_hash": "1ccb28fbff8a4f3f02f2804a748fac01",
     "semantic_hash": ""
   },
   "tests/test_graph.py": {
@@ -186,15 +186,15 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1793125958.5413208,
-    "seen": 1793125963.9825468,
-    "ast_hash": "3d0b850e1c36ec8467fe880d9e99cb89",
+    "mtime": 1794935184.7524357,
+    "seen": 1794939878.4412305,
+    "ast_hash": "401fdcd1ee91b3e4fde3279b9df853db",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1793125267.8245032,
-    "seen": 1793125963.9825475,
-    "ast_hash": "b8ee5bf41af2b7e040cc36d3bce27bd8",
+    "mtime": 1794931428.1143475,
+    "seen": 1794932478.983652,
+    "ast_hash": "219d134f23a8a3c8c9087ce3740d691c",
     "semantic_hash": ""
   },
   "docs/CODE_REVIEW.md": {
@@ -210,9 +210,9 @@
     "semantic_hash": ""
   },
   "docs/PROJECT_CONTEXT.md": {
-    "mtime": 1793132428.9093332,
-    "seen": 1793132778.9541416,
-    "ast_hash": "15f30d12c0fc0608ffa541e8f13b9763",
+    "mtime": 1794935184.8569093,
+    "seen": 1794939878.4412358,
+    "ast_hash": "599de1d4b3edca2ecd97839a7aba904a",
     "semantic_hash": ""
   },
   "llm4cia/templates/index.html": {
@@ -312,9 +312,9 @@
     "semantic_hash": ""
   },
   "llm4cia/context.py": {
-    "mtime": 1793125188.0470262,
-    "seen": 1793125963.9825146,
-    "ast_hash": "a3c9218ce8f530d484371359b2a2e1a2",
+    "mtime": 1794930504.5748136,
+    "seen": 1794931092.5385852,
+    "ast_hash": "2b312b3ab763740c3f1ce9ba0b4721aa",
     "semantic_hash": ""
   },
   "llm4cia/retrieval.py": {
@@ -336,9 +336,9 @@
     "semantic_hash": ""
   },
   "tests/test_context.py": {
-    "mtime": 1793125187.63461,
-    "seen": 1793125963.9825335,
-    "ast_hash": "2a42120379206c3a1079b486109bec1e",
+    "mtime": 1794930504.6998167,
+    "seen": 1794931092.538606,
+    "ast_hash": "cfc5f385df0b124d57a8b4dd0438778b",
     "semantic_hash": ""
   },
   "tests/test_prompts.py": {
@@ -399,6 +399,132 @@
     "mtime": 1793132449.9333265,
     "seen": 1793132778.9541407,
     "ast_hash": "b7596e7d8d6c19f9b04ad5e3b44b089c",
+    "semantic_hash": ""
+  },
+  "evaluation/development-source-review.json": {
+    "mtime": 1794930791.301943,
+    "seen": 1794931092.538577,
+    "ast_hash": "18c57bc2f7eb779f31b1f2504b30212e",
+    "semantic_hash": ""
+  },
+  "evaluation/scenarios.json": {
+    "mtime": 1794929758.426219,
+    "seen": 1794931092.5385785,
+    "ast_hash": "ae61cf3848de95b8b7860db3cd75ae03",
+    "semantic_hash": ""
+  },
+  "llm4cia/aas_vocab.py": {
+    "mtime": 1794929867.566075,
+    "seen": 1794931092.5385804,
+    "ast_hash": "3d9765876989e13e74ac180e1d704810",
+    "semantic_hash": ""
+  },
+  "scripts/evaluate_scenarios.py": {
+    "mtime": 1794931229.3268256,
+    "seen": 1794931410.0996351,
+    "ast_hash": "9ee3e2be02a3b36db8a1a0711aa1f639",
+    "semantic_hash": ""
+  },
+  "scripts/evaluation_budget.py": {
+    "mtime": 1794931157.0167954,
+    "seen": 1794931410.0996363,
+    "ast_hash": "fb7aebdcb5cdc426dc1006ab8ce7eede",
+    "semantic_hash": ""
+  },
+  "tests/test_evaluation.py": {
+    "mtime": 1794931229.4593883,
+    "seen": 1794931410.099643,
+    "ast_hash": "2bb9770eff7e5fb75060b296c170d033",
+    "semantic_hash": ""
+  },
+  "tests/test_scenario_compatibility.py": {
+    "mtime": 1794932750.6092954,
+    "seen": 1794932816.1794355,
+    "ast_hash": "4fa890f13cc0911ff325b43acfd2706b",
+    "semantic_hash": ""
+  },
+  "evaluation/PROTOCOL.md": {
+    "mtime": 1794932943.502231,
+    "seen": 1794939878.4412372,
+    "ast_hash": "3a069626a35a998cf41ecb2933f50775",
+    "semantic_hash": ""
+  },
+  "evaluation/offline-results.json": {
+    "mtime": 1794935536.257678,
+    "seen": 1794939878.4411838,
+    "ast_hash": "5360d876338f7d572fc3e621cff4ccec",
+    "semantic_hash": ""
+  },
+  "evaluation/RESULTS.md": {
+    "mtime": 1794935168.8850641,
+    "seen": 1794939878.4412389,
+    "ast_hash": "3c9ea2137025fbf5bd3665bcb5bb191a",
+    "semantic_hash": ""
+  },
+  "evaluation/online-results.json": {
+    "mtime": 1794935536.2638052,
+    "seen": 1794939878.4411845,
+    "ast_hash": "7a4ea55583e0621a62ab358c28ef3311",
+    "semantic_hash": ""
+  },
+  "evaluation/context-size-comparison.json": {
+    "mtime": 1794935107.2591214,
+    "seen": 1794939878.441177,
+    "ast_hash": "4cf0306abbd62f4e19d51791b4ef92e5",
+    "semantic_hash": ""
+  },
+  "evaluation/development-grounding-review.json": {
+    "mtime": 1794933687.1262038,
+    "seen": 1794939878.441178,
+    "ast_hash": "b4a4ab399ab29eb13aab247a66a4192e",
+    "semantic_hash": ""
+  },
+  "evaluation/final-freeze.json": {
+    "mtime": 1794933723.9410496,
+    "seen": 1794939878.44118,
+    "ast_hash": "e6ebafb20b643c435b88e195c6f7f16f",
+    "semantic_hash": ""
+  },
+  "evaluation/final-grounding-review.json": {
+    "mtime": 1794934310.0686421,
+    "seen": 1794939878.4411807,
+    "ast_hash": "bc88816ce26f3e8eeac2601abfe62f35",
+    "semantic_hash": ""
+  },
+  "evaluation/final-results.json": {
+    "mtime": 1794935536.267807,
+    "seen": 1794939878.4411812,
+    "ast_hash": "cec6db78a2bd42af5ea59967cf48bd8c",
+    "semantic_hash": ""
+  },
+  "evaluation/genericity-review.json": {
+    "mtime": 1794934916.1700125,
+    "seen": 1794939878.4411821,
+    "ast_hash": "42afa774ab39bf4ecf7227ed4dcea096",
+    "semantic_hash": ""
+  },
+  "evaluation/holdout-source-review.json": {
+    "mtime": 1794934397.6858833,
+    "seen": 1794939878.4411826,
+    "ast_hash": "78ec6c13b8abdb918495e9e36035313a",
+    "semantic_hash": ""
+  },
+  "evaluation/request-costs.json": {
+    "mtime": 1794935058.9251344,
+    "seen": 1794939878.4411852,
+    "ast_hash": "a1fc89cd9c874d4bdb1727facf372cda",
+    "semantic_hash": ""
+  },
+  "evaluation/workbook-review.json": {
+    "mtime": 1794933410.5515888,
+    "seen": 1794939878.4411876,
+    "ast_hash": "435bde01e1b5d230abdc59daa8085aef",
+    "semantic_hash": ""
+  },
+  "evaluation/REPORT_FA.md": {
+    "mtime": 1794935441.9079268,
+    "seen": 1794939878.441238,
+    "ast_hash": "843227fdb0fbf613f648c3dea647853e",
     "semantic_hash": ""
   }
 }

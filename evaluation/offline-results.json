@@ -1,0 +1,1107 @@
+{
+  "schema_version": 1,
+  "reported_date": "2026-11-17",
+  "report_scope": "Completed offline development checks only; canonical CLI preflight and online/final outcomes are not included.",
+  "branch": "codex/scenario-evaluation",
+  "source_commit": "fa8ed4612449c770a93780c3cac40a5fd742dc34",
+  "split": {
+    "development_count": 40,
+    "holdout_count": 8,
+    "holdout_ids": [
+      "EC14",
+      "EC19",
+      "EC28",
+      "EC32",
+      "EC34",
+      "EC39",
+      "EC44",
+      "EC47"
+    ],
+    "holdout_semantic_contents_opened_for_this_report": false,
+    "holdout_inference_status": "pending"
+  },
+  "fingerprints": {
+    "manifest_file_sha256": "6246e4abb4bc874d1bfdff74e2bfeeb81bded62395a64054aeeb1518f0eaf1b2",
+    "workbook_file_sha256_from_frozen_metadata": "5362917dcad23d31b982659d419f7ceacf5b2f8d4e1da3dff3aa91ea395c5bee",
+    "baseline_aml_file_sha256_from_review_metadata": "cba72824d57cee76ab7b32c5fc15fb08f21fbd2f78426da9ecd39255cc183f74",
+    "input_reports": [
+      {
+        "path": "tmp/evaluation-dev-compatibility.json",
+        "sha256": "2e7c7881c8d2c949f6bfa9e7c976ac6605476d78daf4afe7880ec87fc233ab21"
+      },
+      {
+        "path": "evaluation/development-source-review.json",
+        "sha256": "1282f6370db83e451ac7f8e242cec12b38db2235d185c29c4fe354e826602e2a"
+      },
+      {
+        "path": "tmp/evaluation-dev-retrieval-profile.json",
+        "sha256": "5e368c61d1b8a01c98274d09c7593b2ba5e47cddacd666dc83c1b0415f4e01fe"
+      }
+    ],
+    "retrieval_profile_code_hash_map_sha256": "f0df38c12e83d40404e3cd205e9cba95259bdf4a40ec49550622a1b781af97c9",
+    "retrieval_profile_script_sha256": "76f0edcbf3ecf551c80f6a5d4b16a8fee3cf9f5a8654e15070c5a08401ca3fde"
+  },
+  "compatibility": {
+    "model_calls": 0,
+    "development_cases": 40,
+    "readable_cases": 40,
+    "records": 57,
+    "explicit_numbered_scope_valid_cases": 40,
+    "reversed_selection_exact_cases": 40,
+    "intrinsic_required_state_satisfied_cases": 29,
+    "intrinsic_required_state_gap_cases": 11,
+    "initial_discovery_sweep_seconds": 350.739,
+    "final_affected_case_recheck_seconds": 48.4,
+    "final_affected_case_recheck_ids": [
+      "EC01",
+      "EC11",
+      "EC27"
+    ],
+    "implementation_frozen_during_initial_sweep": false,
+    "implementation_limit": "Initial discovery sweep ran across development revisions. Affected cases EC01, EC11 and EC27 were rechecked after the generic operation/vocabulary fixes; per-case source hashes are present for those reruns. This is not a frozen model-quality benchmark."
+  },
+  "source_review": {
+    "authoritative_path": "evaluation/development-source-review.json",
+    "supersedes_earlier_temporary_audit_classification": true,
+    "supersession_note": "Use this final review, including its EC45 warning classification.",
+    "aggregate": {
+      "development_cases_reviewed": 40,
+      "cases_with_confirmed_source_conflicts": 10,
+      "source_conflict_case_ids": [
+        "EC06",
+        "EC13",
+        "EC15",
+        "EC16",
+        "EC17",
+        "EC18",
+        "EC20",
+        "EC21",
+        "EC23",
+        "EC24"
+      ],
+      "source_conflict_fact_count": 13,
+      "cases_with_source_warnings": 16,
+      "source_warning_case_ids": [
+        "EC07",
+        "EC10",
+        "EC11",
+        "EC12",
+        "EC13",
+        "EC15",
+        "EC16",
+        "EC17",
+        "EC18",
+        "EC20",
+        "EC21",
+        "EC22",
+        "EC23",
+        "EC24",
+        "EC36",
+        "EC45"
+      ],
+      "cases_without_detected_conflicts_or_warnings": 23,
+      "development_ids_without_detected_conflicts_or_warnings": [
+        "EC01",
+        "EC02",
+        "EC03",
+        "EC04",
+        "EC05",
+        "EC08",
+        "EC09",
+        "EC25",
+        "EC26",
+        "EC27",
+        "EC29",
+        "EC30",
+        "EC31",
+        "EC33",
+        "EC35",
+        "EC37",
+        "EC38",
+        "EC40",
+        "EC41",
+        "EC42",
+        "EC43",
+        "EC46",
+        "EC48"
+      ],
+      "workbook_target_vs_rdf_uuid_conflict_case_count": 10,
+      "rdf_target_vs_current_state_name_disagreement_case_count": 8,
+      "warning_kind_counts": {
+        "future_post_target_reference_absent": 5,
+        "state_reference_unresolved_or_ambiguous": 5,
+        "target_reference_absent": 3,
+        "operation_required_state_values_absent": 6,
+        "rdf_target_and_current_state_names_disagree": 10,
+        "creation_description_with_put_and_missing_prior_state": 1,
+        "attribute_preservation_wording_ambiguous": 1
+      }
+    },
+    "counts_overlap": "A case can have both conflicts and warnings; 23 have neither detected.",
+    "engineering_expected_impacts_present": false,
+    "eligibility_limit": "Empty conflict and warning arrays mean no issue detected by this structural source review, not expert engineering correctness, completeness, or an impact answer key."
+  },
+  "retrieval_profile": {
+    "selection_policy": "Intrinsic AAS requirements satisfied AND no source-review conflicts/warnings; 21 of 40 development cases. Holdout excluded.",
+    "model_calls": 0,
+    "elapsed_seconds": 203.823,
+    "summary": {
+      "profiled_cases": 21,
+      "prepared_tasks": 105,
+      "successful_prepared_tasks": 105,
+      "all_codec_roundtrips_exact": true,
+      "truncated_packets": 0,
+      "initial_guard_fit_count": 18,
+      "initial_guard_failure_ids": [
+        "EC09",
+        "EC41",
+        "EC43"
+      ],
+      "under_10000_initial_character_headroom_ids": [
+        "EC42"
+      ],
+      "all_case_code_hashes_identical": true,
+      "code_changed_during_case_ids": [],
+      "model_calls": 0,
+      "benchmark_initial_guard": 500000,
+      "benchmark_initial_guard_fit_count": 21,
+      "benchmark_review_planning_fit_count": 21,
+      "minimum_benchmark_review_planning_headroom_characters": 125322,
+      "default_review_planning_failure_ids": [
+        "EC09",
+        "EC41",
+        "EC42",
+        "EC43"
+      ]
+    },
+    "limits": {
+      "character_measurement": "Actual initial AgentTeam.analyze text captured without invoking a model, plus actual IMPACT_AGENT_PROMPT content; uses message_characters. Tool schemas, transport formatting and hidden provider context are excluded, as in the application guard. No token/dollar estimate.",
+      "final_review": "Derived review base uses the exact current summarize prompt template with empty impact JSON. A 32000-character impact JSON allowance is a planning estimate for 8000 output tokens, not a guaranteed token-to-character bound. Actual review guard and USD10 transport reservations still apply.",
+      "benchmark_configuration": "Benchmark explicitly uses500000 max_input_characters; application default remains300000. All named evidence rows are retained. Profiles didnot invoke model inference."
+    },
+    "evidence_semantics": "Named typed RDF bindings, row identities, literal values and exact URI reconstruction are preserved; no evidence facts are dropped by namespace compaction.",
+    "cost_limit": "Character fit is not a token count or a measured dollar saving."
+  },
+  "software_regression": {
+    "provenance": "Completed execution results reported by the primary agent.",
+    "full_offline_run": {
+      "passed": 627,
+      "elapsed_seconds": 158.78,
+      "llm4cia_coverage_percent_rounded": 94
+    },
+    "final_harness_run_after_cohort_identity_fix": {
+      "passed": 19,
+      "elapsed_seconds": 3.15
+    },
+    "unique_tests_across_these_runs": 628,
+    "not_a_single_628_test_full_run": true,
+    "final_post_source_identifier_fix": {
+      "passed": 649,
+      "elapsed_seconds": 160.37,
+      "core_combined_branch_coverage_percent_rounded": 94,
+      "statements": 2532,
+      "branches": 1022,
+      "command": ".venv/Scripts/python.exe -m pytest --basetemp=tmp/pytest --cov=llm4cia --cov-report=term-missing"
+    }
+  },
+  "budget_contract": {
+    "model": "gpt-6-sol",
+    "maximum_total_live_usd": "10.00",
+    "offline_report_model_calls": 0,
+    "ledger_path": "tmp/scenario-evaluation/budget.json",
+    "pricing_checked_date": "2026-11-17",
+    "reservation_rates_usd_per_million": {
+      "short_input_highest_cache_write": "2.50",
+      "long_input_highest_cache_write": "5.00",
+      "short_output": "10.00",
+      "long_output": "15.00"
+    },
+    "regional_margin_percent": 10,
+    "charge_measure": "conservative token-cost upper bound, not an invoice",
+    "counting_endpoint": "https://api.openai.com/v1/responses/input_tokens",
+    "sources": [
+      "https://developers.openai.com/api/docs/models/gpt-6-sol",
+      "https://developers.openai.com/api/docs/guides/token-counting",
+      "https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens"
+    ]
+  },
+  "cases": [
+    {
+      "id": "EC01",
+      "readable": true,
+      "records": 1,
+      "explicit_numbered_scope_valid": true,
+      "reversed_selection_exact": true,
+      "intrinsic_required_state_satisfied": true,
+      "confirmed_source_conflicts": 0,
+      "source_warnings": 0,
+      "strict_retrieval_profiled": true,
+      "prepared_queries": 5,
+      "prepared_retrieval_complete": true,
+      "codec_roundtrip_exact": true,
+      "truncated_packets": 0,
+      "initial_fits_default_300000": true,
+      "initial_fits_benchmark_500000": true
+    },
+    {
+      "id": "EC02",
+      "readable": true,
+      "records": 1,
+      "explicit_numbered_scope_valid": true,
+      "reversed_selection_exact": true,
+      "intrinsic_required_state_satisfied": true,
+      "confirmed_source_conflicts": 0,
+      "source_warnings": 0,
+      "strict_retrieval_profiled": true,
+      "prepared_queries": 5,
+      "prepared_retrieval_complete": true,
+      "codec_roundtrip_exact": true,
+      "truncated_packets": 0,
+      "initial_fits_default_300000": true,
+      "initial_fits_benchmark_500000": true
+    },
+    {
+      "id": "EC03",
+      "readable": true,
+      "records": 1,
+      "explicit_numbered_scope_valid": true,
+      "reversed_selection_exact": true,
+      "intrinsic_required_state_satisfied": true,
+      "confirmed_source_conflicts": 0,
+      "source_warnings": 0,
+      "strict_retrieval_profiled": true,
+      "prepared_queries": 5,
+      "prepared_retrieval_complete": true,
+      "codec_roundtrip_exact": true,
+      "truncated_packets": 0,
+      "initial_fits_default_300000": true,
+      "initial_fits_benchmark_500000": true
+    },
+    {
+      "id": "EC04",
+      "readable": true,
+      "records": 1,
+      "explicit_numbered_scope_valid": true,
+      "reversed_selection_exact": true,
+      "intrinsic_required_state_satisfied": true,
+      "confirmed_source_conflicts": 0,
+      "source_warnings": 0,
+      "strict_retrieval_profiled": true,
+      "prepared_queries": 5,
+      "prepared_retrieval_complete": true,
+      "codec_roundtrip_exact": true,
+      "truncated_packets": 0,
+      "initial_fits_default_300000": true,
+      "initial_fits_benchmark_500000": true
+    },
+    {
+      "id": "EC05",
+      "readable": true,
+      "records": 1,
+      "explicit_numbered_scope_valid": true,
+      "reversed_selection_exact": true,
+      "intrinsic_required_state_satisfied": true,
+      "confirmed_source_conflicts": 0,
+      "source_warnings": 0,
+      "strict_retrieval_profiled": true,
+      "prepared_queries": 5,
+      "prepared_retrieval_complete": true,
+      "codec_roundtrip_exact": true,
+      "truncated_packets": 0,
+      "initial_fits_default_300000": true,
+      "initial_fits_benchmark_500000": true
+    },
+    {
+      "id": "EC06",
+      "readable": true,
+      "records": 1,
+      "explicit_numbered_scope_valid": true,
+      "reversed_selection_exact": true,
+      "intrinsic_required_state_satisfied": true,
+      "confirmed_source_conflicts": 1,
+      "source_warnings": 0,
+      "strict_retrieval_profiled": false
+    },
+    {
+      "id": "EC07",
+      "readable": true,
+      "records": 1,
+      "explicit_numbered_scope_valid": true,
+      "reversed_selection_exact": true,
+      "intrinsic_required_state_satisfied": false,
+      "confirmed_source_conflicts": 0,
+      "source_warnings": 1,
+      "strict_retrieval_profiled": false
+    },
+    {
+      "id": "EC08",
+      "readable": true,
+      "records": 1,
+      "explicit_numbered_scope_valid": true,
+      "reversed_selection_exact": true,
+      "intrinsic_required_state_satisfied": true,
+      "confirmed_source_conflicts": 0,
+      "source_warnings": 0,
+      "strict_retrieval_profiled": true,
+      "prepared_queries": 5,
+      "prepared_retrieval_complete": true,
+      "codec_roundtrip_exact": true,
+      "truncated_packets": 0,
+      "initial_fits_default_300000": true,
+      "initial_fits_benchmark_500000": true
+    },
+    {
+      "id": "EC09",
+      "readable": true,
+      "records": 2,
+      "explicit_numbered_scope_valid": true,
+      "reversed_selection_exact": true,
+      "intrinsic_required_state_satisfied": true,
+      "confirmed_source_conflicts": 0,
+      "source_warnings": 0,
+      "strict_retrieval_profiled": true,
+      "prepared_queries": 5,
+      "prepared_retrieval_complete": true,
+      "codec_roundtrip_exact": true,
+      "truncated_packets": 0,
+      "initial_fits_default_300000": false,
+      "initial_fits_benchmark_500000": true
+    },
+    {
+      "id": "EC10",
+      "readable": true,
+      "records": 2,
+      "explicit_numbered_scope_valid": true,
+      "reversed_selection_exact": true,
+      "intrinsic_required_state_satisfied": false,
+      "confirmed_source_conflicts": 0,
+      "source_warnings": 2,
+      "strict_retrieval_profiled": false
+    },
+    {
+      "id": "EC11",
+      "readable": true,
+      "records": 5,
+      "explicit_numbered_scope_valid": true,
+      "reversed_selection_exact": true,
+      "intrinsic_required_state_satisfied": true,
+      "confirmed_source_conflicts": 0,
+      "source_warnings": 1,
+      "strict_retrieval_profiled": false
+    },
+    {
+      "id": "EC12",
+      "readable": true,
+      "records": 2,
+      "explicit_numbered_scope_valid": true,
+      "reversed_selection_exact": true,
+      "intrinsic_required_state_satisfied": false,
+      "confirmed_source_conflicts": 0,
+      "source_warnings": 1,
+      "strict_retrieval_profiled": false
+    },
+    {
+      "id": "EC13",
+      "readable": true,
+      "records": 1,
+      "explicit_numbered_scope_valid": true,
+      "reversed_selection_exact": true,
+      "intrinsic_required_state_satisfied": false,
+      "confirmed_source_conflicts": 1,
+      "source_warnings": 4,
+      "strict_retrieval_profiled": false
+    },
+    {
+      "id": "EC15",
+      "readable": true,
+      "records": 1,
+      "explicit_numbered_scope_valid": true,
+      "reversed_selection_exact": true,
+      "intrinsic_required_state_satisfied": false,
+      "confirmed_source_conflicts": 1,
+      "source_warnings": 3,
+      "strict_retrieval_profiled": false
+    },
+    {
+      "id": "EC16",
+      "readable": true,
+      "records": 1,
+      "explicit_numbered_scope_valid": true,
+      "reversed_selection_exact": true,
+      "intrinsic_required_state_satisfied": false,
+      "confirmed_source_conflicts": 1,
+      "source_warnings": 3,
+      "strict_retrieval_profiled": false
+    },
+    {
+      "id": "EC17",
+      "readable": true,
+      "records": 1,
+      "explicit_numbered_scope_valid": true,
+      "reversed_selection_exact": true,
+      "intrinsic_required_state_satisfied": true,
+      "confirmed_source_conflicts": 2,
+      "source_warnings": 1,
+      "strict_retrieval_profiled": false
+    },
+    {
+      "id": "EC18",
+      "readable": true,
+      "records": 1,
+      "explicit_numbered_scope_valid": true,
+      "reversed_selection_exact": true,
+      "intrinsic_required_state_satisfied": true,
+      "confirmed_source_conflicts": 1,
+      "source_warnings": 1,
+      "strict_retrieval_profiled": false
+    },
+    {
+      "id": "EC20",
+      "readable": true,
+      "records": 1,
+      "explicit_numbered_scope_valid": true,
+      "reversed_selection_exact": true,
+      "intrinsic_required_state_satisfied": false,
+      "confirmed_source_conflicts": 1,
+      "source_warnings": 1,
+      "strict_retrieval_profiled": false
+    },
+    {
+      "id": "EC21",
+      "readable": true,
+      "records": 2,
+      "explicit_numbered_scope_valid": true,
+      "reversed_selection_exact": true,
+      "intrinsic_required_state_satisfied": true,
+      "confirmed_source_conflicts": 2,
+      "source_warnings": 2,
+      "strict_retrieval_profiled": false
+    },
+    {
+      "id": "EC22",
+      "readable": true,
+      "records": 2,
+      "explicit_numbered_scope_valid": true,
+      "reversed_selection_exact": true,
+      "intrinsic_required_state_satisfied": false,
+      "confirmed_source_conflicts": 0,
+      "source_warnings": 2,
+      "strict_retrieval_profiled": false
+    },
+    {
+      "id": "EC23",
+      "readable": true,
+      "records": 1,
+      "explicit_numbered_scope_valid": true,
+      "reversed_selection_exact": true,
+      "intrinsic_required_state_satisfied": true,
+      "confirmed_source_conflicts": 1,
+      "source_warnings": 1,
+      "strict_retrieval_profiled": false
+    },
+    {
+      "id": "EC24",
+      "readable": true,
+      "records": 2,
+      "explicit_numbered_scope_valid": true,
+      "reversed_selection_exact": true,
+      "intrinsic_required_state_satisfied": true,
+      "confirmed_source_conflicts": 2,
+      "source_warnings": 2,
+      "strict_retrieval_profiled": false
+    },
+    {
+      "id": "EC25",
+      "readable": true,
+      "records": 1,
+      "explicit_numbered_scope_valid": true,
+      "reversed_selection_exact": true,
+      "intrinsic_required_state_satisfied": true,
+      "confirmed_source_conflicts": 0,
+      "source_warnings": 0,
+      "strict_retrieval_profiled": true,
+      "prepared_queries": 5,
+      "prepared_retrieval_complete": true,
+      "codec_roundtrip_exact": true,
+      "truncated_packets": 0,
+      "initial_fits_default_300000": true,
+      "initial_fits_benchmark_500000": true
+    },
+    {
+      "id": "EC26",
+      "readable": true,
+      "records": 1,
+      "explicit_numbered_scope_valid": true,
+      "reversed_selection_exact": true,
+      "intrinsic_required_state_satisfied": true,
+      "confirmed_source_conflicts": 0,
+      "source_warnings": 0,
+      "strict_retrieval_profiled": true,
+      "prepared_queries": 5,
+      "prepared_retrieval_complete": true,
+      "codec_roundtrip_exact": true,
+      "truncated_packets": 0,
+      "initial_fits_default_300000": true,
+      "initial_fits_benchmark_500000": true
+    },
+    {
+      "id": "EC27",
+      "readable": true,
+      "records": 1,
+      "explicit_numbered_scope_valid": true,
+      "reversed_selection_exact": true,
+      "intrinsic_required_state_satisfied": true,
+      "confirmed_source_conflicts": 0,
+      "source_warnings": 0,
+      "strict_retrieval_profiled": true,
+      "prepared_queries": 5,
+      "prepared_retrieval_complete": true,
+      "codec_roundtrip_exact": true,
+      "truncated_packets": 0,
+      "initial_fits_default_300000": true,
+      "initial_fits_benchmark_500000": true
+    },
+    {
+      "id": "EC29",
+      "readable": true,
+      "records": 1,
+      "explicit_numbered_scope_valid": true,
+      "reversed_selection_exact": true,
+      "intrinsic_required_state_satisfied": true,
+      "confirmed_source_conflicts": 0,
+      "source_warnings": 0,
+      "strict_retrieval_profiled": true,
+      "prepared_queries": 5,
+      "prepared_retrieval_complete": true,
+      "codec_roundtrip_exact": true,
+      "truncated_packets": 0,
+      "initial_fits_default_300000": true,
+      "initial_fits_benchmark_500000": true
+    },
+    {
+      "id": "EC30",
+      "readable": true,
+      "records": 1,
+      "explicit_numbered_scope_valid": true,
+      "reversed_selection_exact": true,
+      "intrinsic_required_state_satisfied": true,
+      "confirmed_source_conflicts": 0,
+      "source_warnings": 0,
+      "strict_retrieval_profiled": true,
+      "prepared_queries": 5,
+      "prepared_retrieval_complete": true,
+      "codec_roundtrip_exact": true,
+      "truncated_packets": 0,
+      "initial_fits_default_300000": true,
+      "initial_fits_benchmark_500000": true
+    },
+    {
+      "id": "EC31",
+      "readable": true,
+      "records": 1,
+      "explicit_numbered_scope_valid": true,
+      "reversed_selection_exact": true,
+      "intrinsic_required_state_satisfied": true,
+      "confirmed_source_conflicts": 0,
+      "source_warnings": 0,
+      "strict_retrieval_profiled": true,
+      "prepared_queries": 5,
+      "prepared_retrieval_complete": true,
+      "codec_roundtrip_exact": true,
+      "truncated_packets": 0,
+      "initial_fits_default_300000": true,
+      "initial_fits_benchmark_500000": true
+    },
+    {
+      "id": "EC33",
+      "readable": true,
+      "records": 2,
+      "explicit_numbered_scope_valid": true,
+      "reversed_selection_exact": true,
+      "intrinsic_required_state_satisfied": false,
+      "confirmed_source_conflicts": 0,
+      "source_warnings": 0,
+      "strict_retrieval_profiled": false
+    },
+    {
+      "id": "EC35",
+      "readable": true,
+      "records": 2,
+      "explicit_numbered_scope_valid": true,
+      "reversed_selection_exact": true,
+      "intrinsic_required_state_satisfied": false,
+      "confirmed_source_conflicts": 0,
+      "source_warnings": 0,
+      "strict_retrieval_profiled": false
+    },
+    {
+      "id": "EC36",
+      "readable": true,
+      "records": 2,
+      "explicit_numbered_scope_valid": true,
+      "reversed_selection_exact": true,
+      "intrinsic_required_state_satisfied": false,
+      "confirmed_source_conflicts": 0,
+      "source_warnings": 5,
+      "strict_retrieval_profiled": false
+    },
+    {
+      "id": "EC37",
+      "readable": true,
+      "records": 1,
+      "explicit_numbered_scope_valid": true,
+      "reversed_selection_exact": true,
+      "intrinsic_required_state_satisfied": true,
+      "confirmed_source_conflicts": 0,
+      "source_warnings": 0,
+      "strict_retrieval_profiled": true,
+      "prepared_queries": 5,
+      "prepared_retrieval_complete": true,
+      "codec_roundtrip_exact": true,
+      "truncated_packets": 0,
+      "initial_fits_default_300000": true,
+      "initial_fits_benchmark_500000": true
+    },
+    {
+      "id": "EC38",
+      "readable": true,
+      "records": 1,
+      "explicit_numbered_scope_valid": true,
+      "reversed_selection_exact": true,
+      "intrinsic_required_state_satisfied": true,
+      "confirmed_source_conflicts": 0,
+      "source_warnings": 0,
+      "strict_retrieval_profiled": true,
+      "prepared_queries": 5,
+      "prepared_retrieval_complete": true,
+      "codec_roundtrip_exact": true,
+      "truncated_packets": 0,
+      "initial_fits_default_300000": true,
+      "initial_fits_benchmark_500000": true
+    },
+    {
+      "id": "EC40",
+      "readable": true,
+      "records": 1,
+      "explicit_numbered_scope_valid": true,
+      "reversed_selection_exact": true,
+      "intrinsic_required_state_satisfied": true,
+      "confirmed_source_conflicts": 0,
+      "source_warnings": 0,
+      "strict_retrieval_profiled": true,
+      "prepared_queries": 5,
+      "prepared_retrieval_complete": true,
+      "codec_roundtrip_exact": true,
+      "truncated_packets": 0,
+      "initial_fits_default_300000": true,
+      "initial_fits_benchmark_500000": true
+    },
+    {
+      "id": "EC41",
+      "readable": true,
+      "records": 2,
+      "explicit_numbered_scope_valid": true,
+      "reversed_selection_exact": true,
+      "intrinsic_required_state_satisfied": true,
+      "confirmed_source_conflicts": 0,
+      "source_warnings": 0,
+      "strict_retrieval_profiled": true,
+      "prepared_queries": 5,
+      "prepared_retrieval_complete": true,
+      "codec_roundtrip_exact": true,
+      "truncated_packets": 0,
+      "initial_fits_default_300000": false,
+      "initial_fits_benchmark_500000": true
+    },
+    {
+      "id": "EC42",
+      "readable": true,
+      "records": 2,
+      "explicit_numbered_scope_valid": true,
+      "reversed_selection_exact": true,
+      "intrinsic_required_state_satisfied": true,
+      "confirmed_source_conflicts": 0,
+      "source_warnings": 0,
+      "strict_retrieval_profiled": true,
+      "prepared_queries": 5,
+      "prepared_retrieval_complete": true,
+      "codec_roundtrip_exact": true,
+      "truncated_packets": 0,
+      "initial_fits_default_300000": true,
+      "initial_fits_benchmark_500000": true
+    },
+    {
+      "id": "EC43",
+      "readable": true,
+      "records": 2,
+      "explicit_numbered_scope_valid": true,
+      "reversed_selection_exact": true,
+      "intrinsic_required_state_satisfied": true,
+      "confirmed_source_conflicts": 0,
+      "source_warnings": 0,
+      "strict_retrieval_profiled": true,
+      "prepared_queries": 5,
+      "prepared_retrieval_complete": true,
+      "codec_roundtrip_exact": true,
+      "truncated_packets": 0,
+      "initial_fits_default_300000": false,
+      "initial_fits_benchmark_500000": true
+    },
+    {
+      "id": "EC45",
+      "readable": true,
+      "records": 1,
+      "explicit_numbered_scope_valid": true,
+      "reversed_selection_exact": true,
+      "intrinsic_required_state_satisfied": true,
+      "confirmed_source_conflicts": 0,
+      "source_warnings": 1,
+      "strict_retrieval_profiled": false
+    },
+    {
+      "id": "EC46",
+      "readable": true,
+      "records": 2,
+      "explicit_numbered_scope_valid": true,
+      "reversed_selection_exact": true,
+      "intrinsic_required_state_satisfied": true,
+      "confirmed_source_conflicts": 0,
+      "source_warnings": 0,
+      "strict_retrieval_profiled": true,
+      "prepared_queries": 5,
+      "prepared_retrieval_complete": true,
+      "codec_roundtrip_exact": true,
+      "truncated_packets": 0,
+      "initial_fits_default_300000": true,
+      "initial_fits_benchmark_500000": true
+    },
+    {
+      "id": "EC48",
+      "readable": true,
+      "records": 1,
+      "explicit_numbered_scope_valid": true,
+      "reversed_selection_exact": true,
+      "intrinsic_required_state_satisfied": true,
+      "confirmed_source_conflicts": 0,
+      "source_warnings": 0,
+      "strict_retrieval_profiled": true,
+      "prepared_queries": 5,
+      "prepared_retrieval_complete": true,
+      "codec_roundtrip_exact": true,
+      "truncated_packets": 0,
+      "initial_fits_default_300000": true,
+      "initial_fits_benchmark_500000": true
+    }
+  ],
+  "canonical_cli_preflight": {
+    "stage": "preflight",
+    "split": "development",
+    "case_count": 40,
+    "run_identity": "49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b",
+    "configuration": {
+      "allow_source_incomplete": false,
+      "analysis_cache_size": 0,
+      "analysis_cache_ttl": 900.0,
+      "default_provider": "openai",
+      "graphdb_endpoint": "http://localhost:7200/repositories/test",
+      "graphdb_timeout": 15.0,
+      "input_token_counting": "provider_exact_fail_closed",
+      "llm_retries": 0,
+      "llm_timeout": 120.0,
+      "max_agent_steps": 12,
+      "max_cia_iterations": 3,
+      "max_input_characters": 500000,
+      "max_model_calls": 4,
+      "max_output_tokens": 8000,
+      "max_query_attempts": 3,
+      "max_repeat_missing_task": 2,
+      "max_result_rows": 50,
+      "max_stagnation_rounds": 2,
+      "max_total_input_tokens": 3000000,
+      "max_total_output_tokens": 200000,
+      "model": "gpt-6-sol",
+      "provider": "openai",
+      "provider_endpoint": "https://api.openai.com/v1",
+      "request_protocol": "workbook",
+      "skolemize_blank_nodes": null,
+      "standard_retrieval": true,
+      "usd_cap": "10.000000000"
+    },
+    "statuses": {
+      "preflight_passed": 23,
+      "source_conflict": 10,
+      "source_incomplete": 7
+    },
+    "new_model_calls": 0,
+    "new_input_tokens": 0,
+    "new_output_tokens": 0,
+    "stop_reason": null,
+    "summary_sha256": "ef0501ec98f9d97a8f2f19d8c528dc34fe571894f2de0326994dbff1592340f1",
+    "raw_summary": "tmp/scenario-evaluation/preflight-summary.json",
+    "cases": [
+      {
+        "id": "EC01",
+        "status": "preflight_passed",
+        "source_validation": "passed",
+        "result_path": "tmp\\scenario-evaluation\\49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b\\preflight\\EC01\\result.json"
+      },
+      {
+        "id": "EC02",
+        "status": "preflight_passed",
+        "source_validation": "passed",
+        "result_path": "tmp\\scenario-evaluation\\49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b\\preflight\\EC02\\result.json"
+      },
+      {
+        "id": "EC03",
+        "status": "preflight_passed",
+        "source_validation": "passed",
+        "result_path": "tmp\\scenario-evaluation\\49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b\\preflight\\EC03\\result.json"
+      },
+      {
+        "id": "EC04",
+        "status": "preflight_passed",
+        "source_validation": "passed",
+        "result_path": "tmp\\scenario-evaluation\\49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b\\preflight\\EC04\\result.json"
+      },
+      {
+        "id": "EC05",
+        "status": "preflight_passed",
+        "source_validation": "passed",
+        "result_path": "tmp\\scenario-evaluation\\49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b\\preflight\\EC05\\result.json"
+      },
+      {
+        "id": "EC06",
+        "status": "source_conflict",
+        "source_validation": "conflict",
+        "result_path": "tmp\\scenario-evaluation\\49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b\\preflight\\EC06\\result.json"
+      },
+      {
+        "id": "EC07",
+        "status": "source_incomplete",
+        "source_validation": "incomplete",
+        "result_path": "tmp\\scenario-evaluation\\49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b\\preflight\\EC07\\result.json"
+      },
+      {
+        "id": "EC08",
+        "status": "preflight_passed",
+        "source_validation": "passed",
+        "result_path": "tmp\\scenario-evaluation\\49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b\\preflight\\EC08\\result.json"
+      },
+      {
+        "id": "EC09",
+        "status": "preflight_passed",
+        "source_validation": "passed",
+        "result_path": "tmp\\scenario-evaluation\\49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b\\preflight\\EC09\\result.json"
+      },
+      {
+        "id": "EC10",
+        "status": "source_incomplete",
+        "source_validation": "incomplete",
+        "result_path": "tmp\\scenario-evaluation\\49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b\\preflight\\EC10\\result.json"
+      },
+      {
+        "id": "EC11",
+        "status": "preflight_passed",
+        "source_validation": "passed",
+        "result_path": "tmp\\scenario-evaluation\\49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b\\preflight\\EC11\\result.json"
+      },
+      {
+        "id": "EC12",
+        "status": "source_incomplete",
+        "source_validation": "incomplete",
+        "result_path": "tmp\\scenario-evaluation\\49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b\\preflight\\EC12\\result.json"
+      },
+      {
+        "id": "EC13",
+        "status": "source_conflict",
+        "source_validation": "conflict",
+        "result_path": "tmp\\scenario-evaluation\\49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b\\preflight\\EC13\\result.json"
+      },
+      {
+        "id": "EC15",
+        "status": "source_conflict",
+        "source_validation": "conflict",
+        "result_path": "tmp\\scenario-evaluation\\49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b\\preflight\\EC15\\result.json"
+      },
+      {
+        "id": "EC16",
+        "status": "source_conflict",
+        "source_validation": "conflict",
+        "result_path": "tmp\\scenario-evaluation\\49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b\\preflight\\EC16\\result.json"
+      },
+      {
+        "id": "EC17",
+        "status": "source_conflict",
+        "source_validation": "conflict",
+        "result_path": "tmp\\scenario-evaluation\\49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b\\preflight\\EC17\\result.json"
+      },
+      {
+        "id": "EC18",
+        "status": "source_conflict",
+        "source_validation": "conflict",
+        "result_path": "tmp\\scenario-evaluation\\49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b\\preflight\\EC18\\result.json"
+      },
+      {
+        "id": "EC20",
+        "status": "source_conflict",
+        "source_validation": "conflict",
+        "result_path": "tmp\\scenario-evaluation\\49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b\\preflight\\EC20\\result.json"
+      },
+      {
+        "id": "EC21",
+        "status": "source_conflict",
+        "source_validation": "conflict",
+        "result_path": "tmp\\scenario-evaluation\\49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b\\preflight\\EC21\\result.json"
+      },
+      {
+        "id": "EC22",
+        "status": "source_incomplete",
+        "source_validation": "incomplete",
+        "result_path": "tmp\\scenario-evaluation\\49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b\\preflight\\EC22\\result.json"
+      },
+      {
+        "id": "EC23",
+        "status": "source_conflict",
+        "source_validation": "conflict",
+        "result_path": "tmp\\scenario-evaluation\\49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b\\preflight\\EC23\\result.json"
+      },
+      {
+        "id": "EC24",
+        "status": "source_conflict",
+        "source_validation": "conflict",
+        "result_path": "tmp\\scenario-evaluation\\49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b\\preflight\\EC24\\result.json"
+      },
+      {
+        "id": "EC25",
+        "status": "preflight_passed",
+        "source_validation": "passed",
+        "result_path": "tmp\\scenario-evaluation\\49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b\\preflight\\EC25\\result.json"
+      },
+      {
+        "id": "EC26",
+        "status": "preflight_passed",
+        "source_validation": "passed",
+        "result_path": "tmp\\scenario-evaluation\\49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b\\preflight\\EC26\\result.json"
+      },
+      {
+        "id": "EC27",
+        "status": "preflight_passed",
+        "source_validation": "passed",
+        "result_path": "tmp\\scenario-evaluation\\49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b\\preflight\\EC27\\result.json"
+      },
+      {
+        "id": "EC29",
+        "status": "preflight_passed",
+        "source_validation": "passed",
+        "result_path": "tmp\\scenario-evaluation\\49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b\\preflight\\EC29\\result.json"
+      },
+      {
+        "id": "EC30",
+        "status": "preflight_passed",
+        "source_validation": "passed",
+        "result_path": "tmp\\scenario-evaluation\\49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b\\preflight\\EC30\\result.json"
+      },
+      {
+        "id": "EC31",
+        "status": "preflight_passed",
+        "source_validation": "passed",
+        "result_path": "tmp\\scenario-evaluation\\49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b\\preflight\\EC31\\result.json"
+      },
+      {
+        "id": "EC33",
+        "status": "source_incomplete",
+        "source_validation": "incomplete",
+        "result_path": "tmp\\scenario-evaluation\\49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b\\preflight\\EC33\\result.json"
+      },
+      {
+        "id": "EC35",
+        "status": "source_incomplete",
+        "source_validation": "incomplete",
+        "result_path": "tmp\\scenario-evaluation\\49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b\\preflight\\EC35\\result.json"
+      },
+      {
+        "id": "EC36",
+        "status": "source_incomplete",
+        "source_validation": "incomplete",
+        "result_path": "tmp\\scenario-evaluation\\49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b\\preflight\\EC36\\result.json"
+      },
+      {
+        "id": "EC37",
+        "status": "preflight_passed",
+        "source_validation": "passed",
+        "result_path": "tmp\\scenario-evaluation\\49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b\\preflight\\EC37\\result.json"
+      },
+      {
+        "id": "EC38",
+        "status": "preflight_passed",
+        "source_validation": "passed",
+        "result_path": "tmp\\scenario-evaluation\\49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b\\preflight\\EC38\\result.json"
+      },
+      {
+        "id": "EC40",
+        "status": "preflight_passed",
+        "source_validation": "passed",
+        "result_path": "tmp\\scenario-evaluation\\49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b\\preflight\\EC40\\result.json"
+      },
+      {
+        "id": "EC41",
+        "status": "preflight_passed",
+        "source_validation": "passed",
+        "result_path": "tmp\\scenario-evaluation\\49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b\\preflight\\EC41\\result.json"
+      },
+      {
+        "id": "EC42",
+        "status": "preflight_passed",
+        "source_validation": "passed",
+        "result_path": "tmp\\scenario-evaluation\\49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b\\preflight\\EC42\\result.json"
+      },
+      {
+        "id": "EC43",
+        "status": "preflight_passed",
+        "source_validation": "passed",
+        "result_path": "tmp\\scenario-evaluation\\49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b\\preflight\\EC43\\result.json"
+      },
+      {
+        "id": "EC45",
+        "status": "preflight_passed",
+        "source_validation": "passed",
+        "result_path": "tmp\\scenario-evaluation\\49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b\\preflight\\EC45\\result.json"
+      },
+      {
+        "id": "EC46",
+        "status": "preflight_passed",
+        "source_validation": "passed",
+        "result_path": "tmp\\scenario-evaluation\\49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b\\preflight\\EC46\\result.json"
+      },
+      {
+        "id": "EC48",
+        "status": "preflight_passed",
+        "source_validation": "passed",
+        "result_path": "tmp\\scenario-evaluation\\49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b\\preflight\\EC48\\result.json"
+      }
+    ]
+  },
+  "paired_context_comparison": {
+    "path": "evaluation/context-size-comparison.json",
+    "sha256": "b512a3b983fb890e1743bf6ee12bd6f403f63da48d9c5fb454a29707e8e1a4a8",
+    "before_characters": 279406,
+    "after_characters": 184826,
+    "evidence_rows": 566,
+    "round_trip_exact": true,
+    "provider_requests": 0
+  },
+  "checkpoint_pending_when_first_written": {
+    "canonical_40_case_cli_preflight": "Not included in this report; completion unverified at this reporting checkpoint.",
+    "live_development": "pending",
+    "frozen_final_eight": "pending",
+    "engineering_impact_precision_recall": "unavailable_without_independent_expert_reference_annotations"
+  },
+  "completed_followups": {
+    "canonical_40_case_cli_preflight": "completed;23 ready,10 conflict,7 incomplete;see canonical_cli_preflight",
+    "live_development": "completed;8 post-fix grounded analyses;see online-results.json",
+    "frozen_final_eight": "completed once;3 complete,1 inference-incomplete,4 preflight-stopped;see final-results.json"
+  },
+  "unmeasured_metrics": {
+    "engineering_impact_accuracy_precision_recall": "Unavailable without independent expert reference annotations."
+  }
+}

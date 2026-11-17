@@ -1,0 +1,1427 @@
+{
+  "schema_version": 1,
+  "source_commit": "fa8ed4612449c770a93780c3cac40a5fd742dc34",
+  "manifest_sha256": "6246e4abb4bc874d1bfdff74e2bfeeb81bded62395a64054aeeb1518f0eaf1b2",
+  "workbook_sha256": "5362917dcad23d31b982659d419f7ceacf5b2f8d4e1da3dff3aa91ea395c5bee",
+  "baseline_aml_sha256": "cba72824d57cee76ab7b32c5fc15fb08f21fbd2f78426da9ecd39255cc183f74",
+  "scope": "Development cases only. No holdout RDF, requests or outputs read.",
+  "review_basis": "Independent parsing of unmodified RDF plus exact development workbook input descriptions. Explicit ordered UUID keys are checked against actual AML namespace UUID subjects and their hasName literals. Requested named assets in target-conflict entries each match exactly one AML subject. State identifiers are resolved only by exact Identifiable/id. No labels repair or replace an identity.",
+  "expected_engineering_impacts_present": false,
+  "eligibility_limit": "Empty conflict and warning arrays mean no issue detected by this structural source review, not expert engineering correctness, completeness, or an impact answer key.",
+  "aggregate": {
+    "development_cases_reviewed": 40,
+    "cases_with_confirmed_source_conflicts": 10,
+    "source_conflict_case_ids": [
+      "EC06",
+      "EC13",
+      "EC15",
+      "EC16",
+      "EC17",
+      "EC18",
+      "EC20",
+      "EC21",
+      "EC23",
+      "EC24"
+    ],
+    "source_conflict_fact_count": 13,
+    "cases_with_source_warnings": 16,
+    "source_warning_case_ids": [
+      "EC07",
+      "EC10",
+      "EC11",
+      "EC12",
+      "EC13",
+      "EC15",
+      "EC16",
+      "EC17",
+      "EC18",
+      "EC20",
+      "EC21",
+      "EC22",
+      "EC23",
+      "EC24",
+      "EC36",
+      "EC45"
+    ],
+    "cases_without_detected_conflicts_or_warnings": 23,
+    "development_ids_without_detected_conflicts_or_warnings": [
+      "EC01",
+      "EC02",
+      "EC03",
+      "EC04",
+      "EC05",
+      "EC08",
+      "EC09",
+      "EC25",
+      "EC26",
+      "EC27",
+      "EC29",
+      "EC30",
+      "EC31",
+      "EC33",
+      "EC35",
+      "EC37",
+      "EC38",
+      "EC40",
+      "EC41",
+      "EC42",
+      "EC43",
+      "EC46",
+      "EC48"
+    ],
+    "workbook_target_vs_rdf_uuid_conflict_case_count": 10,
+    "rdf_target_vs_current_state_name_disagreement_case_count": 8,
+    "warning_kind_counts": {
+      "future_post_target_reference_absent": 5,
+      "state_reference_unresolved_or_ambiguous": 5,
+      "target_reference_absent": 3,
+      "operation_required_state_values_absent": 6,
+      "rdf_target_and_current_state_names_disagree": 10,
+      "creation_description_with_put_and_missing_prior_state": 1,
+      "attribute_preservation_wording_ambiguous": 1
+    }
+  },
+  "cases": [
+    {
+      "id": "EC01",
+      "source_path": "RDF-based EC Senarios/EC01.ttl",
+      "source_sha256": "d63b2c10f967ae6bbd6420cfd2cf684d950923e83787e05fd3f6f4125d89c5d8",
+      "workbook_row": 2,
+      "source_conflicts": [],
+      "source_warnings": []
+    },
+    {
+      "id": "EC02",
+      "source_path": "RDF-based EC Senarios/EC02.ttl",
+      "source_sha256": "55dbb1f1e3fe32133798a71a82725b8200f93e69caa713899aabd70d27058f82",
+      "workbook_row": 3,
+      "source_conflicts": [],
+      "source_warnings": []
+    },
+    {
+      "id": "EC03",
+      "source_path": "RDF-based EC Senarios/EC03.ttl",
+      "source_sha256": "59be504721ff46bd752046df473739e0ed658d65e6df9e47cfb9fab11d4f4265",
+      "workbook_row": 4,
+      "source_conflicts": [],
+      "source_warnings": []
+    },
+    {
+      "id": "EC04",
+      "source_path": "RDF-based EC Senarios/EC04.ttl",
+      "source_sha256": "35fd90c4c5f59682e1c8309810bcf5a67cfaa0a816b131df9eac9ba152062f3b",
+      "workbook_row": 5,
+      "source_conflicts": [],
+      "source_warnings": []
+    },
+    {
+      "id": "EC05",
+      "source_path": "RDF-based EC Senarios/EC05.ttl",
+      "source_sha256": "83832fa250bf03514c7157cc65bd31292527269495aba9e1adc5aa79857732e5",
+      "workbook_row": 6,
+      "source_conflicts": [],
+      "source_warnings": []
+    },
+    {
+      "id": "EC06",
+      "source_path": "RDF-based EC Senarios/EC06.ttl",
+      "source_sha256": "a63545376a0b40dbe3c278d59ed7ed0b16353c6c2e4b03a34562afce127efdb6",
+      "workbook_row": 7,
+      "source_conflicts": [
+        {
+          "kind": "request_target_disagrees_with_rdf_uuid",
+          "evidence": {
+            "workbook_cell": "Tabellenblatt1!B7",
+            "request_excerpt": "Delete PR_Pumpe from AML model and all its Relations",
+            "requested_named_asset": "PR_Pumpe",
+            "unique_aml_subject_for_requested_name": "https://w3id.org/hsu-aut/AutomationML#1a527a90-c6bd-40d8-be1d-9c735220aca3",
+            "record_index": 0,
+            "operations": [
+              "DELETE"
+            ],
+            "target_key_values": [
+              "37c3b7df-ac16-4938-88ae-ec350cab1d7b"
+            ],
+            "resolved_aml_names": [
+              "PS1_Pumpe"
+            ],
+            "current_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/SM_PS1_Pumpe",
+                "exact_identifier_match_count": 1
+              }
+            ],
+            "changed_state_reference_identifiers": []
+          }
+        }
+      ],
+      "source_warnings": []
+    },
+    {
+      "id": "EC07",
+      "source_path": "RDF-based EC Senarios/EC07.ttl",
+      "source_sha256": "12a983210c0537428bf5869da3019f2b98de8fb8bbf079514540f874b336b6e0",
+      "workbook_row": 8,
+      "source_conflicts": [],
+      "source_warnings": [
+        {
+          "kind": "future_post_target_reference_absent",
+          "evidence": {
+            "record_index": 0,
+            "operations": [
+              "POST"
+            ],
+            "changed_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_Tank5_T5",
+                "exact_identifier_match_count": 1
+              }
+            ],
+            "changed_state_literal_count": 12
+          },
+          "interpretation": "A new asset may be absent from the existing AML snapshot. Its identity and insertion/dependency scope must still be established explicitly."
+        }
+      ]
+    },
+    {
+      "id": "EC08",
+      "source_path": "RDF-based EC Senarios/EC08.ttl",
+      "source_sha256": "39eb9a5f8b5fd4fba481c3fd37219da10ac4b3e7eb803b120571ea46a1a4cd20",
+      "workbook_row": 9,
+      "source_conflicts": [],
+      "source_warnings": []
+    },
+    {
+      "id": "EC09",
+      "source_path": "RDF-based EC Senarios/EC09.ttl",
+      "source_sha256": "4ee6b9cc14af4458816a9182d4a8ec81695a251aa12a505af8e492e0b4663f4e",
+      "workbook_row": 10,
+      "source_conflicts": [],
+      "source_warnings": []
+    },
+    {
+      "id": "EC10",
+      "source_path": "RDF-based EC Senarios/EC10.ttl",
+      "source_sha256": "4badcc0a13b7d4ecfd2f51a50fc790ae86125460ca3295a41d7db4b85a3775da",
+      "workbook_row": 11,
+      "source_conflicts": [],
+      "source_warnings": [
+        {
+          "kind": "future_post_target_reference_absent",
+          "evidence": {
+            "record_index": 0,
+            "operations": [
+              "POST"
+            ],
+            "changed_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_Tank5_T5",
+                "exact_identifier_match_count": 1
+              }
+            ],
+            "changed_state_literal_count": 12
+          },
+          "interpretation": "A new asset may be absent from the existing AML snapshot. Its identity and insertion/dependency scope must still be established explicitly."
+        },
+        {
+          "kind": "future_post_target_reference_absent",
+          "evidence": {
+            "record_index": 1,
+            "operations": [
+              "POST"
+            ],
+            "changed_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_Pipe_T1_T5 ",
+                "exact_identifier_match_count": 1
+              }
+            ],
+            "changed_state_literal_count": 12
+          },
+          "interpretation": "A new asset may be absent from the existing AML snapshot. Its identity and insertion/dependency scope must still be established explicitly."
+        }
+      ]
+    },
+    {
+      "id": "EC11",
+      "source_path": "RDF-based EC Senarios/EC11.ttl",
+      "source_sha256": "20c2e8a0301bae13bd20f8d1fe6d6d7c14aa476b97ac737d16da75fdf7d27c68",
+      "workbook_row": 12,
+      "source_conflicts": [],
+      "source_warnings": [
+        {
+          "kind": "state_reference_unresolved_or_ambiguous",
+          "evidence": {
+            "record_index": 0,
+            "state": "current",
+            "operation_requires_state": false,
+            "identifier": "https://www.aut.ruhr-uni-bochum.de/SM_Tank_T1",
+            "exact_identifiable_id_matches": 0,
+            "matched_resource_kinds": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "EC12",
+      "source_path": "RDF-based EC Senarios/EC12.ttl",
+      "source_sha256": "81a16f3832fdf541e67c558cba817b4486145fc3832104eee0de9877eed5c893",
+      "workbook_row": 13,
+      "source_conflicts": [],
+      "source_warnings": [
+        {
+          "kind": "target_reference_absent",
+          "evidence": {
+            "record_index": 1,
+            "operations": [
+              "PATCH"
+            ],
+            "changed_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_SC_PH1_T1_2",
+                "exact_identifier_match_count": 1
+              }
+            ],
+            "changed_state_literal_count": 11
+          },
+          "interpretation": "The source has no AMLElement reference for this record. Do not infer one from labels or nearby records."
+        }
+      ]
+    },
+    {
+      "id": "EC13",
+      "source_path": "RDF-based EC Senarios/EC13.ttl",
+      "source_sha256": "ffb1ff37a1f322b375e054a81db6f9a7874916c9473e711d782f41fae6a5cb64",
+      "workbook_row": 14,
+      "source_conflicts": [
+        {
+          "kind": "request_target_disagrees_with_rdf_uuid",
+          "evidence": {
+            "workbook_cell": "Tabellenblatt1!B14",
+            "request_excerpt": "Update the pressure of Pipe_V1_PRT1_T1 from 1.0 kPa to 1.8 kPa.",
+            "requested_named_asset": "Pipe_V1_PRT1_T1",
+            "unique_aml_subject_for_requested_name": "https://w3id.org/hsu-aut/AutomationML#b10ffea5-fc25-4051-b0b6-9a5f99e82dfb",
+            "record_index": 0,
+            "operations": [
+              "PATCH"
+            ],
+            "target_key_values": [
+              "86e37102-fccf-47e2-a567-d0c1b6e4fa56"
+            ],
+            "resolved_aml_names": [
+              "Pipe_V1_T3TM_TM"
+            ],
+            "current_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/SM_vielen Dank für Ihre ausführliche Rückmeldung und die transparente Darstellung Ihrer Bewertung der Masterarbeit von Herrn Singhof.",
+                "exact_identifier_match_count": 0
+              }
+            ],
+            "changed_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_vielen Dank für Ihre ausführliche Rückmeldung und die transparente Darstellung Ihrer Bewertung der Masterarbeit von Herrn Singhof.",
+                "exact_identifier_match_count": 0
+              }
+            ]
+          }
+        }
+      ],
+      "source_warnings": [
+        {
+          "kind": "state_reference_unresolved_or_ambiguous",
+          "evidence": {
+            "record_index": 0,
+            "state": "current",
+            "operation_requires_state": true,
+            "identifier": "https://www.aut.ruhr-uni-bochum.de/SM_vielen Dank für Ihre ausführliche Rückmeldung und die transparente Darstellung Ihrer Bewertung der Masterarbeit von Herrn Singhof.",
+            "exact_identifiable_id_matches": 0,
+            "matched_resource_kinds": []
+          }
+        },
+        {
+          "kind": "operation_required_state_values_absent",
+          "evidence": {
+            "record_index": 0,
+            "operations": [
+              "PATCH"
+            ],
+            "state": "current",
+            "state_element_count": 1,
+            "resolved_literal_value_count": 0
+          }
+        },
+        {
+          "kind": "state_reference_unresolved_or_ambiguous",
+          "evidence": {
+            "record_index": 0,
+            "state": "changed",
+            "operation_requires_state": true,
+            "identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_vielen Dank für Ihre ausführliche Rückmeldung und die transparente Darstellung Ihrer Bewertung der Masterarbeit von Herrn Singhof.",
+            "exact_identifiable_id_matches": 0,
+            "matched_resource_kinds": []
+          }
+        },
+        {
+          "kind": "operation_required_state_values_absent",
+          "evidence": {
+            "record_index": 0,
+            "operations": [
+              "PATCH"
+            ],
+            "state": "changed",
+            "state_element_count": 1,
+            "resolved_literal_value_count": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "EC15",
+      "source_path": "RDF-based EC Senarios/EC15.ttl",
+      "source_sha256": "aa228da2106b7d0f318321dda0ead5a7242f2b647ab16429fc9e776334e9773a",
+      "workbook_row": 16,
+      "source_conflicts": [
+        {
+          "kind": "request_target_disagrees_with_rdf_uuid",
+          "evidence": {
+            "workbook_cell": "Tabellenblatt1!B16",
+            "request_excerpt": "Open the valve AD_V1_T2TB partially and update its state from 14% to 75%.",
+            "requested_named_asset": "AD_V1_T2TB",
+            "unique_aml_subject_for_requested_name": "https://w3id.org/hsu-aut/AutomationML#8787b80d-1730-443b-93d1-bc217ab099ad",
+            "record_index": 0,
+            "operations": [
+              "PATCH"
+            ],
+            "target_key_values": [
+              "cb8e400a-76f7-4c84-a30d-647288fc7a10"
+            ],
+            "resolved_aml_names": [
+              "AD_V1_PRT4"
+            ],
+            "current_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/SM_AD_V1_T2TB",
+                "exact_identifier_match_count": 1
+              }
+            ],
+            "changed_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_AD_V1_T2TB",
+                "exact_identifier_match_count": 0
+              }
+            ]
+          }
+        }
+      ],
+      "source_warnings": [
+        {
+          "kind": "rdf_target_and_current_state_names_disagree",
+          "evidence": {
+            "record_index": 0,
+            "operations": [
+              "PATCH"
+            ],
+            "target_key_values": [
+              "cb8e400a-76f7-4c84-a30d-647288fc7a10"
+            ],
+            "resolved_aml_names": [
+              "AD_V1_PRT4"
+            ],
+            "current_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/SM_AD_V1_T2TB",
+                "exact_identifier_match_count": 1
+              }
+            ],
+            "changed_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_AD_V1_T2TB",
+                "exact_identifier_match_count": 0
+              }
+            ],
+            "current_state_root_idShort": [
+              "TechnicalData_AD_V1_T2TB"
+            ]
+          },
+          "interpretation": "The source name strings disagree. Names are not used to replace the explicit UUID identity or infer a missing correspondence."
+        },
+        {
+          "kind": "state_reference_unresolved_or_ambiguous",
+          "evidence": {
+            "record_index": 0,
+            "state": "changed",
+            "operation_requires_state": true,
+            "identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_AD_V1_T2TB",
+            "exact_identifiable_id_matches": 0,
+            "matched_resource_kinds": []
+          }
+        },
+        {
+          "kind": "operation_required_state_values_absent",
+          "evidence": {
+            "record_index": 0,
+            "operations": [
+              "PATCH"
+            ],
+            "state": "changed",
+            "state_element_count": 1,
+            "resolved_literal_value_count": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "EC16",
+      "source_path": "RDF-based EC Senarios/EC16.ttl",
+      "source_sha256": "28d1020c859099731c8b4ecc97a4937e17e59d98043698e214ebb67d88b1302b",
+      "workbook_row": 17,
+      "source_conflicts": [
+        {
+          "kind": "request_target_disagrees_with_rdf_uuid",
+          "evidence": {
+            "workbook_cell": "Tabellenblatt1!B17",
+            "request_excerpt": "Increase the flow rate of Pipe_TB_V1_TB from 2.0 m³/h to 3.0 m³/h.",
+            "requested_named_asset": "Pipe_TB_V1_TB",
+            "unique_aml_subject_for_requested_name": "https://w3id.org/hsu-aut/AutomationML#21519dc5-a6ac-4895-a205-d504f160f3a1",
+            "record_index": 0,
+            "operations": [
+              "PATCH"
+            ],
+            "target_key_values": [
+              "1a527a90-c6bd-40d8-be1d-9c735220aca3"
+            ],
+            "resolved_aml_names": [
+              "PR_Pumpe"
+            ],
+            "current_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/SM_Pipe_TB_V1_TB",
+                "exact_identifier_match_count": 1
+              }
+            ],
+            "changed_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_Pipe_TB_V1_TB",
+                "exact_identifier_match_count": 0
+              }
+            ]
+          }
+        }
+      ],
+      "source_warnings": [
+        {
+          "kind": "rdf_target_and_current_state_names_disagree",
+          "evidence": {
+            "record_index": 0,
+            "operations": [
+              "PATCH"
+            ],
+            "target_key_values": [
+              "1a527a90-c6bd-40d8-be1d-9c735220aca3"
+            ],
+            "resolved_aml_names": [
+              "PR_Pumpe"
+            ],
+            "current_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/SM_Pipe_TB_V1_TB",
+                "exact_identifier_match_count": 1
+              }
+            ],
+            "changed_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_Pipe_TB_V1_TB",
+                "exact_identifier_match_count": 0
+              }
+            ],
+            "current_state_root_idShort": [
+              "TechnicalData_Pipe_TB_V1_TB"
+            ]
+          },
+          "interpretation": "The source name strings disagree. Names are not used to replace the explicit UUID identity or infer a missing correspondence."
+        },
+        {
+          "kind": "state_reference_unresolved_or_ambiguous",
+          "evidence": {
+            "record_index": 0,
+            "state": "changed",
+            "operation_requires_state": true,
+            "identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_Pipe_TB_V1_TB",
+            "exact_identifiable_id_matches": 0,
+            "matched_resource_kinds": []
+          }
+        },
+        {
+          "kind": "operation_required_state_values_absent",
+          "evidence": {
+            "record_index": 0,
+            "operations": [
+              "PATCH"
+            ],
+            "state": "changed",
+            "state_element_count": 1,
+            "resolved_literal_value_count": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "EC17",
+      "source_path": "RDF-based EC Senarios/EC17.ttl",
+      "source_sha256": "3eb6e5dabd31c6af82d628afbc94b9f20f178ef92a3738b8c7f8fb5bc2c8e93f",
+      "workbook_row": 18,
+      "source_conflicts": [
+        {
+          "kind": "request_target_disagrees_with_rdf_uuid",
+          "evidence": {
+            "workbook_cell": "Tabellenblatt1!B18",
+            "request_excerpt": "Add the attribute \"voltage\" with a value of 24.0 V to SC_PH1_T4_pH.",
+            "requested_named_asset": "SC_PH1_T4_pH",
+            "unique_aml_subject_for_requested_name": "https://w3id.org/hsu-aut/AutomationML#49e67f92-685e-4f17-89c3-9976311e4a35",
+            "record_index": 0,
+            "operations": [
+              "POST"
+            ],
+            "target_key_values": [
+              "54905b78-ef73-432f-a98b-3513df5dd9df"
+            ],
+            "resolved_aml_names": [
+              "AC_SV1_TBRC"
+            ],
+            "current_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/SM_SC_PH1_T4_pH",
+                "exact_identifier_match_count": 1
+              }
+            ],
+            "changed_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_SC_PH1_T4_pH",
+                "exact_identifier_match_count": 1
+              }
+            ]
+          }
+        },
+        {
+          "kind": "request_value_disagrees_with_rdf_literal",
+          "evidence": {
+            "workbook_cell": "Tabellenblatt1!B18",
+            "request_excerpt": "Add the attribute \"voltage\" with a value of 24.0 V to SC_PH1_T4_pH.",
+            "record_index": 0,
+            "requested_property": "voltage",
+            "requested_value": "24.0",
+            "requested_unit": "V",
+            "changed_state_value": {
+              "path": [
+                "New_TechnicalData_SC_PH1_T4_pH",
+                "TechnicalProperties",
+                "Voltage"
+              ],
+              "term": {
+                "kind": "literal",
+                "value": "220.0"
+              }
+            }
+          },
+          "interpretation": "The input requests 24.0 V while the selected changed-state Voltage property has the literal 220.0. No unit conversion or replacement value is inferred."
+        }
+      ],
+      "source_warnings": [
+        {
+          "kind": "rdf_target_and_current_state_names_disagree",
+          "evidence": {
+            "record_index": 0,
+            "operations": [
+              "POST"
+            ],
+            "target_key_values": [
+              "54905b78-ef73-432f-a98b-3513df5dd9df"
+            ],
+            "resolved_aml_names": [
+              "AC_SV1_TBRC"
+            ],
+            "current_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/SM_SC_PH1_T4_pH",
+                "exact_identifier_match_count": 1
+              }
+            ],
+            "changed_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_SC_PH1_T4_pH",
+                "exact_identifier_match_count": 1
+              }
+            ],
+            "current_state_root_idShort": [
+              "TechnicalData_SC_PH1_T4_pH"
+            ]
+          },
+          "interpretation": "The source name strings disagree. Names are not used to replace the explicit UUID identity or infer a missing correspondence."
+        }
+      ]
+    },
+    {
+      "id": "EC18",
+      "source_path": "RDF-based EC Senarios/EC18.ttl",
+      "source_sha256": "c16266bb6e22edd444c62ff12da14f72bc2db131970686ec3b759a87a5a336ba",
+      "workbook_row": 19,
+      "source_conflicts": [
+        {
+          "kind": "request_target_disagrees_with_rdf_uuid",
+          "evidence": {
+            "workbook_cell": "Tabellenblatt1!B19",
+            "request_excerpt": "Delete AD_V1_PSTB from the AML model and remove all its relations.",
+            "requested_named_asset": "AD_V1_PSTB",
+            "unique_aml_subject_for_requested_name": "https://w3id.org/hsu-aut/AutomationML#1f99aa60-e42d-4d15-9077-14d7a8409796",
+            "record_index": 0,
+            "operations": [
+              "DELETE"
+            ],
+            "target_key_values": [
+              "7094b610-50b9-43be-a0e5-ceb6209727df"
+            ],
+            "resolved_aml_names": [
+              "Pipe_V1_T3TB_TB"
+            ],
+            "current_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/SM_AD_V1_PSTB",
+                "exact_identifier_match_count": 1
+              }
+            ],
+            "changed_state_reference_identifiers": []
+          }
+        }
+      ],
+      "source_warnings": [
+        {
+          "kind": "rdf_target_and_current_state_names_disagree",
+          "evidence": {
+            "record_index": 0,
+            "operations": [
+              "DELETE"
+            ],
+            "target_key_values": [
+              "7094b610-50b9-43be-a0e5-ceb6209727df"
+            ],
+            "resolved_aml_names": [
+              "Pipe_V1_T3TB_TB"
+            ],
+            "current_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/SM_AD_V1_PSTB",
+                "exact_identifier_match_count": 1
+              }
+            ],
+            "changed_state_reference_identifiers": [],
+            "current_state_root_idShort": [
+              "TechnicalData_AD_V1_PSTB"
+            ]
+          },
+          "interpretation": "The source name strings disagree. Names are not used to replace the explicit UUID identity or infer a missing correspondence."
+        }
+      ]
+    },
+    {
+      "id": "EC20",
+      "source_path": "RDF-based EC Senarios/EC20.ttl",
+      "source_sha256": "638b10a87b80767f7028c2d0384e45eeccf5f15bff12dfc882273072fe807026",
+      "workbook_row": 21,
+      "source_conflicts": [
+        {
+          "kind": "request_target_disagrees_with_rdf_uuid",
+          "evidence": {
+            "workbook_cell": "Tabellenblatt1!B21",
+            "request_excerpt": "Replace the level sensor SD_L3_TB with a pH sensor named SC_PH2_TB for TB.",
+            "requested_named_asset": "SD_L3_TB",
+            "unique_aml_subject_for_requested_name": "https://w3id.org/hsu-aut/AutomationML#04b17d3a-b26b-4ea9-af43-6cca36b56c7f",
+            "record_index": 0,
+            "operations": [
+              "PUT"
+            ],
+            "target_key_values": [
+              "8127c35e-1558-4734-a485-dce90988e5f4"
+            ],
+            "resolved_aml_names": [
+              "SD_L2_T4"
+            ],
+            "current_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/SM_SD_L3_TB",
+                "exact_identifier_match_count": 1
+              }
+            ],
+            "changed_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_SC_PH2_TB",
+                "exact_identifier_match_count": 1
+              }
+            ]
+          }
+        }
+      ],
+      "source_warnings": [
+        {
+          "kind": "rdf_target_and_current_state_names_disagree",
+          "evidence": {
+            "record_index": 0,
+            "operations": [
+              "PUT"
+            ],
+            "target_key_values": [
+              "8127c35e-1558-4734-a485-dce90988e5f4"
+            ],
+            "resolved_aml_names": [
+              "SD_L2_T4"
+            ],
+            "current_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/SM_SD_L3_TB",
+                "exact_identifier_match_count": 1
+              }
+            ],
+            "changed_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_SC_PH2_TB",
+                "exact_identifier_match_count": 1
+              }
+            ],
+            "current_state_root_idShort": [
+              "TechnicalData_SD_L3_TB"
+            ]
+          },
+          "interpretation": "The source name strings disagree. Names are not used to replace the explicit UUID identity or infer a missing correspondence."
+        }
+      ]
+    },
+    {
+      "id": "EC21",
+      "source_path": "RDF-based EC Senarios/EC21.ttl",
+      "source_sha256": "db4db1b7df7be2e40551169f4cd3bf76eed2cdb20d77771926a35ff96787d03d",
+      "workbook_row": 22,
+      "source_conflicts": [
+        {
+          "kind": "request_target_disagrees_with_rdf_uuid",
+          "evidence": {
+            "workbook_cell": "Tabellenblatt1!B22",
+            "request_excerpt": "Add the attribute \"material\" with value stainless steel to PR_Pumpe and increase the pressure of Pipe_PR to 2.2 kPa.",
+            "requested_named_asset": "PR_Pumpe",
+            "unique_aml_subject_for_requested_name": "https://w3id.org/hsu-aut/AutomationML#1a527a90-c6bd-40d8-be1d-9c735220aca3",
+            "record_index": 0,
+            "operations": [
+              "POST"
+            ],
+            "target_key_values": [
+              "fcd46ec5-4100-44b2-8f30-ee1b5d6baf34"
+            ],
+            "resolved_aml_names": [
+              "Tank2_T2"
+            ],
+            "current_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/SM_PR_Pumpe",
+                "exact_identifier_match_count": 1
+              }
+            ],
+            "changed_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_PR_Pumpe",
+                "exact_identifier_match_count": 1
+              }
+            ]
+          }
+        },
+        {
+          "kind": "request_target_disagrees_with_rdf_uuid",
+          "evidence": {
+            "workbook_cell": "Tabellenblatt1!B22",
+            "request_excerpt": "Add the attribute \"material\" with value stainless steel to PR_Pumpe and increase the pressure of Pipe_PR to 2.2 kPa.",
+            "requested_named_asset": "Pipe_PR",
+            "unique_aml_subject_for_requested_name": "https://w3id.org/hsu-aut/AutomationML#b80dee94-c671-42db-9aa0-429167c1ee48",
+            "record_index": 1,
+            "operations": [
+              "PATCH"
+            ],
+            "target_key_values": [
+              "0f3b94b2-8329-4819-9595-7b081a4c85bf"
+            ],
+            "resolved_aml_names": [
+              "Tank1_T1"
+            ],
+            "current_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/SM_Pipe_PR",
+                "exact_identifier_match_count": 1
+              }
+            ],
+            "changed_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_Pipe_PR",
+                "exact_identifier_match_count": 1
+              }
+            ]
+          }
+        }
+      ],
+      "source_warnings": [
+        {
+          "kind": "rdf_target_and_current_state_names_disagree",
+          "evidence": {
+            "record_index": 0,
+            "operations": [
+              "POST"
+            ],
+            "target_key_values": [
+              "fcd46ec5-4100-44b2-8f30-ee1b5d6baf34"
+            ],
+            "resolved_aml_names": [
+              "Tank2_T2"
+            ],
+            "current_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/SM_PR_Pumpe",
+                "exact_identifier_match_count": 1
+              }
+            ],
+            "changed_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_PR_Pumpe",
+                "exact_identifier_match_count": 1
+              }
+            ],
+            "current_state_root_idShort": [
+              "TechnicalData_PR_Pumpe"
+            ]
+          },
+          "interpretation": "The source name strings disagree. Names are not used to replace the explicit UUID identity or infer a missing correspondence."
+        },
+        {
+          "kind": "rdf_target_and_current_state_names_disagree",
+          "evidence": {
+            "record_index": 1,
+            "operations": [
+              "PATCH"
+            ],
+            "target_key_values": [
+              "0f3b94b2-8329-4819-9595-7b081a4c85bf"
+            ],
+            "resolved_aml_names": [
+              "Tank1_T1"
+            ],
+            "current_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/SM_Pipe_PR",
+                "exact_identifier_match_count": 1
+              }
+            ],
+            "changed_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_Pipe_PR",
+                "exact_identifier_match_count": 1
+              }
+            ],
+            "current_state_root_idShort": [
+              "TechnicalData_Pipe_PR"
+            ]
+          },
+          "interpretation": "The source name strings disagree. Names are not used to replace the explicit UUID identity or infer a missing correspondence."
+        }
+      ]
+    },
+    {
+      "id": "EC22",
+      "source_path": "RDF-based EC Senarios/EC22.ttl",
+      "source_sha256": "2fbc181dba8d6e26f54c44019848085459fe4377745f5e691f53f952b563ed85",
+      "workbook_row": 23,
+      "source_conflicts": [],
+      "source_warnings": [
+        {
+          "kind": "future_post_target_reference_absent",
+          "evidence": {
+            "record_index": 0,
+            "operations": [
+              "POST"
+            ],
+            "changed_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_Pipe_PB_T6",
+                "exact_identifier_match_count": 1
+              }
+            ],
+            "changed_state_literal_count": 10
+          },
+          "interpretation": "A new asset may be absent from the existing AML snapshot. Its identity and insertion/dependency scope must still be established explicitly."
+        },
+        {
+          "kind": "future_post_target_reference_absent",
+          "evidence": {
+            "record_index": 1,
+            "operations": [
+              "POST"
+            ],
+            "changed_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_T6_Tank",
+                "exact_identifier_match_count": 1
+              }
+            ],
+            "changed_state_literal_count": 12
+          },
+          "interpretation": "A new asset may be absent from the existing AML snapshot. Its identity and insertion/dependency scope must still be established explicitly."
+        }
+      ]
+    },
+    {
+      "id": "EC23",
+      "source_path": "RDF-based EC Senarios/EC23.ttl",
+      "source_sha256": "458d7394224c932213290ba52ffe5b5ddf7819ce20c6b2fa576ec8719b6d67e2",
+      "workbook_row": 24,
+      "source_conflicts": [
+        {
+          "kind": "request_target_disagrees_with_rdf_uuid",
+          "evidence": {
+            "workbook_cell": "Tabellenblatt1!B24",
+            "request_excerpt": "Replace AD_V1_PBTM with a continuously controlled valve AC_SV1_PBTM, keep the existing connections to Pipe_V1_PBTM_TM, and add voltage 220.0 V.",
+            "requested_named_asset": "AD_V1_PBTM",
+            "unique_aml_subject_for_requested_name": "https://w3id.org/hsu-aut/AutomationML#08a042cd-3818-42ff-b065-c86978a3a6d3",
+            "record_index": 0,
+            "operations": [
+              "PUT"
+            ],
+            "target_key_values": [
+              "54239f70-90d0-4e24-9c95-85b02ab717b1"
+            ],
+            "resolved_aml_names": [
+              "AD_V1_PBT2"
+            ],
+            "current_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/SM_AD_V1_PBTM",
+                "exact_identifier_match_count": 1
+              }
+            ],
+            "changed_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_AC_SV1_PBTM",
+                "exact_identifier_match_count": 1
+              }
+            ]
+          }
+        }
+      ],
+      "source_warnings": [
+        {
+          "kind": "rdf_target_and_current_state_names_disagree",
+          "evidence": {
+            "record_index": 0,
+            "operations": [
+              "PUT"
+            ],
+            "target_key_values": [
+              "54239f70-90d0-4e24-9c95-85b02ab717b1"
+            ],
+            "resolved_aml_names": [
+              "AD_V1_PBT2"
+            ],
+            "current_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/SM_AD_V1_PBTM",
+                "exact_identifier_match_count": 1
+              }
+            ],
+            "changed_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_AC_SV1_PBTM",
+                "exact_identifier_match_count": 1
+              }
+            ],
+            "current_state_root_idShort": [
+              "TechnicalData_AD_V1_PBTM"
+            ]
+          },
+          "interpretation": "The source name strings disagree. Names are not used to replace the explicit UUID identity or infer a missing correspondence."
+        }
+      ]
+    },
+    {
+      "id": "EC24",
+      "source_path": "RDF-based EC Senarios/EC24.ttl",
+      "source_sha256": "1b59460fee4c10a88aa63d6be4994d070810eb8b708e8b1006e1523583758401",
+      "workbook_row": 25,
+      "source_conflicts": [
+        {
+          "kind": "request_target_disagrees_with_rdf_uuid",
+          "evidence": {
+            "workbook_cell": "Tabellenblatt1!B25",
+            "request_excerpt": "Replace the level sensor SD_L4_TB with a pH sensor SC_PH2_TB and update the pressure of Pipe_V1_TB_SV1_TBRC to 4.0 kPa.",
+            "requested_named_asset": "SD_L4_TB",
+            "unique_aml_subject_for_requested_name": "https://w3id.org/hsu-aut/AutomationML#e91d49e2-d333-429a-bf7a-66fc710b19cc",
+            "record_index": 0,
+            "operations": [
+              "PUT"
+            ],
+            "target_key_values": [
+              "fcd46ec5-4100-44b2-8f30-ee1b5d6baf34"
+            ],
+            "resolved_aml_names": [
+              "Tank2_T2"
+            ],
+            "current_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/SM_SD_L4_TB",
+                "exact_identifier_match_count": 1
+              }
+            ],
+            "changed_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_SC_PH2_TB",
+                "exact_identifier_match_count": 1
+              }
+            ]
+          }
+        },
+        {
+          "kind": "request_target_disagrees_with_rdf_uuid",
+          "evidence": {
+            "workbook_cell": "Tabellenblatt1!B25",
+            "request_excerpt": "Replace the level sensor SD_L4_TB with a pH sensor SC_PH2_TB and update the pressure of Pipe_V1_TB_SV1_TBRC to 4.0 kPa.",
+            "requested_named_asset": "Pipe_V1_TB_SV1_TBRC",
+            "unique_aml_subject_for_requested_name": "https://w3id.org/hsu-aut/AutomationML#fbdfe2b8-7205-4355-8bcd-520993b8c96b",
+            "record_index": 1,
+            "operations": [
+              "PATCH"
+            ],
+            "target_key_values": [
+              "0f3b94b2-8329-4819-9595-7b081a4c85bf"
+            ],
+            "resolved_aml_names": [
+              "Tank1_T1"
+            ],
+            "current_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/SM_Pipe_V1_TB_SV1_TBRC",
+                "exact_identifier_match_count": 1
+              }
+            ],
+            "changed_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_Pipe_V1_TB_SV1_TBRC",
+                "exact_identifier_match_count": 1
+              }
+            ]
+          }
+        }
+      ],
+      "source_warnings": [
+        {
+          "kind": "rdf_target_and_current_state_names_disagree",
+          "evidence": {
+            "record_index": 0,
+            "operations": [
+              "PUT"
+            ],
+            "target_key_values": [
+              "fcd46ec5-4100-44b2-8f30-ee1b5d6baf34"
+            ],
+            "resolved_aml_names": [
+              "Tank2_T2"
+            ],
+            "current_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/SM_SD_L4_TB",
+                "exact_identifier_match_count": 1
+              }
+            ],
+            "changed_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_SC_PH2_TB",
+                "exact_identifier_match_count": 1
+              }
+            ],
+            "current_state_root_idShort": [
+              "TechnicalData_SD_L4_TB"
+            ]
+          },
+          "interpretation": "The source name strings disagree. Names are not used to replace the explicit UUID identity or infer a missing correspondence."
+        },
+        {
+          "kind": "rdf_target_and_current_state_names_disagree",
+          "evidence": {
+            "record_index": 1,
+            "operations": [
+              "PATCH"
+            ],
+            "target_key_values": [
+              "0f3b94b2-8329-4819-9595-7b081a4c85bf"
+            ],
+            "resolved_aml_names": [
+              "Tank1_T1"
+            ],
+            "current_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/SM_Pipe_V1_TB_SV1_TBRC",
+                "exact_identifier_match_count": 1
+              }
+            ],
+            "changed_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_Pipe_V1_TB_SV1_TBRC",
+                "exact_identifier_match_count": 1
+              }
+            ],
+            "current_state_root_idShort": [
+              "TechnicalData_Pipe_V1_TB_SV1_TBRC"
+            ]
+          },
+          "interpretation": "The source name strings disagree. Names are not used to replace the explicit UUID identity or infer a missing correspondence."
+        }
+      ]
+    },
+    {
+      "id": "EC25",
+      "source_path": "RDF-based EC Senarios/EC25.ttl",
+      "source_sha256": "eeb808750c8224598317d752f19d6bba8d61a5c531c28b051f22909e84486b24",
+      "workbook_row": 26,
+      "source_conflicts": [],
+      "source_warnings": []
+    },
+    {
+      "id": "EC26",
+      "source_path": "RDF-based EC Senarios/EC26.ttl",
+      "source_sha256": "c43537608b83fc92caf18b45f606714ccec02f3284d3c160f4dc87121b3a587e",
+      "workbook_row": 27,
+      "source_conflicts": [],
+      "source_warnings": []
+    },
+    {
+      "id": "EC27",
+      "source_path": "RDF-based EC Senarios/EC27.ttl",
+      "source_sha256": "71d49b66ae1ec562d8641e92c269128f925ad3ec6a4a12ecf2552a90234781fc",
+      "workbook_row": 28,
+      "source_conflicts": [],
+      "source_warnings": []
+    },
+    {
+      "id": "EC29",
+      "source_path": "RDF-based EC Senarios/EC29.ttl",
+      "source_sha256": "277eacc1456cd5b5a7d935964cefd25e6fa54a20212f3350593372c808d5125e",
+      "workbook_row": 30,
+      "source_conflicts": [],
+      "source_warnings": []
+    },
+    {
+      "id": "EC30",
+      "source_path": "RDF-based EC Senarios/EC30.ttl",
+      "source_sha256": "65149c169d62c38fc02d4b13fef92b4e2ec8dfee461b9ce57f56cf6147ba1658",
+      "workbook_row": 31,
+      "source_conflicts": [],
+      "source_warnings": []
+    },
+    {
+      "id": "EC31",
+      "source_path": "RDF-based EC Senarios/EC31.ttl",
+      "source_sha256": "335f6894233729de779e9cba5b79f26a76e69c1537c0dd0220cac2d58903c3ba",
+      "workbook_row": 32,
+      "source_conflicts": [],
+      "source_warnings": []
+    },
+    {
+      "id": "EC33",
+      "source_path": "RDF-based EC Senarios/EC33.ttl",
+      "source_sha256": "783183e1ab450096b873057734ec8024d89850bd0620534864a4cf3ddf2b86e1",
+      "workbook_row": 34,
+      "source_conflicts": [],
+      "source_warnings": []
+    },
+    {
+      "id": "EC35",
+      "source_path": "RDF-based EC Senarios/EC35.ttl",
+      "source_sha256": "19ac81c592e28f6bbf862f96af0e4e388bb031021ec081ed174ce45330303bfe",
+      "workbook_row": 36,
+      "source_conflicts": [],
+      "source_warnings": []
+    },
+    {
+      "id": "EC36",
+      "source_path": "RDF-based EC Senarios/EC36.ttl",
+      "source_sha256": "8029a2f77cabb6f6c4f87bbcb49c5824ae6758f47652f77d0a14c92e93997a98",
+      "workbook_row": 37,
+      "source_conflicts": [],
+      "source_warnings": [
+        {
+          "kind": "target_reference_absent",
+          "evidence": {
+            "record_index": 0,
+            "operations": [
+              "PUT"
+            ],
+            "changed_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_Pipe_PS2_T6",
+                "exact_identifier_match_count": 1
+              }
+            ],
+            "changed_state_literal_count": 10
+          },
+          "interpretation": "The source has no AMLElement reference for this record. Do not infer one from labels or nearby records."
+        },
+        {
+          "kind": "operation_required_state_values_absent",
+          "evidence": {
+            "record_index": 0,
+            "operations": [
+              "PUT"
+            ],
+            "state": "current",
+            "state_element_count": 0,
+            "resolved_literal_value_count": 0
+          }
+        },
+        {
+          "kind": "target_reference_absent",
+          "evidence": {
+            "record_index": 1,
+            "operations": [
+              "PUT"
+            ],
+            "changed_state_reference_identifiers": [
+              {
+                "identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_T6_Tank",
+                "exact_identifier_match_count": 1
+              }
+            ],
+            "changed_state_literal_count": 10
+          },
+          "interpretation": "The source has no AMLElement reference for this record. Do not infer one from labels or nearby records."
+        },
+        {
+          "kind": "operation_required_state_values_absent",
+          "evidence": {
+            "record_index": 1,
+            "operations": [
+              "PUT"
+            ],
+            "state": "current",
+            "state_element_count": 0,
+            "resolved_literal_value_count": 0
+          }
+        },
+        {
+          "kind": "creation_description_with_put_and_missing_prior_state",
+          "evidence": {
+            "workbook_cell": "Tabellenblatt1!B37",
+            "request_excerpt": "Add a new tank T6_Tank with level 30.0 cm and connect it to PS2_Pumpe via a new pipe Pipe_PS2_T6 with flow 0.6 m3/h.",
+            "source_operations": {
+              "PUT": 2
+            }
+          },
+          "interpretation": "The text describes adding two new assets, while both records use PUT and omit current state and target references. Preserve the explicit operation and incomplete outcome; do not silently convert to POST."
+        }
+      ]
+    },
+    {
+      "id": "EC37",
+      "source_path": "RDF-based EC Senarios/EC37.ttl",
+      "source_sha256": "4f99dcd836fd50bb56e64626152d20751362de75921d7450b5a30ad3e6471024",
+      "workbook_row": 38,
+      "source_conflicts": [],
+      "source_warnings": []
+    },
+    {
+      "id": "EC38",
+      "source_path": "RDF-based EC Senarios/EC38.ttl",
+      "source_sha256": "fd22c512c8cf074a4bbf7962f81dff2bc606bcf3f8c8a2639b181ec9d40c9e7b",
+      "workbook_row": 39,
+      "source_conflicts": [],
+      "source_warnings": []
+    },
+    {
+      "id": "EC40",
+      "source_path": "RDF-based EC Senarios/EC40.ttl",
+      "source_sha256": "0551b3ec9052875ca082f7ba15a339aae537c8843f32e5082610d16786819416",
+      "workbook_row": 41,
+      "source_conflicts": [],
+      "source_warnings": []
+    },
+    {
+      "id": "EC41",
+      "source_path": "RDF-based EC Senarios/EC41.ttl",
+      "source_sha256": "f0413c07c51295e527c9dc3b01117b12b9d30df3a6ceff065761f7303b8e2deb",
+      "workbook_row": 42,
+      "source_conflicts": [],
+      "source_warnings": []
+    },
+    {
+      "id": "EC42",
+      "source_path": "RDF-based EC Senarios/EC42.ttl",
+      "source_sha256": "d5508ec117c64c7ca7f4c426316fade1362abfc460797fcb25ecdd6552403261",
+      "workbook_row": 43,
+      "source_conflicts": [],
+      "source_warnings": []
+    },
+    {
+      "id": "EC43",
+      "source_path": "RDF-based EC Senarios/EC43.ttl",
+      "source_sha256": "b3d1ffee67df3549cffdd3c8a0571b6c5b49d6a9692c93182d96c3398b1c5922",
+      "workbook_row": 44,
+      "source_conflicts": [],
+      "source_warnings": []
+    },
+    {
+      "id": "EC45",
+      "source_path": "RDF-based EC Senarios/EC45.ttl",
+      "source_sha256": "6e443892cde81fab5a78f5c98bc24f2a7a5a0e2e0dde9e92f58bf9877ab8d4ed",
+      "workbook_row": 46,
+      "source_conflicts": [],
+      "source_warnings": [
+        {
+          "kind": "attribute_preservation_wording_ambiguous",
+          "evidence": {
+            "workbook_cell": "Tabellenblatt1!B46",
+            "request_excerpt": "Replace the valve AD_V1_PBT2 with a continuesly control valve AC_SV2_T2 with same attributes and relationships",
+            "record_index": 0,
+            "current_State": {
+              "path": [
+                "TechnicalData_AD_V1_PBT2",
+                "TechnicalProperties",
+                "State"
+              ],
+              "term": {
+                "kind": "literal",
+                "value": "14.0"
+              }
+            },
+            "changed_State": {
+              "path": [
+                "New_TechnicalData_AC_SV2_T2",
+                "TechnicalProperties",
+                "State"
+              ],
+              "term": {
+                "kind": "literal",
+                "value": "5.0"
+              }
+            }
+          },
+          "interpretation": "The current State literal is 14.0 and the changed State literal is 5.0. The request says same attributes, which may mean preserving attribute names/schema rather than all values. The literal difference is established; an intent contradiction is not established. Clarify before using this case to score request faithfulness."
+        }
+      ]
+    },
+    {
+      "id": "EC46",
+      "source_path": "RDF-based EC Senarios/EC46.ttl",
+      "source_sha256": "049ecd237aa46a40a5c061ca024bfcfd6d9da3588e2ef23427ed59feea4af9af",
+      "workbook_row": 47,
+      "source_conflicts": [],
+      "source_warnings": []
+    },
+    {
+      "id": "EC48",
+      "source_path": "RDF-based EC Senarios/EC48.ttl",
+      "source_sha256": "6b81317379f3941fe08b69bb3605af9972282a9df01e1e157b6a282052cb84cc",
+      "workbook_row": 49,
+      "source_conflicts": [],
+      "source_warnings": []
+    }
+  ]
+}

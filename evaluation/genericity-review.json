@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "review_type": "Read-only static genericity review with inspection of existing offline regression tests.",
+  "verdict": "No scenario-specific runtime branch or stored scenario answer was found in the reviewed production changes. Generality is bounded by the supported AAS/AML input contracts; universal engineering accuracy is not established.",
+  "frozen_identity": "5f84f1a6660e5f9c008097469dad3733ffa0c43b59c4a0176c2f9a6abfa00c87",
+  "frozen_code_sha256": "23fe4292d8308b07af09fcb6d51d76e88c536093d0184a8246a2129e7c8baa4a",
+  "freeze_file_sha256": "2f9b53e8e7f38e2d4148b0070a986cb0fbe833f3b1f76e14d6220a2f4692c046",
+  "frozen_source_files_checked": 25,
+  "all_frozen_source_hashes_match": true,
+  "reviewed_production_files": [
+    "llm4cia/agents.py",
+    "llm4cia/aas_vocab.py",
+    "llm4cia/changes.py",
+    "llm4cia/context.py",
+    "llm4cia/evidence.py",
+    "llm4cia/graph.py",
+    "llm4cia/service.py"
+  ],
+  "model_provider_calls": 0,
+  "production_code_prompt_configuration_or_test_edits": false,
+  "holdout_inputs_or_outputs_opened_for_this_review": false,
+  "checks": [
+    {
+      "check": "No scenario or plant-instance dispatch",
+      "result": "pass",
+      "evidence": "Static scan and manual branch review found no EC-number identifiers, scenario directory names, named development plant instances, or fixed instance UUID literals in the seven reviewed modules. Input paths are read as data and hashed; no input filename selects a special solution."
+    },
+    {
+      "check": "Schema-level vocabulary compatibility",
+      "result": "pass",
+      "evidence": "aas_vocab.py lists explicit legacy/current AAS predicate and key-type vocabulary mappings. It classifies source predicates; it does not add normalized alias triples or replace evidence literals."
+    },
+    {
+      "check": "Generic typed change discovery",
+      "result": "pass",
+      "location": {
+        "file": "llm4cia/changes.py",
+        "line": 136
+      },
+      "evidence": "The fallback requires native AAS Submodel, SubmodelElementList and SubmodelElementCollection types, ChangeRecords membership, a known change operation, and ItemChange shape. It accepts an arbitrary submodel display name; there is no alias for a particular misspelled scenario name."
+    },
+    {
+      "check": "Explicit numbering and identity",
+      "result": "pass",
+      "locations": [
+        {
+          "file": "llm4cia/changes.py",
+          "line": 455
+        },
+        {
+          "file": "llm4cia/changes.py",
+          "line": 293
+        },
+        {
+          "file": "llm4cia/graph.py",
+          "line": 227
+        }
+      ],
+      "evidence": "Selection uses explicit aas:index+1 and exact list membership, preserving gaps and rejecting ambiguity. Target resolution matches actual typed AML resources by exact ID, exact URI, or exact source fragment keys, not by labels. Blank-node identifiers derive from source hashes and unambiguous rooted paths/indices, not parser labels or RDF iteration order."
+    },
+    {
+      "check": "Operation-specific state validation",
+      "result": "pass_with_supported_shape_limit",
+      "locations": [
+        {
+          "file": "llm4cia/changes.py",
+          "line": 242
+        },
+        {
+          "file": "llm4cia/changes.py",
+          "line": 353
+        }
+      ],
+      "evidence": "PATCH/PUT require prior and changed states; POST requires the changed state. Optional unresolved prior state does not block POST. Missing or ambiguous required states remain incomplete; one state value is not chosen to fit an expected scenario answer."
+    },
+    {
+      "check": "Contextual file-source identifiers",
+      "result": "pass",
+      "locations": [
+        {
+          "file": "llm4cia/evidence.py",
+          "line": 92
+        },
+        {
+          "file": "llm4cia/evidence.py",
+          "line": 233
+        },
+        {
+          "file": "llm4cia/service.py",
+          "line": 111
+        },
+        {
+          "file": "llm4cia/agents.py",
+          "line": 74
+        },
+        {
+          "file": "llm4cia/agents.py",
+          "line": 310
+        },
+        {
+          "file": "llm4cia/service.py",
+          "line": 70
+        }
+      ],
+      "evidence": "Exact file identifiers are accepted as per-change identities only from application-registered selected records or the resolver-generated catalog. Registration occurs before evidence. Forged retrieval task labels cannot register identities. Global asset/tool URI permissions and exact service scope validation remain unchanged; missing model coverage is not filled automatically."
+    },
+    {
+      "check": "Lossless source representation",
+      "result": "pass",
+      "location": {
+        "file": "llm4cia/context.py",
+        "line": 55
+      },
+      "evidence": "URI namespace compaction handles arbitrary repeated URNs and percent-encoded separators without decoding or replacing source identities. Named RDF bindings, literal strings, datatypes, languages, row references and truncation status are retained."
+    },
+    {
+      "check": "Evaluation data is separate from production reasoning",
+      "result": "pass",
+      "evidence": "Scenario IDs, development/holdout membership, and source-conflict case lists are evaluation inputs under evaluation/ and the benchmark runner. Reviewed llm4cia production modules neither import those files nor dispatch on their case IDs."
+    }
+  ],
+  "regression_evidence": {
+    "collection_only_during_this_review": true,
+    "collected_tests_in_relevant_modules": 252,
+    "counts_by_file": {
+      "tests/test_changes.py": 30,
+      "tests/test_scenario_compatibility.py": 13,
+      "tests/test_agents.py": 80,
+      "tests/test_evidence.py": 57,
+      "tests/test_context.py": 30,
+      "tests/test_scope.py": 42
+    },
+    "examples": [
+      "Synthetic shuffled RDF insertion and URI ordering opposite to aas:index; varied list sizes, noncontiguous indices, reversed and repeated requested numbers, missing/duplicate indices.",
+      "Synthetic arbitrary URN/fragment identifiers such as asset-main-N and unit-9; actual Turtle fixtures additionally exercise UUID-backed resources. No random-UUID fuzzing claim is made.",
+      "Native export with arbitrary submodel display name succeeds by typed structure; an untyped lookalike fails.",
+      "Duplicate Submodel identifiers, malformed fragment-key order, incomplete multi-key references, and ambiguous unindexed blank siblings remain incomplete.",
+      "Native percent-encoded relative record IRIs complete a synthetic full service flow for both numbered and unnumbered selection; forged catalogs and unselected file IDs fail.",
+      "Zero literals, URI/blank-node/datatype/language identity, namespace collisions, arbitrary URN and encoded-separator prefixes round-trip without integer term dictionaries."
+    ],
+    "interpretation": "These tests establish software behavior for the exercised inputs; they do not measure physical impact accuracy or prove applicability to every future schema."
+  },
+  "remaining_limits": [
+    {
+      "limit": "Supported state-reference shape",
+      "evidence": "Automatic new-style technical-state resolution currently accepts one ordered Submodel key with exact Identifiable/id membership. Multi-key Submodel -> collection -> property paths are not resolved automatically."
+    },
+    {
+      "limit": "New-entity creation contract",
+      "evidence": "The current repository still requires one existing uniquely resolved AML target. Some legitimate POST/new-entity scenarios lack such a target and remain incomplete; this is not proof that the source request is invalid."
+    },
+    {
+      "limit": "Initial dependency horizon",
+      "evidence": "Standard retrieval initially covers at most two explicit InternalLink hops plus the selected hierarchy/attributes. Further paths require additional bounded retrieval and sufficient graph data."
+    },
+    {
+      "limit": "Local blank-node support",
+      "evidence": "Stable skolemization is available in the local reader for unambiguous rooted branches. Ambiguous branches or unprepared remote blank-node references remain explicit gaps."
+    },
+    {
+      "limit": "Engineering correctness",
+      "evidence": "No expert expected-impact answer set is supplied. Faithful citations, scope coverage, successful software tests or observed held-out runs cannot establish universal physical-impact accuracy."
+    }
+  ],
+  "development_only_diagnostics": [
+    {
+      "id": "EC33",
+      "classification": "Ambiguous source values at duplicate state property paths",
+      "evidence": "PATCH record index1 resolves its current and changed Submodel identifiers uniquely. The changed source has two AMLEvaluationDate values and both NeedModification/UnderEvaluation StatusInformation values at duplicate FurtherInformation paths. The application conservatively blocks the comparison instead of choosing one value."
+    },
+    {
+      "id": "EC35",
+      "classification": "Unsupported multi-key state-reference path, not missing Submodel data",
+      "evidence": "Relevant Submodel identifiers exist uniquely. References include ordered Submodel -> SubmodelElementCollection -> Property keys (Voltage or State). The current single-Submodel-key resolver cannot resolve that selected leaf path and reports required-state incompleteness."
+    }
+  ],
+  "changes_made_by_review": [
+    "Created evaluation/genericity-review.json only. No frozen production, prompt, configuration, scenario or test file was modified."
+  ]
+}

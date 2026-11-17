@@ -135,11 +135,51 @@ See [implementation diagnosis and paper alignment](IMPLEMENTATION_ALIGNMENT.md)
 for the root causes, remediation, and required manuscript updates. The original
 review remains a historical baseline, rather than a list of current open bugs.
 
-The repository does not currently include the AML/AAS conversion pipeline,
-the evaluation dataset/runner, or an adapter that applies engineering changes
+The repository does not currently include the AML/AAS conversion pipeline
+or an adapter that applies engineering changes
 to external models or tools. Its observable application scope is CIA and
 presentation of results. Do not claim that the broader closed-loop execution
 described by the paper is complete here.
+
+On 2026-11-17, the local working branch was fast-forwarded to upstream main
+`fa8ed4612449c770a93780c3cac40a5fd742dc34`. This added
+`RDF-based EC Senarios/EC01.ttl` through `EC48.ttl` and `Applied_ECs.xlsx`.
+`evaluation/scenarios.json` now freezes their hashes and a 40/8 development/final
+split. See `evaluation/PROTOCOL.md` and the holdout instructions in `AGENTS.md`.
+The workbook supplies input descriptions, categories and author attribution,
+without expert expected impact answers. Development EC01 is an AAS-only snapshot,
+so the new scenario inputs must be combined with a frozen AML model and validated
+reference handling; they are not self-contained AML/AAS/link unions. The new
+scenario vocabulary differs from the original three-record EC fixture.
+
+The local reader now interprets the native AAS 3.0 class-specific predicates
+and explicit typed change-record shape. It preserves source predicates and
+literal values; local blank-node naming uses reproducible rooted paths and
+explicit indices, leaving ambiguous branches unresolved. Required-state
+validation distinguishes an optional prior state for POST from required PATCH
+or PUT prior/new states. Reversible namespace compaction also handles URNs and
+percent-encoded source-IRI namespaces without decoding source identities.
+
+`scripts/evaluate_scenarios.py` provides separate offline preflight and explicit
+live stages. It freezes input/configuration/code/runtime identities, requires a
+complete development source review, and protects the final cohort against
+reruns or changes between final cases. Live evaluation uses one persistent
+USD 10 budget ledger with an exact free input-token count and a reservation
+before every actual inference request. Unknown usage stops further execution.
+These are evaluation controls; they do not supply missing expert impact labels.
+
+The 2026-11-17 evaluation is recorded in `evaluation/RESULTS.md` and the Persian
+`evaluation/REPORT_FA.md`. After the generic source/identity fixes, 649 offline
+tests passed with 94% combined branch-aware core coverage. Eight selected
+development cases returned complete, citation-valid bounded analyses. The
+unchanged final cohort returned three complete analyses, one incomplete result
+with a target contradiction and call-budget stop, and four preflight stops.
+Not every stop was bad data: new-entity POST and multi-key state references
+remain adapter coverage limitations. All 48 inputs were checked offline, but
+only 12 distinct inputs reached live inference. The final eight are now consumed;
+do not use them as fresh unseen tests after further tuning. Actual recorded
+provider usage was 33 inference requests, with a conservative total cost bound
+of USD 6.548223 rather than an invoice or a measured accuracy result.
 
 ## Evaluation described by the paper
 
