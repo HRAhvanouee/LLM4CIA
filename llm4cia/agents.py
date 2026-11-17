@@ -15,7 +15,7 @@ from pyparsing import ParseResults
 from rdflib.plugins.sparql.parser import parseQuery
 from rdflib.plugins.sparql.parserutils import CompValue
 
-from .evidence import EvidenceStore, _result_rows, is_resource_uri
+from .evidence import EvidenceStore, _result_rows, _is_source_file_iri, is_resource_uri
 from .prompts import IMPACT_AGENT_PROMPT, ORCHESTRATOR_PROMPT, SPARQL_AGENT_PROMPT
 from .query import QueryProcessor, QueryValidationError
 from .schema import lookup_schema
@@ -69,6 +69,38 @@ def parse_agent_json(content: Any) -> dict[str, Any]:
         if isinstance(parsed, dict):
             return parsed
     raise AgentError("The agent did not return a valid JSON object.")
+
+
+def _catalog_source_file_uris(catalog_context: str) -> set[str]:
+    """Read opaque file identities only from the resolver's catalog schema.
+
+    ChangeScopeResolver supplies this JSON from actual repository records and
+    still checks exact final membership. Model prose and nested URI-like text
+    cannot expand the permissions of asset or graph tools.
+    """
+    try:
+        catalog = json.loads(catalog_context)
+    except (TypeError, ValueError, RecursionError):
+        return set()
+    fields = {"uri", "list_uri", "number", "type", "target_uris", "target_labels", "state_differences"}
+    if not isinstance(catalog, list):
+        return set()
+    for record in catalog:
+        if (
+            not isinstance(record, dict) or set(record) != fields
+            or not (is_resource_uri(record.get("uri")) or _is_source_file_iri(record.get("uri")))
+            or not (record["list_uri"] is None or isinstance(record["list_uri"], str))
+            or not (record["number"] is None or type(record["number"]) is int and record["number"] > 0)
+            or not (record["type"] is None or isinstance(record["type"], str))
+            or not isinstance(record["target_uris"], list)
+            or not all(isinstance(uri, str) for uri in record["target_uris"])
+            or not isinstance(record["target_labels"], dict)
+            or not all(isinstance(uri, str) and isinstance(labels, list) and all(isinstance(label, str) for label in labels)
+                       for uri, labels in record["target_labels"].items())
+            or not isinstance(record["state_differences"], list)
+        ):
+            return set()
+    return {record["uri"] for record in catalog if _is_source_file_iri(record["uri"])}
 
 
 def _valid_correction_candidate(value: Any) -> bool:
@@ -286,9 +318,12 @@ class AgentTeam:
             "Resolve intent without querying the graph or assuming all records are selected.",
         ))
         mode, uris = parsed.get("mode"), parsed.get("change_uris")
+        source_file_uris = _catalog_source_file_uris(catalog_context)
         if (
             not isinstance(mode, str) or mode not in {"CIA", "INFORMATIONAL", "NEEDS_SELECTION"}
-            or not isinstance(uris, list) or not all(is_resource_uri(uri) for uri in uris)
+            or not isinstance(uris, list) or not all(
+                is_resource_uri(uri) or isinstance(uri, str) and uri in source_file_uris for uri in uris
+            )
             or (mode == "CIA" and not uris) or (mode != "CIA" and uris)
         ):
             raise AgentError("The orchestration agent returned an invalid change-scope decision.")

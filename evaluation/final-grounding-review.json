@@ -1,0 +1,447 @@
+{
+  "schema_version": 1,
+  "reviewed_utc": "2026-11-17T16:51:50.068980+00:00",
+  "scope": "Final once-only cohort outcome and grounding audit after all eight reserved attempts were consumed; no tuning or reruns.",
+  "run_identity": "5f84f1a6660e5f9c008097469dad3733ffa0c43b59c4a0176c2f9a6abfa00c87",
+  "reviewed_case_count": 8,
+  "freeze_verification": {
+    "path": "evaluation/final-freeze.json",
+    "file_sha256": "2f9b53e8e7f38e2d4148b0070a986cb0fbe833f3b1f76e14d6220a2f4692c046",
+    "freeze_identity_recomputes": true,
+    "all_result_identities_match": true,
+    "current_frozen_implementation_file_hash_mismatches": [],
+    "current_runtime_matches": true,
+    "current_canonical_manifest_matches": true,
+    "current_development_source_review_matches": true,
+    "case_hash_metadata_matches_manifest": true,
+    "actual_scenario_rdf_or_workbook_content_reopened_for_this_audit": false,
+    "input_hash_verification_limit": "The runner checked source hashes during each attempt; this audit compares recorded case hashes and frozen manifest metadata without reopening RDF/workbook inputs."
+  },
+  "access_limits": {
+    "raw_evidence_from_saved_outputs_read": true,
+    "original_requests_from_saved_preflight_read": true,
+    "actual_source_rdf_or_workbook_opened": false,
+    "provider_requests_made": false,
+    "implementation_or_prompt_or_configuration_changes": false
+  },
+  "aggregate": {
+    "complete_bounded_source_analyses": 3,
+    "inference_incomplete_cases": 1,
+    "preflight_source_incomplete_skipped_cases": 4,
+    "actual_final_provider_inference_requests": 11,
+    "final_conservative_cost_upper_bound_usd": "2.151971250",
+    "all_four_generated_outputs_have_exact_selected_record_coverage": true,
+    "all_four_generated_outputs_have_resolving_narrative_references_and_exact_asset_uri_bindings": true,
+    "serious_unsupported_interpretation_issue_count": 0,
+    "classification_counts": {
+      "incomplete_target_mismatch_and_model_call_limit": 1,
+      "skipped_source_incomplete_under_frozen_adapter": 4,
+      "complete_bounded_source_analysis": 3
+    }
+  },
+  "interpretation_limits": [
+    "These are observed software/evidence outcomes, not eight passes or engineering impact accuracy.",
+    "Complete bounded source analysis does not establish physical correctness, applied engineering changes or full realization of a natural-language request.",
+    "EC14 reports a real unresolved request/formal-target disagreement and exhausts its four-call budget; its final consistency review remains unavailable.",
+    "Source-incomplete describes unresolved support under the frozen reader/adapter, not independently proven invalid source data or impossible engineering work.",
+    "The reviewer is an assistant, not an independent engineering reference annotator; physical precision/recall and consequence accuracy remain unavailable.",
+    "No code, prompts, configuration or selection were changed in response to final outcomes; all eight attempts remain consumed."
+  ],
+  "engineering_impact_accuracy_measured": false,
+  "cases": [
+    {
+      "id": "EC14",
+      "classification": "incomplete_target_mismatch_and_model_call_limit",
+      "runner_status": "completed",
+      "saved_result_path": "tmp/scenario-evaluation/5f84f1a6660e5f9c008097469dad3733ffa0c43b59c4a0176c2f9a6abfa00c87/live/EC14/result.json",
+      "saved_result_file_sha256": "c5348d593d262731c79d16cb596e0d92899edbcfd5cfe6b80e21a408da2868dc",
+      "result_sha256": "4c2c7ef2f1efa0f0d4749affd97c1b0f34a96e767c3e1ba40a5e44d61517b72e",
+      "frozen_case_sha256_metadata_matches": true,
+      "request_protocol": "workbook",
+      "request_mode": "original_workbook_request",
+      "original_workbook_request_from_saved_preflight": "Decrease the temperature of Pipe_TW_HV1_TW from 20.0 °C to 12.0 °C.",
+      "preflight_source_validation": "passed",
+      "formal_record_count": 1,
+      "formal_record_indices": [
+        0
+      ],
+      "formal_operations": [
+        "PATCH"
+      ],
+      "blocking_source_gaps": [],
+      "actual_provider_inference_requests": 4,
+      "provider_request_accounting_statuses": [
+        "settled",
+        "settled",
+        "settled",
+        "settled"
+      ],
+      "conservative_inference_cost_upper_bound_usd": "0.511854750",
+      "analysis_produced": true,
+      "full_natural_language_request_realization_verified": false,
+      "engineering_change_execution_established": false,
+      "serious_unsupported_interpretation_issues": [],
+      "review_note": "The request names Pipe_TW_HV1_TW, whereas the formal fragment resolves to Pipe_PR_Ventil. The output explicitly reports this unresolved correspondence, accurately compares Temperature20.0 to12.0 Double, and leaves the analysis incomplete. Four actual provider requests consumed the model-call limit; final consistency review was unavailable. Its bounded link paths and separate AML Temperature20/string/declared xs:double/degree-C facts match rows.",
+      "runner_complete": false,
+      "runner_consistency_checked": false,
+      "exact_analysis_record_coverage": true,
+      "runner_validation": {
+        "cited_reference_count": 5,
+        "engineering_accuracy_measured": false,
+        "errors": [],
+        "exact_record_coverage": true,
+        "valid": true
+      },
+      "early_stop_reasons": [
+        "Model-call or output-token budget reached during evidence refinement.",
+        "The final orchestration consistency check could not be completed."
+      ],
+      "needs_more_evidence": true,
+      "narrative_reference_count": 32,
+      "missing_narrative_references": [],
+      "asset_count": 3,
+      "distinct_asset_evidence_references": 5,
+      "asset_uri_binding_mismatches": [],
+      "reported_impact_level": "UNKNOWN",
+      "truncated_evidence_packets": 0,
+      "grounding_review_applicability": "Generated source-grounded interpretation checked against embedded raw evidence rows; engineering accuracy remains unmeasured."
+    },
+    {
+      "id": "EC19",
+      "classification": "skipped_source_incomplete_under_frozen_adapter",
+      "runner_status": "source_incomplete",
+      "saved_result_path": "tmp/scenario-evaluation/5f84f1a6660e5f9c008097469dad3733ffa0c43b59c4a0176c2f9a6abfa00c87/live/EC19/result.json",
+      "saved_result_file_sha256": "952e0d7afea4e1672f52422b1199610bff551430d4231a5030c49e7c520b53ec",
+      "result_sha256": null,
+      "frozen_case_sha256_metadata_matches": true,
+      "request_protocol": "workbook",
+      "request_mode": "original_workbook_request",
+      "original_workbook_request_from_saved_preflight": "Add a pipe named Pipe_T4_TB between Tank4_T4 and TB with pressure 3.0 kPa, temperature 30.0 °C, and flow 1.5 m³/h.",
+      "preflight_source_validation": "incomplete",
+      "formal_record_count": 1,
+      "formal_record_indices": [
+        0
+      ],
+      "formal_operations": [
+        "POST"
+      ],
+      "blocking_source_gaps": [
+        {
+          "change_uri": "file:///E:/sites/LLM4CIA/RDF-based%20EC%20Senarios/https%3A%2F%2Fwww.aut.ruhr-uni-bochum.de%2FSM_Formalized_Change_Engineering%2Fsubmodel-elements%2FChangeRecords%5B0%5D.None",
+          "warnings": [
+            "AML target is missing or ambiguous; no unique correspondence is established."
+          ]
+        }
+      ],
+      "actual_provider_inference_requests": 0,
+      "provider_request_accounting_statuses": [],
+      "conservative_inference_cost_upper_bound_usd": "0.000000000",
+      "analysis_produced": false,
+      "full_natural_language_request_realization_verified": false,
+      "engineering_change_execution_established": false,
+      "serious_unsupported_interpretation_issues": [],
+      "review_note": "Preflight POST creation has no uniquely resolved AML target under the frozen adapter. No provider inference or impact analysis was attempted. This is an unresolved input/support limitation, not an engineering correctness label or a claim that the requested new pipe cannot be created.",
+      "runner_complete": null,
+      "runner_consistency_checked": null,
+      "exact_analysis_record_coverage": null,
+      "narrative_reference_count": 0,
+      "missing_narrative_references": [],
+      "asset_uri_binding_mismatches": [],
+      "grounding_review_applicability": "No generated impact analysis; preflight outcome and zero provider dispatch audited."
+    },
+    {
+      "id": "EC28",
+      "classification": "complete_bounded_source_analysis",
+      "runner_status": "completed",
+      "saved_result_path": "tmp/scenario-evaluation/5f84f1a6660e5f9c008097469dad3733ffa0c43b59c4a0176c2f9a6abfa00c87/live/EC28/result.json",
+      "saved_result_file_sha256": "affcd8a8b640e87d6a68ed12eac76e4cf064b6c72017deda0915783fadeef5e6",
+      "result_sha256": "d2b5f03ebdbd840d0d66baab0cbf471f3ddae1aebbf9d8af0be7dcd8ef3b87d4",
+      "frozen_case_sha256_metadata_matches": true,
+      "request_protocol": "workbook",
+      "request_mode": "original_workbook_request",
+      "original_workbook_request_from_saved_preflight": "Update the temperature of K1_Product_Side from 20.0 C to 8.0 C.",
+      "preflight_source_validation": "passed",
+      "formal_record_count": 1,
+      "formal_record_indices": [
+        0
+      ],
+      "formal_operations": [
+        "PATCH"
+      ],
+      "blocking_source_gaps": [],
+      "actual_provider_inference_requests": 2,
+      "provider_request_accounting_statuses": [
+        "settled",
+        "settled"
+      ],
+      "conservative_inference_cost_upper_bound_usd": "0.374426250",
+      "analysis_produced": true,
+      "full_natural_language_request_realization_verified": false,
+      "engineering_change_execution_established": false,
+      "serious_unsupported_interpretation_issues": [],
+      "review_note": "The requested K1_Product_Side Temperature20.0 to8.0 edit matches the formal PATCH and AAS Double declarations. Separate AML Temperature20 is an RDF string with xs:double declaration and degree-C unit. Parent/children, five interfaces, four links and two-link pipe-owner paths are distinguished; no physical propagation, severity or applied update is claimed.",
+      "runner_complete": true,
+      "runner_consistency_checked": true,
+      "exact_analysis_record_coverage": true,
+      "runner_validation": {
+        "cited_reference_count": 9,
+        "engineering_accuracy_measured": false,
+        "errors": [],
+        "exact_record_coverage": true,
+        "valid": true
+      },
+      "early_stop_reasons": [],
+      "needs_more_evidence": false,
+      "narrative_reference_count": 35,
+      "missing_narrative_references": [],
+      "asset_count": 11,
+      "distinct_asset_evidence_references": 9,
+      "asset_uri_binding_mismatches": [],
+      "reported_impact_level": "UNKNOWN",
+      "truncated_evidence_packets": 0,
+      "grounding_review_applicability": "Generated source-grounded interpretation checked against embedded raw evidence rows; engineering accuracy remains unmeasured."
+    },
+    {
+      "id": "EC32",
+      "classification": "skipped_source_incomplete_under_frozen_adapter",
+      "runner_status": "source_incomplete",
+      "saved_result_path": "tmp/scenario-evaluation/5f84f1a6660e5f9c008097469dad3733ffa0c43b59c4a0176c2f9a6abfa00c87/live/EC32/result.json",
+      "saved_result_file_sha256": "f00d4b151fb820db5a61c5a1b5feead228429737ddb330a30f5be28436bce64f",
+      "result_sha256": null,
+      "frozen_case_sha256_metadata_matches": true,
+      "request_protocol": "workbook",
+      "request_mode": "original_workbook_request",
+      "original_workbook_request_from_saved_preflight": "Add a new pipe Pipe_X1_TB between X1 and TB  with pressure 2.0 kPa, temperature 25.0 °C, and flow 3 m³/h.",
+      "preflight_source_validation": "incomplete",
+      "formal_record_count": 1,
+      "formal_record_indices": [
+        0
+      ],
+      "formal_operations": [
+        "POST"
+      ],
+      "blocking_source_gaps": [
+        {
+          "change_uri": "file:///E:/sites/LLM4CIA/RDF-based%20EC%20Senarios/https%3A%2F%2Fwww.aut.ruhr-uni-bochum.de%2FSM_Formalized_Change_Engineering%2Fsubmodel-elements%2FChangeRecords%5B0%5D.None",
+          "warnings": [
+            "AML target is missing or ambiguous; no unique correspondence is established."
+          ]
+        }
+      ],
+      "actual_provider_inference_requests": 0,
+      "provider_request_accounting_statuses": [],
+      "conservative_inference_cost_upper_bound_usd": "0.000000000",
+      "analysis_produced": false,
+      "full_natural_language_request_realization_verified": false,
+      "engineering_change_execution_established": false,
+      "serious_unsupported_interpretation_issues": [],
+      "review_note": "Preflight POST creation has no uniquely resolved AML target under the frozen adapter. No provider inference or impact analysis was attempted; no conclusion about engineering feasibility is established.",
+      "runner_complete": null,
+      "runner_consistency_checked": null,
+      "exact_analysis_record_coverage": null,
+      "narrative_reference_count": 0,
+      "missing_narrative_references": [],
+      "asset_uri_binding_mismatches": [],
+      "grounding_review_applicability": "No generated impact analysis; preflight outcome and zero provider dispatch audited."
+    },
+    {
+      "id": "EC34",
+      "classification": "skipped_source_incomplete_under_frozen_adapter",
+      "runner_status": "source_incomplete",
+      "saved_result_path": "tmp/scenario-evaluation/5f84f1a6660e5f9c008097469dad3733ffa0c43b59c4a0176c2f9a6abfa00c87/live/EC34/result.json",
+      "saved_result_file_sha256": "a8a50c22162ef0756a4e5133de673076f15f33b80cb00a154bfb305457890d2d",
+      "result_sha256": null,
+      "frozen_case_sha256_metadata_matches": true,
+      "request_protocol": "workbook",
+      "request_mode": "original_workbook_request",
+      "original_workbook_request_from_saved_preflight": "Increase the rotational speed of TB to 400rpm and delete the temperature attribute for Tank3_T3",
+      "preflight_source_validation": "incomplete",
+      "formal_record_count": 2,
+      "formal_record_indices": [
+        0,
+        1
+      ],
+      "formal_operations": [
+        "DELETE",
+        "PATCH"
+      ],
+      "blocking_source_gaps": [
+        {
+          "change_uri": "file:///E:/sites/LLM4CIA/RDF-based%20EC%20Senarios/https%3A%2F%2Fwww.aut.ruhr-uni-bochum.de%2FSM_Formalized_Change_Engineering%2Fsubmodel-elements%2FChangeRecords%5B1%5D.None",
+          "warnings": [
+            "State values lack one unambiguous resolved technical submodel root.",
+            "current_state reference has no resolved technical property values in the available graph.",
+            "changed_state reference has no resolved technical property values in the available graph."
+          ]
+        }
+      ],
+      "actual_provider_inference_requests": 0,
+      "provider_request_accounting_statuses": [],
+      "conservative_inference_cost_upper_bound_usd": "0.000000000",
+      "analysis_produced": false,
+      "full_natural_language_request_realization_verified": false,
+      "engineering_change_execution_established": false,
+      "serious_unsupported_interpretation_issues": [],
+      "review_note": "Two formal records, DELETE and PATCH, are selected. The PATCH has unresolved current/changed technical-state roots or property values. The runner skips inference for the case rather than inventing state values. No full natural-language-request interpretation or impact answer was produced.",
+      "runner_complete": null,
+      "runner_consistency_checked": null,
+      "exact_analysis_record_coverage": null,
+      "narrative_reference_count": 0,
+      "missing_narrative_references": [],
+      "asset_uri_binding_mismatches": [],
+      "grounding_review_applicability": "No generated impact analysis; preflight outcome and zero provider dispatch audited."
+    },
+    {
+      "id": "EC39",
+      "classification": "complete_bounded_source_analysis",
+      "runner_status": "completed",
+      "saved_result_path": "tmp/scenario-evaluation/5f84f1a6660e5f9c008097469dad3733ffa0c43b59c4a0176c2f9a6abfa00c87/live/EC39/result.json",
+      "saved_result_file_sha256": "41007b5e2b1baebfed45877507192f5bfa75cd43037ea190df480256f02c7c8c",
+      "result_sha256": "9624eaadb9561b1bed1fa7a600e3b1a1a9d684d429bf489ddaffbe72603e2b80",
+      "frozen_case_sha256_metadata_matches": true,
+      "request_protocol": "workbook",
+      "request_mode": "original_workbook_request",
+      "original_workbook_request_from_saved_preflight": "Reduce and change the temperature of Condensers of K1_Product_Side and K2_Product_Side to 5.0 °C",
+      "preflight_source_validation": "passed",
+      "formal_record_count": 2,
+      "formal_record_indices": [
+        0,
+        1
+      ],
+      "formal_operations": [
+        "PATCH",
+        "PATCH"
+      ],
+      "blocking_source_gaps": [],
+      "actual_provider_inference_requests": 2,
+      "provider_request_accounting_statuses": [
+        "settled",
+        "settled"
+      ],
+      "conservative_inference_cost_upper_bound_usd": "0.666432250",
+      "analysis_produced": true,
+      "full_natural_language_request_realization_verified": false,
+      "engineering_change_execution_established": false,
+      "serious_unsupported_interpretation_issues": [],
+      "review_note": "Both requested condenser product-side targets are represented by distinct PATCH records, each comparing AAS Temperature20.0 to5.0 with Double declaration. Separate AML Temperature20/string/xs:double/degree-C attributes, parent/child hierarchy and two-link interface-owner paths match rows. No applied update, physical propagation or severity is inferred.",
+      "runner_complete": true,
+      "runner_consistency_checked": true,
+      "exact_analysis_record_coverage": true,
+      "runner_validation": {
+        "cited_reference_count": 20,
+        "engineering_accuracy_measured": false,
+        "errors": [],
+        "exact_record_coverage": true,
+        "valid": true
+      },
+      "early_stop_reasons": [],
+      "needs_more_evidence": false,
+      "narrative_reference_count": 60,
+      "missing_narrative_references": [],
+      "asset_count": 21,
+      "distinct_asset_evidence_references": 20,
+      "asset_uri_binding_mismatches": [],
+      "reported_impact_level": "UNKNOWN",
+      "truncated_evidence_packets": 0,
+      "grounding_review_applicability": "Generated source-grounded interpretation checked against embedded raw evidence rows; engineering accuracy remains unmeasured."
+    },
+    {
+      "id": "EC44",
+      "classification": "skipped_source_incomplete_under_frozen_adapter",
+      "runner_status": "source_incomplete",
+      "saved_result_path": "tmp/scenario-evaluation/5f84f1a6660e5f9c008097469dad3733ffa0c43b59c4a0176c2f9a6abfa00c87/live/EC44/result.json",
+      "saved_result_file_sha256": "383d01b05ee5451836293f30eea1c97dd385f763d1335206a2dd5321968e42f0",
+      "result_sha256": null,
+      "frozen_case_sha256_metadata_matches": true,
+      "request_protocol": "workbook",
+      "request_mode": "original_workbook_request",
+      "original_workbook_request_from_saved_preflight": "Add a pipe Pipe_V1_T1T2 between Tank1_T1 and Tank2_T2 with pressure 5.0 kPa, temperature 35.0 °C and flow 1.2 m³/h with proper relations with Tank1_T1 and Tank2_T2",
+      "preflight_source_validation": "incomplete",
+      "formal_record_count": 1,
+      "formal_record_indices": [
+        0
+      ],
+      "formal_operations": [
+        "POST"
+      ],
+      "blocking_source_gaps": [
+        {
+          "change_uri": "file:///E:/sites/LLM4CIA/RDF-based%20EC%20Senarios/https%3A%2F%2Fwww.aut.ruhr-uni-bochum.de%2FSM_Formalized_Change_Engineering%2Fsubmodel-elements%2FChangeRecords%5B0%5D.None",
+          "warnings": [
+            "AML target is missing or ambiguous; no unique correspondence is established.",
+            "State values lack one unambiguous resolved technical submodel root.",
+            "changed_state reference has no resolved technical property values in the available graph."
+          ]
+        }
+      ],
+      "actual_provider_inference_requests": 0,
+      "provider_request_accounting_statuses": [],
+      "conservative_inference_cost_upper_bound_usd": "0.000000000",
+      "analysis_produced": false,
+      "full_natural_language_request_realization_verified": false,
+      "engineering_change_execution_established": false,
+      "serious_unsupported_interpretation_issues": [],
+      "review_note": "POST creation has no unique resolved AML target and no unambiguous resolved changed technical-state property values under the frozen adapter. No provider inference occurred; the requested pipe and relations were not analyzed or established.",
+      "runner_complete": null,
+      "runner_consistency_checked": null,
+      "exact_analysis_record_coverage": null,
+      "narrative_reference_count": 0,
+      "missing_narrative_references": [],
+      "asset_uri_binding_mismatches": [],
+      "grounding_review_applicability": "No generated impact analysis; preflight outcome and zero provider dispatch audited."
+    },
+    {
+      "id": "EC47",
+      "classification": "complete_bounded_source_analysis",
+      "runner_status": "completed",
+      "saved_result_path": "tmp/scenario-evaluation/5f84f1a6660e5f9c008097469dad3733ffa0c43b59c4a0176c2f9a6abfa00c87/live/EC47/result.json",
+      "saved_result_file_sha256": "435ac8932649b5084b7afa7ca00004f6be2c4a2deaaba103e2eab82cd10982e6",
+      "result_sha256": "423cf2c4e7fa4afee935a19e6df417be9aa75490b05e0bdec3505f723781a166",
+      "frozen_case_sha256_metadata_matches": true,
+      "request_protocol": "workbook",
+      "request_mode": "original_workbook_request",
+      "original_workbook_request_from_saved_preflight": "Increase the pressure of PR_Pumpe to 2kPa and delete the temperature attribute for PR_Pumpe",
+      "preflight_source_validation": "passed",
+      "formal_record_count": 1,
+      "formal_record_indices": [
+        0
+      ],
+      "formal_operations": [
+        "PUT"
+      ],
+      "blocking_source_gaps": [],
+      "actual_provider_inference_requests": 3,
+      "provider_request_accounting_statuses": [
+        "settled",
+        "settled",
+        "settled"
+      ],
+      "conservative_inference_cost_upper_bound_usd": "0.599258000",
+      "analysis_produced": true,
+      "full_natural_language_request_realization_verified": false,
+      "engineering_change_execution_established": false,
+      "serious_unsupported_interpretation_issues": [],
+      "review_note": "One formal PUT supports proposed Pressure1.0 to2.0 Double plus omission of Temperature20.0 Double from its replacement technical state. The output correctly distinguishes this from separate records or an executed AML attribute deletion. Current AML Pressure1 and Temperature20 remain string literals with xs:double declarations and kPa/degree-C units. Attribute resources, pump instance, interfaces and two-link neighbor owners remain distinct; physical effects remain unestablished.",
+      "runner_complete": true,
+      "runner_consistency_checked": true,
+      "exact_analysis_record_coverage": true,
+      "runner_validation": {
+        "cited_reference_count": 26,
+        "engineering_accuracy_measured": false,
+        "errors": [],
+        "exact_record_coverage": true,
+        "valid": true
+      },
+      "early_stop_reasons": [],
+      "needs_more_evidence": false,
+      "narrative_reference_count": 74,
+      "missing_narrative_references": [],
+      "asset_count": 18,
+      "distinct_asset_evidence_references": 26,
+      "asset_uri_binding_mismatches": [],
+      "reported_impact_level": "UNKNOWN",
+      "truncated_evidence_packets": 0,
+      "grounding_review_applicability": "Generated source-grounded interpretation checked against embedded raw evidence rows; engineering accuracy remains unmeasured."
+    }
+  ]
+}

@@ -1,0 +1,2677 @@
+{
+  "schema_version": 1,
+  "source_commit": "fa8ed4612449c770a93780c3cac40a5fd742dc34",
+  "manifest_sha256": "6246e4abb4bc874d1bfdff74e2bfeeb81bded62395a64054aeeb1518f0eaf1b2",
+  "workbook_sha256": "5362917dcad23d31b982659d419f7ceacf5b2f8d4e1da3dff3aa91ea395c5bee",
+  "baseline_aml_sha256": "cba72824d57cee76ab7b32c5fc15fb08f21fbd2f78426da9ecd39255cc183f74",
+  "audit_stage": "After parent-reported completion of the frozen 5f84 implementation final cohort, before this independent auditor saw any model outputs or feedback. No results were read.",
+  "scope": "Exactly the eight frozen holdout raw inputs, their workbook rows and the existing frozen AML baseline. No implementation or manifest edits, provider calls, input corrections or expected-impact labels.",
+  "criteria": [
+    "Verify frozen file hashes and exact workbook row/filename provenance.",
+    "Preserve explicit source list indices and reject order inferred from serialization.",
+    "Resolve terminal UUID target keys only against actual typed AML UUID resources; distinguish this from absent hasID triples.",
+    "Resolve state and planned relation identifier references only by exact Identifiable/id equality and report cardinality.",
+    "Check operation-specific state availability; DELETE has no mandatory replacement state, POST needs its creation state, PATCH/PUT need old/new state under the existing contract.",
+    "Compare literal requested target/value strings with supplied RDF observations, without inventing unit conversions, scope, or physical consequences.",
+    "Do not call a future POST asset invalid merely because it has no existing AML target; distinguish source identity/reference gaps from creation-anchor adapter coverage.",
+    "Report source scope ambiguity separately from confirmed identity contradictions."
+  ],
+  "limitations": [
+    "No model responses, validator statuses, final outputs or feedback were read. These observations cannot diagnose model accuracy or assign a model failure.",
+    "Resource limits, input/output budgets and implementation anchor support are not assessed from source RDF alone.",
+    "No expert engineering impact answer key exists in the workbook; none was authored."
+  ],
+  "aggregate": {
+    "source_cases_reviewed": 8,
+    "named_record_count": 10,
+    "blank_record_count": 0,
+    "all_record_indices_explicit_unique": true,
+    "operation_record_counts": {
+      "PATCH": 5,
+      "POST": 3,
+      "DELETE": 1,
+      "PUT": 1
+    },
+    "typed_existing_AML_uuid_target_count": 7,
+    "current_or_changed_state_reference_count": 16,
+    "unique_exact_state_reference_matches": 15,
+    "unresolved_state_reference_count": 1,
+    "source_conflict_case_ids": [
+      "EC14"
+    ],
+    "source_gap_case_ids": [
+      "EC32",
+      "EC44"
+    ],
+    "source_warning_case_ids": [
+      "EC19",
+      "EC32",
+      "EC34",
+      "EC44"
+    ],
+    "creation_cases_with_no_current_target_reference": [
+      "EC19",
+      "EC32",
+      "EC44"
+    ],
+    "cases_without_detected_conflicts_gaps_or_warnings": [
+      "EC28",
+      "EC39",
+      "EC47"
+    ],
+    "planned_relation_reference_count": 12,
+    "unresolved_planned_relation_reference_count": 2
+  },
+  "cases": [
+    {
+      "id": "EC14",
+      "source_path": "RDF-based EC Senarios/EC14.ttl",
+      "source_sha256": "b4f467e43b424db77eaea652e0e27ea6e864fb128fd739518bbebbb0c0137c58",
+      "source_hash_matches_manifest": true,
+      "workbook_row": 15,
+      "category": "C1",
+      "triple_count": 156237,
+      "change_submodels": [
+        {
+          "names": [
+            "FormalizedEngineeringChange"
+          ],
+          "resource_kind": "uri",
+          "instance_kind": [
+            "https://admin-shell.io/aas/3/0/ModellingKind/Instance"
+          ],
+          "change_records_lists": 1
+        }
+      ],
+      "change_lists": [
+        {
+          "resource_kind": "uri",
+          "order_relevant": [
+            "true"
+          ],
+          "record_count": 1
+        }
+      ],
+      "record_count": 1,
+      "record_indices_explicit_unique": true,
+      "operations": {
+        "PATCH": 1
+      },
+      "source_aas_predicate_namespaces": [
+        "https://admin-shell.io/aas/3/0/",
+        "https://admin-shell.io/aas/3/0/AbstractLangString/",
+        "https://admin-shell.io/aas/3/0/AdministrativeInformation/",
+        "https://admin-shell.io/aas/3/0/AssetAdministrationShell/",
+        "https://admin-shell.io/aas/3/0/AssetInformation/",
+        "https://admin-shell.io/aas/3/0/DataSpecificationIec61360/",
+        "https://admin-shell.io/aas/3/0/EmbeddedDataSpecification/",
+        "https://admin-shell.io/aas/3/0/Entity/",
+        "https://admin-shell.io/aas/3/0/File/",
+        "https://admin-shell.io/aas/3/0/HasDataSpecification/",
+        "https://admin-shell.io/aas/3/0/HasKind/",
+        "https://admin-shell.io/aas/3/0/HasSemantics/",
+        "https://admin-shell.io/aas/3/0/Identifiable/",
+        "https://admin-shell.io/aas/3/0/Key/",
+        "https://admin-shell.io/aas/3/0/Property/",
+        "https://admin-shell.io/aas/3/0/Qualifiable/",
+        "https://admin-shell.io/aas/3/0/Qualifier/",
+        "https://admin-shell.io/aas/3/0/Referable/",
+        "https://admin-shell.io/aas/3/0/Reference/",
+        "https://admin-shell.io/aas/3/0/ReferenceElement/",
+        "https://admin-shell.io/aas/3/0/RelationshipElement/",
+        "https://admin-shell.io/aas/3/0/Submodel/",
+        "https://admin-shell.io/aas/3/0/SubmodelElementCollection/",
+        "https://admin-shell.io/aas/3/0/SubmodelElementList/"
+      ],
+      "records": [
+        {
+          "index": 0,
+          "index_values": [
+            "0"
+          ],
+          "resource_kind": "uri",
+          "operations": [
+            "PATCH"
+          ],
+          "targets": [
+            {
+              "reference_kind": "blank",
+              "reference_types": [
+                "https://admin-shell.io/aas/3/0/ReferenceTypes/ExternalReference"
+              ],
+              "keys_order_explicit_unique": true,
+              "target_uuid_key": "b593944b-a888-4572-a192-09c4b66591ac",
+              "aml_uuid_uri": "https://w3id.org/hsu-aut/AutomationML#b593944b-a888-4572-a192-09c4b66591ac",
+              "actual_aml_subject_exists": true,
+              "aml_types": [
+                "https://w3id.org/hsu-aut/AutomationML#InternalElement",
+                "https://w3id.org/hsu-aut/AutomationML#TE_SystemUnitClassLibrary/Pipe"
+              ],
+              "aml_names": [
+                "Pipe_PR_Ventil"
+              ],
+              "exact_hasID_match_count": 0,
+              "normalized_hasID_match_count": 0
+            }
+          ],
+          "operation_state_requirements": {
+            "current": true,
+            "changed": true
+          },
+          "required_literal_state_available": {
+            "current": true,
+            "changed": true
+          },
+          "current_states": [
+            {
+              "reference_root_kind": "uri",
+              "references": [
+                {
+                  "resource_kind": "blank",
+                  "reference_types": [
+                    "https://admin-shell.io/aas/3/0/ReferenceTypes/ModelReference"
+                  ],
+                  "rdf_types": [
+                    "https://admin-shell.io/aas/3/0/Reference"
+                  ],
+                  "keys_order_is_explicit_unique": true,
+                  "keys": [
+                    {
+                      "resource_kind": "blank",
+                      "index": 0,
+                      "index_values": [
+                        "0"
+                      ],
+                      "type": [
+                        "https://admin-shell.io/aas/3/0/KeyTypes/Submodel"
+                      ],
+                      "values": [
+                        {
+                          "kind": "literal",
+                          "value": "https://www.aut.ruhr-uni-bochum.de/SM_Pipe_TW_HV1_TW"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "identifier_resolutions": [
+                {
+                  "identifier": "https://www.aut.ruhr-uni-bochum.de/SM_Pipe_TW_HV1_TW",
+                  "exact_identifiable_id_matches": 1,
+                  "matched_resource_kinds": [
+                    "uri"
+                  ]
+                }
+              ],
+              "resolved_literal_count": 12,
+              "state_root_idShort": [
+                "TechnicalData_Pipe_TW_HV1_TW"
+              ],
+              "technical_property_literals": [
+                {
+                  "path": [
+                    "TechnicalData_Pipe_TW_HV1_TW",
+                    "TechnicalProperties",
+                    "Flow"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "1.0"
+                  }
+                },
+                {
+                  "path": [
+                    "TechnicalData_Pipe_TW_HV1_TW",
+                    "TechnicalProperties",
+                    "Pressure"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "1.0"
+                  }
+                },
+                {
+                  "path": [
+                    "TechnicalData_Pipe_TW_HV1_TW",
+                    "TechnicalProperties",
+                    "Temperature"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "20.0"
+                  }
+                }
+              ],
+              "traversal_truncated": false
+            }
+          ],
+          "changed_states": [
+            {
+              "reference_root_kind": "uri",
+              "references": [
+                {
+                  "resource_kind": "blank",
+                  "reference_types": [
+                    "https://admin-shell.io/aas/3/0/ReferenceTypes/ModelReference"
+                  ],
+                  "rdf_types": [
+                    "https://admin-shell.io/aas/3/0/Reference"
+                  ],
+                  "keys_order_is_explicit_unique": true,
+                  "keys": [
+                    {
+                      "resource_kind": "blank",
+                      "index": 0,
+                      "index_values": [
+                        "0"
+                      ],
+                      "type": [
+                        "https://admin-shell.io/aas/3/0/KeyTypes/Submodel"
+                      ],
+                      "values": [
+                        {
+                          "kind": "literal",
+                          "value": "https://www.aut.ruhr-uni-bochum.de/New_SM_Pipe_TW_HV1_TW"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "identifier_resolutions": [
+                {
+                  "identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_Pipe_TW_HV1_TW",
+                  "exact_identifiable_id_matches": 1,
+                  "matched_resource_kinds": [
+                    "uri"
+                  ]
+                }
+              ],
+              "resolved_literal_count": 12,
+              "state_root_idShort": [
+                "New_TechnicalData_Pipe_TW_HV1_TW"
+              ],
+              "technical_property_literals": [
+                {
+                  "path": [
+                    "New_TechnicalData_Pipe_TW_HV1_TW",
+                    "TechnicalProperties",
+                    "Flow"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "1.0"
+                  }
+                },
+                {
+                  "path": [
+                    "New_TechnicalData_Pipe_TW_HV1_TW",
+                    "TechnicalProperties",
+                    "Pressure"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "1.0"
+                  }
+                },
+                {
+                  "path": [
+                    "New_TechnicalData_Pipe_TW_HV1_TW",
+                    "TechnicalProperties",
+                    "Temperature"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "12.0"
+                  }
+                }
+              ],
+              "traversal_truncated": false
+            }
+          ]
+        }
+      ],
+      "planned_relation_endpoint_observations": [],
+      "source_conflicts": [
+        {
+          "kind": "request_target_disagrees_with_rdf_uuid",
+          "record_index": 0,
+          "workbook_cell": "Tabellenblatt1!B15",
+          "request_excerpt": "Decrease the temperature of Pipe_TW_HV1_TW from 20.0 °C to 12.0 °C.",
+          "requested_named_asset": "Pipe_TW_HV1_TW",
+          "unique_aml_subject_for_requested_name": "https://w3id.org/hsu-aut/AutomationML#21fba7af-1dcb-4be0-97b9-3b53aaba550a",
+          "target_uuid_key": "b593944b-a888-4572-a192-09c4b66591ac",
+          "actual_target_aml_name": "Pipe_PR_Ventil",
+          "current_state_root_idShort": [
+            "TechnicalData_Pipe_TW_HV1_TW"
+          ],
+          "interpretation": "The exact UUID selects a different uniquely named existing AML asset than the input text and current-state name. Neither identity is silently replaced."
+        }
+      ],
+      "source_gaps": [],
+      "source_warnings": []
+    },
+    {
+      "id": "EC19",
+      "source_path": "RDF-based EC Senarios/EC19.ttl",
+      "source_sha256": "62f6c1996df80f91628339d9e92225b96dff693e11443b16bc1750c7e3486c91",
+      "source_hash_matches_manifest": true,
+      "workbook_row": 20,
+      "category": "C2",
+      "triple_count": 156186,
+      "change_submodels": [
+        {
+          "names": [
+            "FormalizedEngineeringChange"
+          ],
+          "resource_kind": "uri",
+          "instance_kind": [
+            "https://admin-shell.io/aas/3/0/ModellingKind/Instance"
+          ],
+          "change_records_lists": 1
+        }
+      ],
+      "change_lists": [
+        {
+          "resource_kind": "uri",
+          "order_relevant": [
+            "true"
+          ],
+          "record_count": 1
+        }
+      ],
+      "record_count": 1,
+      "record_indices_explicit_unique": true,
+      "operations": {
+        "POST": 1
+      },
+      "source_aas_predicate_namespaces": [
+        "https://admin-shell.io/aas/3/0/",
+        "https://admin-shell.io/aas/3/0/AbstractLangString/",
+        "https://admin-shell.io/aas/3/0/AdministrativeInformation/",
+        "https://admin-shell.io/aas/3/0/AssetAdministrationShell/",
+        "https://admin-shell.io/aas/3/0/AssetInformation/",
+        "https://admin-shell.io/aas/3/0/DataSpecificationIec61360/",
+        "https://admin-shell.io/aas/3/0/EmbeddedDataSpecification/",
+        "https://admin-shell.io/aas/3/0/Entity/",
+        "https://admin-shell.io/aas/3/0/File/",
+        "https://admin-shell.io/aas/3/0/HasDataSpecification/",
+        "https://admin-shell.io/aas/3/0/HasKind/",
+        "https://admin-shell.io/aas/3/0/HasSemantics/",
+        "https://admin-shell.io/aas/3/0/Identifiable/",
+        "https://admin-shell.io/aas/3/0/Key/",
+        "https://admin-shell.io/aas/3/0/Property/",
+        "https://admin-shell.io/aas/3/0/Qualifiable/",
+        "https://admin-shell.io/aas/3/0/Qualifier/",
+        "https://admin-shell.io/aas/3/0/Referable/",
+        "https://admin-shell.io/aas/3/0/Reference/",
+        "https://admin-shell.io/aas/3/0/ReferenceElement/",
+        "https://admin-shell.io/aas/3/0/RelationshipElement/",
+        "https://admin-shell.io/aas/3/0/Submodel/",
+        "https://admin-shell.io/aas/3/0/SubmodelElementCollection/",
+        "https://admin-shell.io/aas/3/0/SubmodelElementList/"
+      ],
+      "records": [
+        {
+          "index": 0,
+          "index_values": [
+            "0"
+          ],
+          "resource_kind": "uri",
+          "operations": [
+            "POST"
+          ],
+          "targets": [],
+          "operation_state_requirements": {
+            "current": false,
+            "changed": true
+          },
+          "required_literal_state_available": {
+            "current": true,
+            "changed": true
+          },
+          "current_states": [],
+          "changed_states": [
+            {
+              "reference_root_kind": "uri",
+              "references": [
+                {
+                  "resource_kind": "blank",
+                  "reference_types": [
+                    "https://admin-shell.io/aas/3/0/ReferenceTypes/ModelReference"
+                  ],
+                  "rdf_types": [
+                    "https://admin-shell.io/aas/3/0/Reference"
+                  ],
+                  "keys_order_is_explicit_unique": true,
+                  "keys": [
+                    {
+                      "resource_kind": "blank",
+                      "index": 0,
+                      "index_values": [
+                        "0"
+                      ],
+                      "type": [
+                        "https://admin-shell.io/aas/3/0/KeyTypes/Submodel"
+                      ],
+                      "values": [
+                        {
+                          "kind": "literal",
+                          "value": "https://www.aut.ruhr-uni-bochum.de/New_SM_Pipe_T4_TB"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "identifier_resolutions": [
+                {
+                  "identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_Pipe_T4_TB",
+                  "exact_identifiable_id_matches": 1,
+                  "matched_resource_kinds": [
+                    "uri"
+                  ]
+                }
+              ],
+              "resolved_literal_count": 12,
+              "state_root_idShort": [
+                "New_TechnicalData_Pipe_T4_TB"
+              ],
+              "technical_property_literals": [
+                {
+                  "path": [
+                    "New_TechnicalData_Pipe_T4_TB",
+                    "TechnicalProperties",
+                    "Flow"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "1.5"
+                  }
+                },
+                {
+                  "path": [
+                    "New_TechnicalData_Pipe_T4_TB",
+                    "TechnicalProperties",
+                    "Pressure"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "3.0"
+                  }
+                },
+                {
+                  "path": [
+                    "New_TechnicalData_Pipe_T4_TB",
+                    "TechnicalProperties",
+                    "Temperature"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "30.0"
+                  }
+                }
+              ],
+              "traversal_truncated": false
+            }
+          ]
+        }
+      ],
+      "planned_relation_endpoint_observations": [
+        {
+          "relation_index_values": [
+            "0"
+          ],
+          "side": "first",
+          "reference_types": [
+            "https://admin-shell.io/aas/3/0/ReferenceTypes/ExternalReference"
+          ],
+          "key_index_values": [
+            "0"
+          ],
+          "key_types": [
+            "https://admin-shell.io/aas/3/0/KeyTypes/GlobalReference"
+          ],
+          "reference_identifier": "https://www.aut.ruhr-uni-bochum.de/SM_TB",
+          "exact_Identifiable_id_match_count": 1,
+          "matched_root_idShort": [
+            "TechnicalData_TB"
+          ]
+        },
+        {
+          "relation_index_values": [
+            "0"
+          ],
+          "side": "second",
+          "reference_types": [
+            "https://admin-shell.io/aas/3/0/ReferenceTypes/ExternalReference"
+          ],
+          "key_index_values": [
+            "0"
+          ],
+          "key_types": [
+            "https://admin-shell.io/aas/3/0/KeyTypes/GlobalReference"
+          ],
+          "reference_identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_Pipe_T4_TB",
+          "exact_Identifiable_id_match_count": 1,
+          "matched_root_idShort": [
+            "New_TechnicalData_Pipe_T4_TB"
+          ]
+        },
+        {
+          "relation_index_values": [
+            "1"
+          ],
+          "side": "first",
+          "reference_types": [
+            "https://admin-shell.io/aas/3/0/ReferenceTypes/ExternalReference"
+          ],
+          "key_index_values": [
+            "0"
+          ],
+          "key_types": [
+            "https://admin-shell.io/aas/3/0/KeyTypes/GlobalReference"
+          ],
+          "reference_identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_Pipe_T4_TB",
+          "exact_Identifiable_id_match_count": 1,
+          "matched_root_idShort": [
+            "New_TechnicalData_Pipe_T4_TB"
+          ]
+        },
+        {
+          "relation_index_values": [
+            "1"
+          ],
+          "side": "second",
+          "reference_types": [
+            "https://admin-shell.io/aas/3/0/ReferenceTypes/ExternalReference"
+          ],
+          "key_index_values": [
+            "0"
+          ],
+          "key_types": [
+            "https://admin-shell.io/aas/3/0/KeyTypes/GlobalReference"
+          ],
+          "reference_identifier": "https://www.aut.ruhr-uni-bochum.de/SM_Tank4_T4",
+          "exact_Identifiable_id_match_count": 1,
+          "matched_root_idShort": [
+            "TechnicalData_Tank4_T4"
+          ]
+        }
+      ],
+      "source_conflicts": [],
+      "source_gaps": [],
+      "source_warnings": [
+        {
+          "kind": "future_asset_has_no_current_AMLElement_reference",
+          "record_index": 0,
+          "interpretation": "Absence of a future asset from existing AML and lack of a current mutation-target reference is not by itself contradictory input. A creation-capable adapter must preserve the explicit new-state identity and planned relation anchors. This is an unsupported-anchor/operation-coverage concern, separate from input-quality gaps."
+        }
+      ]
+    },
+    {
+      "id": "EC28",
+      "source_path": "RDF-based EC Senarios/EC28.ttl",
+      "source_sha256": "877d07c720c1156b5e715c5a5c2cfbff5044606f700fbf49789dfe21831873b2",
+      "source_hash_matches_manifest": true,
+      "workbook_row": 29,
+      "category": "C1",
+      "triple_count": 156231,
+      "change_submodels": [
+        {
+          "names": [
+            "FormalizedEngineeringChange"
+          ],
+          "resource_kind": "uri",
+          "instance_kind": [
+            "https://admin-shell.io/aas/3/0/ModellingKind/Instance"
+          ],
+          "change_records_lists": 1
+        }
+      ],
+      "change_lists": [
+        {
+          "resource_kind": "uri",
+          "order_relevant": [
+            "true"
+          ],
+          "record_count": 1
+        }
+      ],
+      "record_count": 1,
+      "record_indices_explicit_unique": true,
+      "operations": {
+        "PATCH": 1
+      },
+      "source_aas_predicate_namespaces": [
+        "https://admin-shell.io/aas/3/0/",
+        "https://admin-shell.io/aas/3/0/AbstractLangString/",
+        "https://admin-shell.io/aas/3/0/AdministrativeInformation/",
+        "https://admin-shell.io/aas/3/0/AssetAdministrationShell/",
+        "https://admin-shell.io/aas/3/0/AssetInformation/",
+        "https://admin-shell.io/aas/3/0/DataSpecificationIec61360/",
+        "https://admin-shell.io/aas/3/0/EmbeddedDataSpecification/",
+        "https://admin-shell.io/aas/3/0/Entity/",
+        "https://admin-shell.io/aas/3/0/File/",
+        "https://admin-shell.io/aas/3/0/HasDataSpecification/",
+        "https://admin-shell.io/aas/3/0/HasKind/",
+        "https://admin-shell.io/aas/3/0/HasSemantics/",
+        "https://admin-shell.io/aas/3/0/Identifiable/",
+        "https://admin-shell.io/aas/3/0/Key/",
+        "https://admin-shell.io/aas/3/0/Property/",
+        "https://admin-shell.io/aas/3/0/Qualifiable/",
+        "https://admin-shell.io/aas/3/0/Qualifier/",
+        "https://admin-shell.io/aas/3/0/Referable/",
+        "https://admin-shell.io/aas/3/0/Reference/",
+        "https://admin-shell.io/aas/3/0/ReferenceElement/",
+        "https://admin-shell.io/aas/3/0/RelationshipElement/",
+        "https://admin-shell.io/aas/3/0/Submodel/",
+        "https://admin-shell.io/aas/3/0/SubmodelElementCollection/",
+        "https://admin-shell.io/aas/3/0/SubmodelElementList/"
+      ],
+      "records": [
+        {
+          "index": 0,
+          "index_values": [
+            "0"
+          ],
+          "resource_kind": "uri",
+          "operations": [
+            "PATCH"
+          ],
+          "targets": [
+            {
+              "reference_kind": "blank",
+              "reference_types": [
+                "https://admin-shell.io/aas/3/0/ReferenceTypes/ExternalReference"
+              ],
+              "keys_order_explicit_unique": true,
+              "target_uuid_key": "ac5269c1-61d2-4936-8e13-2f1039b12ec5",
+              "aml_uuid_uri": "https://w3id.org/hsu-aut/AutomationML#ac5269c1-61d2-4936-8e13-2f1039b12ec5",
+              "actual_aml_subject_exists": true,
+              "aml_types": [
+                "https://w3id.org/hsu-aut/AutomationML#InternalElement",
+                "https://w3id.org/hsu-aut/AutomationML#TE_SystemUnitClassLibrary/Condenser/Condenser_Product_Side"
+              ],
+              "aml_names": [
+                "K1_Product_Side"
+              ],
+              "exact_hasID_match_count": 0,
+              "normalized_hasID_match_count": 0
+            }
+          ],
+          "operation_state_requirements": {
+            "current": true,
+            "changed": true
+          },
+          "required_literal_state_available": {
+            "current": true,
+            "changed": true
+          },
+          "current_states": [
+            {
+              "reference_root_kind": "uri",
+              "references": [
+                {
+                  "resource_kind": "blank",
+                  "reference_types": [
+                    "https://admin-shell.io/aas/3/0/ReferenceTypes/ModelReference"
+                  ],
+                  "rdf_types": [
+                    "https://admin-shell.io/aas/3/0/Reference"
+                  ],
+                  "keys_order_is_explicit_unique": true,
+                  "keys": [
+                    {
+                      "resource_kind": "blank",
+                      "index": 0,
+                      "index_values": [
+                        "0"
+                      ],
+                      "type": [
+                        "https://admin-shell.io/aas/3/0/KeyTypes/Submodel"
+                      ],
+                      "values": [
+                        {
+                          "kind": "literal",
+                          "value": "https://www.aut.ruhr-uni-bochum.de/SM_K1_Product_Side"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "identifier_resolutions": [
+                {
+                  "identifier": "https://www.aut.ruhr-uni-bochum.de/SM_K1_Product_Side",
+                  "exact_identifiable_id_matches": 1,
+                  "matched_resource_kinds": [
+                    "uri"
+                  ]
+                }
+              ],
+              "resolved_literal_count": 12,
+              "state_root_idShort": [
+                "TechnicalData_K1_Product_Side"
+              ],
+              "technical_property_literals": [
+                {
+                  "path": [
+                    "TechnicalData_K1_Product_Side",
+                    "TechnicalProperties",
+                    "Flow"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "2.0"
+                  }
+                },
+                {
+                  "path": [
+                    "TechnicalData_K1_Product_Side",
+                    "TechnicalProperties",
+                    "Pressure"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "1.0"
+                  }
+                },
+                {
+                  "path": [
+                    "TechnicalData_K1_Product_Side",
+                    "TechnicalProperties",
+                    "Temperature"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "20.0"
+                  }
+                }
+              ],
+              "traversal_truncated": false
+            }
+          ],
+          "changed_states": [
+            {
+              "reference_root_kind": "uri",
+              "references": [
+                {
+                  "resource_kind": "blank",
+                  "reference_types": [
+                    "https://admin-shell.io/aas/3/0/ReferenceTypes/ModelReference"
+                  ],
+                  "rdf_types": [
+                    "https://admin-shell.io/aas/3/0/Reference"
+                  ],
+                  "keys_order_is_explicit_unique": true,
+                  "keys": [
+                    {
+                      "resource_kind": "blank",
+                      "index": 0,
+                      "index_values": [
+                        "0"
+                      ],
+                      "type": [
+                        "https://admin-shell.io/aas/3/0/KeyTypes/Submodel"
+                      ],
+                      "values": [
+                        {
+                          "kind": "literal",
+                          "value": "https://www.aut.ruhr-uni-bochum.de/New_SM_K1_Product_Side"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "identifier_resolutions": [
+                {
+                  "identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_K1_Product_Side",
+                  "exact_identifiable_id_matches": 1,
+                  "matched_resource_kinds": [
+                    "uri"
+                  ]
+                }
+              ],
+              "resolved_literal_count": 12,
+              "state_root_idShort": [
+                "New_TechnicalData_K1_Product_Side"
+              ],
+              "technical_property_literals": [
+                {
+                  "path": [
+                    "New_TechnicalData_K1_Product_Side",
+                    "TechnicalProperties",
+                    "Flow"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "2.0"
+                  }
+                },
+                {
+                  "path": [
+                    "New_TechnicalData_K1_Product_Side",
+                    "TechnicalProperties",
+                    "Pressure"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "1.0"
+                  }
+                },
+                {
+                  "path": [
+                    "New_TechnicalData_K1_Product_Side",
+                    "TechnicalProperties",
+                    "Temperature"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "8.0"
+                  }
+                }
+              ],
+              "traversal_truncated": false
+            }
+          ]
+        }
+      ],
+      "planned_relation_endpoint_observations": [],
+      "source_conflicts": [],
+      "source_gaps": [],
+      "source_warnings": []
+    },
+    {
+      "id": "EC32",
+      "source_path": "RDF-based EC Senarios/EC32.ttl",
+      "source_sha256": "e612e6e859699f91446c722c7a56745f60c68d7ad03db8450825fcf436e5a938",
+      "source_hash_matches_manifest": true,
+      "workbook_row": 33,
+      "category": "C2",
+      "triple_count": 156186,
+      "change_submodels": [
+        {
+          "names": [
+            "FormalizedEngineeringChange"
+          ],
+          "resource_kind": "uri",
+          "instance_kind": [
+            "https://admin-shell.io/aas/3/0/ModellingKind/Instance"
+          ],
+          "change_records_lists": 1
+        }
+      ],
+      "change_lists": [
+        {
+          "resource_kind": "uri",
+          "order_relevant": [
+            "true"
+          ],
+          "record_count": 1
+        }
+      ],
+      "record_count": 1,
+      "record_indices_explicit_unique": true,
+      "operations": {
+        "POST": 1
+      },
+      "source_aas_predicate_namespaces": [
+        "https://admin-shell.io/aas/3/0/",
+        "https://admin-shell.io/aas/3/0/AbstractLangString/",
+        "https://admin-shell.io/aas/3/0/AdministrativeInformation/",
+        "https://admin-shell.io/aas/3/0/AssetAdministrationShell/",
+        "https://admin-shell.io/aas/3/0/AssetInformation/",
+        "https://admin-shell.io/aas/3/0/DataSpecificationIec61360/",
+        "https://admin-shell.io/aas/3/0/EmbeddedDataSpecification/",
+        "https://admin-shell.io/aas/3/0/Entity/",
+        "https://admin-shell.io/aas/3/0/File/",
+        "https://admin-shell.io/aas/3/0/HasDataSpecification/",
+        "https://admin-shell.io/aas/3/0/HasKind/",
+        "https://admin-shell.io/aas/3/0/HasSemantics/",
+        "https://admin-shell.io/aas/3/0/Identifiable/",
+        "https://admin-shell.io/aas/3/0/Key/",
+        "https://admin-shell.io/aas/3/0/Property/",
+        "https://admin-shell.io/aas/3/0/Qualifiable/",
+        "https://admin-shell.io/aas/3/0/Qualifier/",
+        "https://admin-shell.io/aas/3/0/Referable/",
+        "https://admin-shell.io/aas/3/0/Reference/",
+        "https://admin-shell.io/aas/3/0/ReferenceElement/",
+        "https://admin-shell.io/aas/3/0/RelationshipElement/",
+        "https://admin-shell.io/aas/3/0/Submodel/",
+        "https://admin-shell.io/aas/3/0/SubmodelElementCollection/",
+        "https://admin-shell.io/aas/3/0/SubmodelElementList/"
+      ],
+      "records": [
+        {
+          "index": 0,
+          "index_values": [
+            "0"
+          ],
+          "resource_kind": "uri",
+          "operations": [
+            "POST"
+          ],
+          "targets": [],
+          "operation_state_requirements": {
+            "current": false,
+            "changed": true
+          },
+          "required_literal_state_available": {
+            "current": true,
+            "changed": true
+          },
+          "current_states": [],
+          "changed_states": [
+            {
+              "reference_root_kind": "uri",
+              "references": [
+                {
+                  "resource_kind": "blank",
+                  "reference_types": [
+                    "https://admin-shell.io/aas/3/0/ReferenceTypes/ModelReference"
+                  ],
+                  "rdf_types": [
+                    "https://admin-shell.io/aas/3/0/Reference"
+                  ],
+                  "keys_order_is_explicit_unique": true,
+                  "keys": [
+                    {
+                      "resource_kind": "blank",
+                      "index": 0,
+                      "index_values": [
+                        "0"
+                      ],
+                      "type": [
+                        "https://admin-shell.io/aas/3/0/KeyTypes/Submodel"
+                      ],
+                      "values": [
+                        {
+                          "kind": "literal",
+                          "value": "https://www.aut.ruhr-uni-bochum.de/New_SM_Pipe_Pipe_X1_TB"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "identifier_resolutions": [
+                {
+                  "identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_Pipe_Pipe_X1_TB",
+                  "exact_identifiable_id_matches": 1,
+                  "matched_resource_kinds": [
+                    "uri"
+                  ]
+                }
+              ],
+              "resolved_literal_count": 12,
+              "state_root_idShort": [
+                "New_TechnicalData_Pipe_X1_TB"
+              ],
+              "technical_property_literals": [
+                {
+                  "path": [
+                    "New_TechnicalData_Pipe_X1_TB",
+                    "TechnicalProperties",
+                    "Flow"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "3"
+                  }
+                },
+                {
+                  "path": [
+                    "New_TechnicalData_Pipe_X1_TB",
+                    "TechnicalProperties",
+                    "Pressure"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "2.0"
+                  }
+                },
+                {
+                  "path": [
+                    "New_TechnicalData_Pipe_X1_TB",
+                    "TechnicalProperties",
+                    "Temperature"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "25.0"
+                  }
+                }
+              ],
+              "traversal_truncated": false
+            }
+          ]
+        }
+      ],
+      "planned_relation_endpoint_observations": [
+        {
+          "relation_index_values": [
+            "0"
+          ],
+          "side": "first",
+          "reference_types": [
+            "https://admin-shell.io/aas/3/0/ReferenceTypes/ExternalReference"
+          ],
+          "key_index_values": [
+            "0"
+          ],
+          "key_types": [
+            "https://admin-shell.io/aas/3/0/KeyTypes/GlobalReference"
+          ],
+          "reference_identifier": "https://www.aut.ruhr-uni-bochum.de/SM_TB",
+          "exact_Identifiable_id_match_count": 1,
+          "matched_root_idShort": [
+            "TechnicalData_TB"
+          ]
+        },
+        {
+          "relation_index_values": [
+            "0"
+          ],
+          "side": "second",
+          "reference_types": [
+            "https://admin-shell.io/aas/3/0/ReferenceTypes/ExternalReference"
+          ],
+          "key_index_values": [
+            "0"
+          ],
+          "key_types": [
+            "https://admin-shell.io/aas/3/0/KeyTypes/GlobalReference"
+          ],
+          "reference_identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_Pipe_X1_TB ",
+          "exact_Identifiable_id_match_count": 0,
+          "matched_root_idShort": []
+        },
+        {
+          "relation_index_values": [
+            "1"
+          ],
+          "side": "first",
+          "reference_types": [
+            "https://admin-shell.io/aas/3/0/ReferenceTypes/ExternalReference"
+          ],
+          "key_index_values": [
+            "0"
+          ],
+          "key_types": [
+            "https://admin-shell.io/aas/3/0/KeyTypes/GlobalReference"
+          ],
+          "reference_identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_X1_TB",
+          "exact_Identifiable_id_match_count": 0,
+          "matched_root_idShort": []
+        },
+        {
+          "relation_index_values": [
+            "1"
+          ],
+          "side": "second",
+          "reference_types": [
+            "https://admin-shell.io/aas/3/0/ReferenceTypes/ExternalReference"
+          ],
+          "key_index_values": [
+            "0"
+          ],
+          "key_types": [
+            "https://admin-shell.io/aas/3/0/KeyTypes/GlobalReference"
+          ],
+          "reference_identifier": "https://www.aut.ruhr-uni-bochum.de/SM_X1_Water_Side",
+          "exact_Identifiable_id_match_count": 1,
+          "matched_root_idShort": [
+            "TechnicalData_X1_Water_Side"
+          ]
+        }
+      ],
+      "source_conflicts": [],
+      "source_gaps": [
+        {
+          "kind": "planned_relation_endpoint_reference_unresolved_or_ambiguous",
+          "relation_index_values": [
+            "0"
+          ],
+          "side": "second",
+          "reference_types": [
+            "https://admin-shell.io/aas/3/0/ReferenceTypes/ExternalReference"
+          ],
+          "key_index_values": [
+            "0"
+          ],
+          "key_types": [
+            "https://admin-shell.io/aas/3/0/KeyTypes/GlobalReference"
+          ],
+          "reference_identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_Pipe_X1_TB ",
+          "exact_Identifiable_id_match_count": 0,
+          "matched_root_idShort": []
+        },
+        {
+          "kind": "planned_relation_endpoint_reference_unresolved_or_ambiguous",
+          "relation_index_values": [
+            "1"
+          ],
+          "side": "first",
+          "reference_types": [
+            "https://admin-shell.io/aas/3/0/ReferenceTypes/ExternalReference"
+          ],
+          "key_index_values": [
+            "0"
+          ],
+          "key_types": [
+            "https://admin-shell.io/aas/3/0/KeyTypes/GlobalReference"
+          ],
+          "reference_identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_X1_TB",
+          "exact_Identifiable_id_match_count": 0,
+          "matched_root_idShort": []
+        }
+      ],
+      "source_warnings": [
+        {
+          "kind": "future_asset_has_no_current_AMLElement_reference",
+          "record_index": 0,
+          "interpretation": "Absence of a future asset from existing AML and lack of a current mutation-target reference is not by itself contradictory input. A creation-capable adapter must preserve the explicit new-state identity and planned relation anchors. This is an unsupported-anchor/operation-coverage concern, separate from input-quality gaps."
+        }
+      ]
+    },
+    {
+      "id": "EC34",
+      "source_path": "RDF-based EC Senarios/EC34.ttl",
+      "source_sha256": "d890ec1569664793ea75542388040f4542464202cdb27ff09de2cc6ec3450df8",
+      "source_hash_matches_manifest": true,
+      "workbook_row": 35,
+      "category": "C3",
+      "triple_count": 158234,
+      "change_submodels": [
+        {
+          "names": [
+            "FormalizedEngineeringChange"
+          ],
+          "resource_kind": "uri",
+          "instance_kind": [
+            "https://admin-shell.io/aas/3/0/ModellingKind/Instance"
+          ],
+          "change_records_lists": 1
+        }
+      ],
+      "change_lists": [
+        {
+          "resource_kind": "uri",
+          "order_relevant": [
+            "true"
+          ],
+          "record_count": 2
+        }
+      ],
+      "record_count": 2,
+      "record_indices_explicit_unique": true,
+      "operations": {
+        "DELETE": 1,
+        "PATCH": 1
+      },
+      "source_aas_predicate_namespaces": [
+        "https://admin-shell.io/aas/3/0/",
+        "https://admin-shell.io/aas/3/0/AbstractLangString/",
+        "https://admin-shell.io/aas/3/0/AdministrativeInformation/",
+        "https://admin-shell.io/aas/3/0/AssetAdministrationShell/",
+        "https://admin-shell.io/aas/3/0/AssetInformation/",
+        "https://admin-shell.io/aas/3/0/DataSpecificationIec61360/",
+        "https://admin-shell.io/aas/3/0/EmbeddedDataSpecification/",
+        "https://admin-shell.io/aas/3/0/Entity/",
+        "https://admin-shell.io/aas/3/0/File/",
+        "https://admin-shell.io/aas/3/0/HasDataSpecification/",
+        "https://admin-shell.io/aas/3/0/HasKind/",
+        "https://admin-shell.io/aas/3/0/HasSemantics/",
+        "https://admin-shell.io/aas/3/0/Identifiable/",
+        "https://admin-shell.io/aas/3/0/Key/",
+        "https://admin-shell.io/aas/3/0/Property/",
+        "https://admin-shell.io/aas/3/0/Qualifiable/",
+        "https://admin-shell.io/aas/3/0/Qualifier/",
+        "https://admin-shell.io/aas/3/0/Referable/",
+        "https://admin-shell.io/aas/3/0/Reference/",
+        "https://admin-shell.io/aas/3/0/ReferenceElement/",
+        "https://admin-shell.io/aas/3/0/RelationshipElement/",
+        "https://admin-shell.io/aas/3/0/Submodel/",
+        "https://admin-shell.io/aas/3/0/SubmodelElementCollection/",
+        "https://admin-shell.io/aas/3/0/SubmodelElementList/"
+      ],
+      "records": [
+        {
+          "index": 0,
+          "index_values": [
+            "0"
+          ],
+          "resource_kind": "uri",
+          "operations": [
+            "DELETE"
+          ],
+          "targets": [
+            {
+              "reference_kind": "blank",
+              "reference_types": [
+                "https://admin-shell.io/aas/3/0/ReferenceTypes/ExternalReference"
+              ],
+              "keys_order_explicit_unique": true,
+              "target_uuid_key": "c29f7d43-f8c3-4972-ab46-a95874397991",
+              "aml_uuid_uri": "https://w3id.org/hsu-aut/AutomationML#c29f7d43-f8c3-4972-ab46-a95874397991",
+              "actual_aml_subject_exists": true,
+              "aml_types": [
+                "https://w3id.org/hsu-aut/AutomationML#InternalElement",
+                "https://w3id.org/hsu-aut/AutomationML#TE_SystemUnitClassLibrary/Tank"
+              ],
+              "aml_names": [
+                "Tank3_T3"
+              ],
+              "exact_hasID_match_count": 0,
+              "normalized_hasID_match_count": 0
+            }
+          ],
+          "operation_state_requirements": {
+            "current": false,
+            "changed": false
+          },
+          "required_literal_state_available": {
+            "current": true,
+            "changed": true
+          },
+          "current_states": [
+            {
+              "reference_root_kind": "uri",
+              "references": [
+                {
+                  "resource_kind": "blank",
+                  "reference_types": [
+                    "https://admin-shell.io/aas/3/0/ReferenceTypes/ModelReference"
+                  ],
+                  "rdf_types": [
+                    "https://admin-shell.io/aas/3/0/Reference"
+                  ],
+                  "keys_order_is_explicit_unique": true,
+                  "keys": [
+                    {
+                      "resource_kind": "blank",
+                      "index": 0,
+                      "index_values": [
+                        "0"
+                      ],
+                      "type": [
+                        "https://admin-shell.io/aas/3/0/KeyTypes/Submodel"
+                      ],
+                      "values": [
+                        {
+                          "kind": "literal",
+                          "value": "https://www.aut.ruhr-uni-bochum.de/SM_Tank3_T3"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "identifier_resolutions": [
+                {
+                  "identifier": "https://www.aut.ruhr-uni-bochum.de/SM_Tank3_T3",
+                  "exact_identifiable_id_matches": 1,
+                  "matched_resource_kinds": [
+                    "uri"
+                  ]
+                }
+              ],
+              "resolved_literal_count": 12,
+              "state_root_idShort": [
+                "TechnicalData_Tank3_T3"
+              ],
+              "technical_property_literals": [
+                {
+                  "path": [
+                    "TechnicalData_Tank3_T3",
+                    "TechnicalProperties",
+                    "Level"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "25.0"
+                  }
+                },
+                {
+                  "path": [
+                    "TechnicalData_Tank3_T3",
+                    "TechnicalProperties",
+                    "Pressure"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "1.0"
+                  }
+                },
+                {
+                  "path": [
+                    "TechnicalData_Tank3_T3",
+                    "TechnicalProperties",
+                    "Temperature"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "20.0"
+                  }
+                }
+              ],
+              "traversal_truncated": false
+            }
+          ],
+          "changed_states": []
+        },
+        {
+          "index": 1,
+          "index_values": [
+            "1"
+          ],
+          "resource_kind": "uri",
+          "operations": [
+            "PATCH"
+          ],
+          "targets": [
+            {
+              "reference_kind": "blank",
+              "reference_types": [
+                "https://admin-shell.io/aas/3/0/ReferenceTypes/ExternalReference"
+              ],
+              "keys_order_explicit_unique": true,
+              "target_uuid_key": "d5722e06-2dca-4fce-b90a-9cd17b71bcfa",
+              "aml_uuid_uri": "https://w3id.org/hsu-aut/AutomationML#d5722e06-2dca-4fce-b90a-9cd17b71bcfa",
+              "actual_aml_subject_exists": true,
+              "aml_types": [
+                "https://w3id.org/hsu-aut/AutomationML#InternalElement",
+                "https://w3id.org/hsu-aut/AutomationML#TE_SystemUnitClassLibrary/Reactor"
+              ],
+              "aml_names": [
+                "TB"
+              ],
+              "exact_hasID_match_count": 0,
+              "normalized_hasID_match_count": 0
+            }
+          ],
+          "operation_state_requirements": {
+            "current": true,
+            "changed": true
+          },
+          "required_literal_state_available": {
+            "current": true,
+            "changed": true
+          },
+          "current_states": [
+            {
+              "reference_root_kind": "uri",
+              "references": [
+                {
+                  "resource_kind": "blank",
+                  "reference_types": [
+                    "https://admin-shell.io/aas/3/0/ReferenceTypes/ModelReference"
+                  ],
+                  "rdf_types": [
+                    "https://admin-shell.io/aas/3/0/Reference"
+                  ],
+                  "keys_order_is_explicit_unique": true,
+                  "keys": [
+                    {
+                      "resource_kind": "blank",
+                      "index": 0,
+                      "index_values": [
+                        "0"
+                      ],
+                      "type": [
+                        "https://admin-shell.io/aas/3/0/KeyTypes/Submodel"
+                      ],
+                      "values": [
+                        {
+                          "kind": "literal",
+                          "value": "https://www.aut.ruhr-uni-bochum.de/SM_TB"
+                        }
+                      ]
+                    },
+                    {
+                      "resource_kind": "blank",
+                      "index": 1,
+                      "index_values": [
+                        "1"
+                      ],
+                      "type": [
+                        "https://admin-shell.io/aas/3/0/KeyTypes/SubmodelElementCollection"
+                      ],
+                      "values": [
+                        {
+                          "kind": "literal",
+                          "value": "TechnicalProperties"
+                        }
+                      ]
+                    },
+                    {
+                      "resource_kind": "blank",
+                      "index": 2,
+                      "index_values": [
+                        "2"
+                      ],
+                      "type": [
+                        "https://admin-shell.io/aas/3/0/KeyTypes/Property"
+                      ],
+                      "values": [
+                        {
+                          "kind": "literal",
+                          "value": "Rotational_Speed"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "identifier_resolutions": [
+                {
+                  "identifier": "https://www.aut.ruhr-uni-bochum.de/SM_TB",
+                  "exact_identifiable_id_matches": 1,
+                  "matched_resource_kinds": [
+                    "uri"
+                  ]
+                }
+              ],
+              "resolved_literal_count": 10,
+              "state_root_idShort": [
+                "TechnicalData_TB"
+              ],
+              "technical_property_literals": [
+                {
+                  "path": [
+                    "TechnicalData_TB",
+                    "TechnicalProperties",
+                    "Rotational_Speed"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "150.0"
+                  }
+                }
+              ],
+              "traversal_truncated": false
+            }
+          ],
+          "changed_states": [
+            {
+              "reference_root_kind": "uri",
+              "references": [
+                {
+                  "resource_kind": "blank",
+                  "reference_types": [
+                    "https://admin-shell.io/aas/3/0/ReferenceTypes/ModelReference"
+                  ],
+                  "rdf_types": [
+                    "https://admin-shell.io/aas/3/0/Reference"
+                  ],
+                  "keys_order_is_explicit_unique": true,
+                  "keys": [
+                    {
+                      "resource_kind": "blank",
+                      "index": 0,
+                      "index_values": [
+                        "0"
+                      ],
+                      "type": [
+                        "https://admin-shell.io/aas/3/0/KeyTypes/Submodel"
+                      ],
+                      "values": [
+                        {
+                          "kind": "literal",
+                          "value": "https://www.aut.ruhr-uni-bochum.de/New_SM_TB"
+                        }
+                      ]
+                    },
+                    {
+                      "resource_kind": "blank",
+                      "index": 1,
+                      "index_values": [
+                        "1"
+                      ],
+                      "type": [
+                        "https://admin-shell.io/aas/3/0/KeyTypes/SubmodelElementCollection"
+                      ],
+                      "values": [
+                        {
+                          "kind": "literal",
+                          "value": "TechnicalProperties"
+                        }
+                      ]
+                    },
+                    {
+                      "resource_kind": "blank",
+                      "index": 2,
+                      "index_values": [
+                        "2"
+                      ],
+                      "type": [
+                        "https://admin-shell.io/aas/3/0/KeyTypes/Property"
+                      ],
+                      "values": [
+                        {
+                          "kind": "literal",
+                          "value": "Rotational_Speed"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "identifier_resolutions": [
+                {
+                  "identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_TB",
+                  "exact_identifiable_id_matches": 1,
+                  "matched_resource_kinds": [
+                    "uri"
+                  ]
+                }
+              ],
+              "resolved_literal_count": 10,
+              "state_root_idShort": [
+                "New_TechnicalData_TB"
+              ],
+              "technical_property_literals": [
+                {
+                  "path": [
+                    "New_TechnicalData_TB",
+                    "TechnicalProperties",
+                    "Rotational_Speed"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "400.0"
+                  }
+                }
+              ],
+              "traversal_truncated": false
+            }
+          ]
+        }
+      ],
+      "planned_relation_endpoint_observations": [],
+      "source_conflicts": [],
+      "source_gaps": [],
+      "source_warnings": [
+        {
+          "kind": "attribute_deletion_scope_not_encoded_at_property_granularity",
+          "record_index": 0,
+          "workbook_cell": "Tabellenblatt1!B35",
+          "request_excerpt": "delete the temperature attribute for Tank3_T3",
+          "target_uuid_key": "c29f7d43-f8c3-4972-ab46-a95874397991",
+          "actual_target_name": [
+            "Tank3_T3"
+          ],
+          "actual_target_types": [
+            "https://w3id.org/hsu-aut/AutomationML#InternalElement",
+            "https://w3id.org/hsu-aut/AutomationML#TE_SystemUnitClassLibrary/Tank"
+          ],
+          "current_technical_property_names": [
+            "Level",
+            "Pressure",
+            "Temperature"
+          ],
+          "changed_state_count": 0,
+          "interpretation": "The request specifies an attribute removal while the formal DELETE target UUID denotes the Tank3_T3 InternalElement. The source lacks a property-level target or changed-state payload to narrow that deletion. This is a scope/granularity ambiguity under an item-level DELETE contract, not a fabricated impact label or an automatic claim that a future adapter could not support the request."
+        }
+      ]
+    },
+    {
+      "id": "EC39",
+      "source_path": "RDF-based EC Senarios/EC39.ttl",
+      "source_sha256": "b93d6b7b0c26435633b2cad9b388fffcde18030292d27f984a57455089160128",
+      "source_hash_matches_manifest": true,
+      "workbook_row": 40,
+      "category": "C1",
+      "triple_count": 158388,
+      "change_submodels": [
+        {
+          "names": [
+            "FormalizedEngineeringChange"
+          ],
+          "resource_kind": "uri",
+          "instance_kind": [
+            "https://admin-shell.io/aas/3/0/ModellingKind/Instance"
+          ],
+          "change_records_lists": 1
+        }
+      ],
+      "change_lists": [
+        {
+          "resource_kind": "uri",
+          "order_relevant": [
+            "true"
+          ],
+          "record_count": 2
+        }
+      ],
+      "record_count": 2,
+      "record_indices_explicit_unique": true,
+      "operations": {
+        "PATCH": 2
+      },
+      "source_aas_predicate_namespaces": [
+        "https://admin-shell.io/aas/3/0/",
+        "https://admin-shell.io/aas/3/0/AbstractLangString/",
+        "https://admin-shell.io/aas/3/0/AdministrativeInformation/",
+        "https://admin-shell.io/aas/3/0/AssetAdministrationShell/",
+        "https://admin-shell.io/aas/3/0/AssetInformation/",
+        "https://admin-shell.io/aas/3/0/DataSpecificationIec61360/",
+        "https://admin-shell.io/aas/3/0/EmbeddedDataSpecification/",
+        "https://admin-shell.io/aas/3/0/Entity/",
+        "https://admin-shell.io/aas/3/0/File/",
+        "https://admin-shell.io/aas/3/0/HasDataSpecification/",
+        "https://admin-shell.io/aas/3/0/HasKind/",
+        "https://admin-shell.io/aas/3/0/HasSemantics/",
+        "https://admin-shell.io/aas/3/0/Identifiable/",
+        "https://admin-shell.io/aas/3/0/Key/",
+        "https://admin-shell.io/aas/3/0/Property/",
+        "https://admin-shell.io/aas/3/0/Qualifiable/",
+        "https://admin-shell.io/aas/3/0/Qualifier/",
+        "https://admin-shell.io/aas/3/0/Referable/",
+        "https://admin-shell.io/aas/3/0/Reference/",
+        "https://admin-shell.io/aas/3/0/ReferenceElement/",
+        "https://admin-shell.io/aas/3/0/RelationshipElement/",
+        "https://admin-shell.io/aas/3/0/Submodel/",
+        "https://admin-shell.io/aas/3/0/SubmodelElementCollection/",
+        "https://admin-shell.io/aas/3/0/SubmodelElementList/"
+      ],
+      "records": [
+        {
+          "index": 0,
+          "index_values": [
+            "0"
+          ],
+          "resource_kind": "uri",
+          "operations": [
+            "PATCH"
+          ],
+          "targets": [
+            {
+              "reference_kind": "blank",
+              "reference_types": [
+                "https://admin-shell.io/aas/3/0/ReferenceTypes/ExternalReference"
+              ],
+              "keys_order_explicit_unique": true,
+              "target_uuid_key": "03a68430-2116-47c1-987b-dea300f3cae7",
+              "aml_uuid_uri": "https://w3id.org/hsu-aut/AutomationML#03a68430-2116-47c1-987b-dea300f3cae7",
+              "actual_aml_subject_exists": true,
+              "aml_types": [
+                "https://w3id.org/hsu-aut/AutomationML#InternalElement",
+                "https://w3id.org/hsu-aut/AutomationML#TE_SystemUnitClassLibrary/Condenser/Condenser_Product_Side"
+              ],
+              "aml_names": [
+                "K2_Product_Side"
+              ],
+              "exact_hasID_match_count": 0,
+              "normalized_hasID_match_count": 0
+            }
+          ],
+          "operation_state_requirements": {
+            "current": true,
+            "changed": true
+          },
+          "required_literal_state_available": {
+            "current": true,
+            "changed": true
+          },
+          "current_states": [
+            {
+              "reference_root_kind": "uri",
+              "references": [
+                {
+                  "resource_kind": "blank",
+                  "reference_types": [
+                    "https://admin-shell.io/aas/3/0/ReferenceTypes/ModelReference"
+                  ],
+                  "rdf_types": [
+                    "https://admin-shell.io/aas/3/0/Reference"
+                  ],
+                  "keys_order_is_explicit_unique": true,
+                  "keys": [
+                    {
+                      "resource_kind": "blank",
+                      "index": 0,
+                      "index_values": [
+                        "0"
+                      ],
+                      "type": [
+                        "https://admin-shell.io/aas/3/0/KeyTypes/Submodel"
+                      ],
+                      "values": [
+                        {
+                          "kind": "literal",
+                          "value": "https://www.aut.ruhr-uni-bochum.de/SM_K2_Product_Side"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "identifier_resolutions": [
+                {
+                  "identifier": "https://www.aut.ruhr-uni-bochum.de/SM_K2_Product_Side",
+                  "exact_identifiable_id_matches": 1,
+                  "matched_resource_kinds": [
+                    "uri"
+                  ]
+                }
+              ],
+              "resolved_literal_count": 12,
+              "state_root_idShort": [
+                "TechnicalData_K2_Product_Side"
+              ],
+              "technical_property_literals": [
+                {
+                  "path": [
+                    "TechnicalData_K2_Product_Side",
+                    "TechnicalProperties",
+                    "Flow"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "1.0"
+                  }
+                },
+                {
+                  "path": [
+                    "TechnicalData_K2_Product_Side",
+                    "TechnicalProperties",
+                    "Pressure"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "1.0"
+                  }
+                },
+                {
+                  "path": [
+                    "TechnicalData_K2_Product_Side",
+                    "TechnicalProperties",
+                    "Temperature"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "20.0"
+                  }
+                }
+              ],
+              "traversal_truncated": false
+            }
+          ],
+          "changed_states": [
+            {
+              "reference_root_kind": "uri",
+              "references": [
+                {
+                  "resource_kind": "blank",
+                  "reference_types": [
+                    "https://admin-shell.io/aas/3/0/ReferenceTypes/ModelReference"
+                  ],
+                  "rdf_types": [
+                    "https://admin-shell.io/aas/3/0/Reference"
+                  ],
+                  "keys_order_is_explicit_unique": true,
+                  "keys": [
+                    {
+                      "resource_kind": "blank",
+                      "index": 0,
+                      "index_values": [
+                        "0"
+                      ],
+                      "type": [
+                        "https://admin-shell.io/aas/3/0/KeyTypes/Submodel"
+                      ],
+                      "values": [
+                        {
+                          "kind": "literal",
+                          "value": "https://www.aut.ruhr-uni-bochum.de/New_SM_K2_Product_Side"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "identifier_resolutions": [
+                {
+                  "identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_K2_Product_Side",
+                  "exact_identifiable_id_matches": 1,
+                  "matched_resource_kinds": [
+                    "uri"
+                  ]
+                }
+              ],
+              "resolved_literal_count": 12,
+              "state_root_idShort": [
+                "New_TechnicalData_K2_Product_Side"
+              ],
+              "technical_property_literals": [
+                {
+                  "path": [
+                    "New_TechnicalData_K2_Product_Side",
+                    "TechnicalProperties",
+                    "Flow"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "1.0"
+                  }
+                },
+                {
+                  "path": [
+                    "New_TechnicalData_K2_Product_Side",
+                    "TechnicalProperties",
+                    "Pressure"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "1.0"
+                  }
+                },
+                {
+                  "path": [
+                    "New_TechnicalData_K2_Product_Side",
+                    "TechnicalProperties",
+                    "Temperature"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "5.0"
+                  }
+                }
+              ],
+              "traversal_truncated": false
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "index_values": [
+            "1"
+          ],
+          "resource_kind": "uri",
+          "operations": [
+            "PATCH"
+          ],
+          "targets": [
+            {
+              "reference_kind": "blank",
+              "reference_types": [
+                "https://admin-shell.io/aas/3/0/ReferenceTypes/ExternalReference"
+              ],
+              "keys_order_explicit_unique": true,
+              "target_uuid_key": "ac5269c1-61d2-4936-8e13-2f1039b12ec5",
+              "aml_uuid_uri": "https://w3id.org/hsu-aut/AutomationML#ac5269c1-61d2-4936-8e13-2f1039b12ec5",
+              "actual_aml_subject_exists": true,
+              "aml_types": [
+                "https://w3id.org/hsu-aut/AutomationML#InternalElement",
+                "https://w3id.org/hsu-aut/AutomationML#TE_SystemUnitClassLibrary/Condenser/Condenser_Product_Side"
+              ],
+              "aml_names": [
+                "K1_Product_Side"
+              ],
+              "exact_hasID_match_count": 0,
+              "normalized_hasID_match_count": 0
+            }
+          ],
+          "operation_state_requirements": {
+            "current": true,
+            "changed": true
+          },
+          "required_literal_state_available": {
+            "current": true,
+            "changed": true
+          },
+          "current_states": [
+            {
+              "reference_root_kind": "uri",
+              "references": [
+                {
+                  "resource_kind": "blank",
+                  "reference_types": [
+                    "https://admin-shell.io/aas/3/0/ReferenceTypes/ModelReference"
+                  ],
+                  "rdf_types": [
+                    "https://admin-shell.io/aas/3/0/Reference"
+                  ],
+                  "keys_order_is_explicit_unique": true,
+                  "keys": [
+                    {
+                      "resource_kind": "blank",
+                      "index": 0,
+                      "index_values": [
+                        "0"
+                      ],
+                      "type": [
+                        "https://admin-shell.io/aas/3/0/KeyTypes/Submodel"
+                      ],
+                      "values": [
+                        {
+                          "kind": "literal",
+                          "value": "https://www.aut.ruhr-uni-bochum.de/SM_K1_Product_Side"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "identifier_resolutions": [
+                {
+                  "identifier": "https://www.aut.ruhr-uni-bochum.de/SM_K1_Product_Side",
+                  "exact_identifiable_id_matches": 1,
+                  "matched_resource_kinds": [
+                    "uri"
+                  ]
+                }
+              ],
+              "resolved_literal_count": 12,
+              "state_root_idShort": [
+                "TechnicalData_K1_Product_Side"
+              ],
+              "technical_property_literals": [
+                {
+                  "path": [
+                    "TechnicalData_K1_Product_Side",
+                    "TechnicalProperties",
+                    "Flow"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "2.0"
+                  }
+                },
+                {
+                  "path": [
+                    "TechnicalData_K1_Product_Side",
+                    "TechnicalProperties",
+                    "Pressure"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "1.0"
+                  }
+                },
+                {
+                  "path": [
+                    "TechnicalData_K1_Product_Side",
+                    "TechnicalProperties",
+                    "Temperature"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "20.0"
+                  }
+                }
+              ],
+              "traversal_truncated": false
+            }
+          ],
+          "changed_states": [
+            {
+              "reference_root_kind": "uri",
+              "references": [
+                {
+                  "resource_kind": "blank",
+                  "reference_types": [
+                    "https://admin-shell.io/aas/3/0/ReferenceTypes/ModelReference"
+                  ],
+                  "rdf_types": [
+                    "https://admin-shell.io/aas/3/0/Reference"
+                  ],
+                  "keys_order_is_explicit_unique": true,
+                  "keys": [
+                    {
+                      "resource_kind": "blank",
+                      "index": 0,
+                      "index_values": [
+                        "0"
+                      ],
+                      "type": [
+                        "https://admin-shell.io/aas/3/0/KeyTypes/Submodel"
+                      ],
+                      "values": [
+                        {
+                          "kind": "literal",
+                          "value": "https://www.aut.ruhr-uni-bochum.de/New_SM_K1_Product_Side"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "identifier_resolutions": [
+                {
+                  "identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_K1_Product_Side",
+                  "exact_identifiable_id_matches": 1,
+                  "matched_resource_kinds": [
+                    "uri"
+                  ]
+                }
+              ],
+              "resolved_literal_count": 12,
+              "state_root_idShort": [
+                "New_TechnicalData_K1_Product_Side"
+              ],
+              "technical_property_literals": [
+                {
+                  "path": [
+                    "New_TechnicalData_K1_Product_Side",
+                    "TechnicalProperties",
+                    "Flow"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "2.0"
+                  }
+                },
+                {
+                  "path": [
+                    "New_TechnicalData_K1_Product_Side",
+                    "TechnicalProperties",
+                    "Pressure"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "1.0"
+                  }
+                },
+                {
+                  "path": [
+                    "New_TechnicalData_K1_Product_Side",
+                    "TechnicalProperties",
+                    "Temperature"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "5.0"
+                  }
+                }
+              ],
+              "traversal_truncated": false
+            }
+          ]
+        }
+      ],
+      "planned_relation_endpoint_observations": [],
+      "source_conflicts": [],
+      "source_gaps": [],
+      "source_warnings": []
+    },
+    {
+      "id": "EC44",
+      "source_path": "RDF-based EC Senarios/EC44.ttl",
+      "source_sha256": "1a3a567dae0320938e3fd830e16e34146360ecb4230395a12a2e7003fdc10610",
+      "source_hash_matches_manifest": true,
+      "workbook_row": 45,
+      "category": "C2",
+      "triple_count": 156186,
+      "change_submodels": [
+        {
+          "names": [
+            "FormalizedEngineeringChange"
+          ],
+          "resource_kind": "uri",
+          "instance_kind": [
+            "https://admin-shell.io/aas/3/0/ModellingKind/Instance"
+          ],
+          "change_records_lists": 1
+        }
+      ],
+      "change_lists": [
+        {
+          "resource_kind": "uri",
+          "order_relevant": [
+            "true"
+          ],
+          "record_count": 1
+        }
+      ],
+      "record_count": 1,
+      "record_indices_explicit_unique": true,
+      "operations": {
+        "POST": 1
+      },
+      "source_aas_predicate_namespaces": [
+        "https://admin-shell.io/aas/3/0/",
+        "https://admin-shell.io/aas/3/0/AbstractLangString/",
+        "https://admin-shell.io/aas/3/0/AdministrativeInformation/",
+        "https://admin-shell.io/aas/3/0/AssetAdministrationShell/",
+        "https://admin-shell.io/aas/3/0/AssetInformation/",
+        "https://admin-shell.io/aas/3/0/DataSpecificationIec61360/",
+        "https://admin-shell.io/aas/3/0/EmbeddedDataSpecification/",
+        "https://admin-shell.io/aas/3/0/Entity/",
+        "https://admin-shell.io/aas/3/0/File/",
+        "https://admin-shell.io/aas/3/0/HasDataSpecification/",
+        "https://admin-shell.io/aas/3/0/HasKind/",
+        "https://admin-shell.io/aas/3/0/HasSemantics/",
+        "https://admin-shell.io/aas/3/0/Identifiable/",
+        "https://admin-shell.io/aas/3/0/Key/",
+        "https://admin-shell.io/aas/3/0/Property/",
+        "https://admin-shell.io/aas/3/0/Qualifiable/",
+        "https://admin-shell.io/aas/3/0/Qualifier/",
+        "https://admin-shell.io/aas/3/0/Referable/",
+        "https://admin-shell.io/aas/3/0/Reference/",
+        "https://admin-shell.io/aas/3/0/ReferenceElement/",
+        "https://admin-shell.io/aas/3/0/RelationshipElement/",
+        "https://admin-shell.io/aas/3/0/Submodel/",
+        "https://admin-shell.io/aas/3/0/SubmodelElementCollection/",
+        "https://admin-shell.io/aas/3/0/SubmodelElementList/"
+      ],
+      "records": [
+        {
+          "index": 0,
+          "index_values": [
+            "0"
+          ],
+          "resource_kind": "uri",
+          "operations": [
+            "POST"
+          ],
+          "targets": [],
+          "operation_state_requirements": {
+            "current": false,
+            "changed": true
+          },
+          "required_literal_state_available": {
+            "current": true,
+            "changed": false
+          },
+          "current_states": [],
+          "changed_states": [
+            {
+              "reference_root_kind": "uri",
+              "references": [
+                {
+                  "resource_kind": "blank",
+                  "reference_types": [
+                    "https://admin-shell.io/aas/3/0/ReferenceTypes/ModelReference"
+                  ],
+                  "rdf_types": [
+                    "https://admin-shell.io/aas/3/0/Reference"
+                  ],
+                  "keys_order_is_explicit_unique": true,
+                  "keys": [
+                    {
+                      "resource_kind": "blank",
+                      "index": 0,
+                      "index_values": [
+                        "0"
+                      ],
+                      "type": [
+                        "https://admin-shell.io/aas/3/0/KeyTypes/Submodel"
+                      ],
+                      "values": [
+                        {
+                          "kind": "literal",
+                          "value": "https://www.aut.ruhr-uni-bochum.de/New_SM_Pipe_V1_T1T2"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "identifier_resolutions": [
+                {
+                  "identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_Pipe_V1_T1T2",
+                  "exact_identifiable_id_matches": 0,
+                  "matched_resource_kinds": []
+                }
+              ],
+              "resolved_literal_count": 0,
+              "state_root_idShort": [],
+              "technical_property_literals": [],
+              "traversal_truncated": false
+            }
+          ]
+        }
+      ],
+      "planned_relation_endpoint_observations": [
+        {
+          "relation_index_values": [
+            "0"
+          ],
+          "side": "first",
+          "reference_types": [
+            "https://admin-shell.io/aas/3/0/ReferenceTypes/ExternalReference"
+          ],
+          "key_index_values": [
+            "0"
+          ],
+          "key_types": [
+            "https://admin-shell.io/aas/3/0/KeyTypes/GlobalReference"
+          ],
+          "reference_identifier": "https://www.aut.ruhr-uni-bochum.de/SM_Tank1_T1",
+          "exact_Identifiable_id_match_count": 1,
+          "matched_root_idShort": [
+            "TechnicalData_Tank1_T1"
+          ]
+        },
+        {
+          "relation_index_values": [
+            "0"
+          ],
+          "side": "second",
+          "reference_types": [
+            "https://admin-shell.io/aas/3/0/ReferenceTypes/ExternalReference"
+          ],
+          "key_index_values": [
+            "0"
+          ],
+          "key_types": [
+            "https://admin-shell.io/aas/3/0/KeyTypes/GlobalReference"
+          ],
+          "reference_identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_Pipe_V1_T1T2 ",
+          "exact_Identifiable_id_match_count": 1,
+          "matched_root_idShort": [
+            "New_TechnicalData_Pipe_V1_T1T2"
+          ]
+        },
+        {
+          "relation_index_values": [
+            "1"
+          ],
+          "side": "first",
+          "reference_types": [
+            "https://admin-shell.io/aas/3/0/ReferenceTypes/ExternalReference"
+          ],
+          "key_index_values": [
+            "0"
+          ],
+          "key_types": [
+            "https://admin-shell.io/aas/3/0/KeyTypes/GlobalReference"
+          ],
+          "reference_identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_Pipe_V1_T1T2 ",
+          "exact_Identifiable_id_match_count": 1,
+          "matched_root_idShort": [
+            "New_TechnicalData_Pipe_V1_T1T2"
+          ]
+        },
+        {
+          "relation_index_values": [
+            "1"
+          ],
+          "side": "second",
+          "reference_types": [
+            "https://admin-shell.io/aas/3/0/ReferenceTypes/ExternalReference"
+          ],
+          "key_index_values": [
+            "0"
+          ],
+          "key_types": [
+            "https://admin-shell.io/aas/3/0/KeyTypes/GlobalReference"
+          ],
+          "reference_identifier": "https://www.aut.ruhr-uni-bochum.de/SM_Tank2_T2",
+          "exact_Identifiable_id_match_count": 1,
+          "matched_root_idShort": [
+            "TechnicalData_Tank2_T2"
+          ]
+        }
+      ],
+      "source_conflicts": [],
+      "source_gaps": [
+        {
+          "kind": "operation_required_state_reference_unresolved",
+          "record_index": 0,
+          "state": "changed",
+          "references": [
+            {
+              "identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_Pipe_V1_T1T2",
+              "exact_identifiable_id_matches": 0,
+              "matched_resource_kinds": []
+            }
+          ],
+          "resolved_literal_count": 0
+        }
+      ],
+      "source_warnings": [
+        {
+          "kind": "future_asset_has_no_current_AMLElement_reference",
+          "record_index": 0,
+          "interpretation": "Absence of a future asset from existing AML and lack of a current mutation-target reference is not by itself contradictory input. A creation-capable adapter must preserve the explicit new-state identity and planned relation anchors. This is an unsupported-anchor/operation-coverage concern, separate from input-quality gaps."
+        },
+        {
+          "kind": "changed_state_identifier_trailing_space",
+          "evidence": {
+            "changed_state_reference_identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_Pipe_V1_T1T2",
+            "source_Identifiable_id_literal": "https://www.aut.ruhr-uni-bochum.de/New_SM_Pipe_V1_T1T2 ",
+            "nonmatching_source_submodel_idShort": [
+              "New_TechnicalData_Pipe_V1_T1T2"
+            ]
+          },
+          "interpretation": "The two supplied identifier literals differ by a trailing space. Exact identity lookup correctly returns no match for the state reference. Planned relation endpoints with the spaced literal resolve separately. No trimming or source repair was performed."
+        }
+      ]
+    },
+    {
+      "id": "EC47",
+      "source_path": "RDF-based EC Senarios/EC47.ttl",
+      "source_sha256": "62ebaa58c928dfa16484dda626d81815b4905536e940c12255c2b5d498fa57ef",
+      "source_hash_matches_manifest": true,
+      "workbook_row": 48,
+      "category": "C3",
+      "triple_count": 156294,
+      "change_submodels": [
+        {
+          "names": [
+            "FormalizedEngineeringChange"
+          ],
+          "resource_kind": "uri",
+          "instance_kind": [
+            "https://admin-shell.io/aas/3/0/ModellingKind/Instance"
+          ],
+          "change_records_lists": 1
+        }
+      ],
+      "change_lists": [
+        {
+          "resource_kind": "uri",
+          "order_relevant": [
+            "true"
+          ],
+          "record_count": 1
+        }
+      ],
+      "record_count": 1,
+      "record_indices_explicit_unique": true,
+      "operations": {
+        "PUT": 1
+      },
+      "source_aas_predicate_namespaces": [
+        "https://admin-shell.io/aas/3/0/",
+        "https://admin-shell.io/aas/3/0/AbstractLangString/",
+        "https://admin-shell.io/aas/3/0/AdministrativeInformation/",
+        "https://admin-shell.io/aas/3/0/AssetAdministrationShell/",
+        "https://admin-shell.io/aas/3/0/AssetInformation/",
+        "https://admin-shell.io/aas/3/0/DataSpecificationIec61360/",
+        "https://admin-shell.io/aas/3/0/EmbeddedDataSpecification/",
+        "https://admin-shell.io/aas/3/0/Entity/",
+        "https://admin-shell.io/aas/3/0/File/",
+        "https://admin-shell.io/aas/3/0/HasDataSpecification/",
+        "https://admin-shell.io/aas/3/0/HasKind/",
+        "https://admin-shell.io/aas/3/0/HasSemantics/",
+        "https://admin-shell.io/aas/3/0/Identifiable/",
+        "https://admin-shell.io/aas/3/0/Key/",
+        "https://admin-shell.io/aas/3/0/Property/",
+        "https://admin-shell.io/aas/3/0/Qualifiable/",
+        "https://admin-shell.io/aas/3/0/Qualifier/",
+        "https://admin-shell.io/aas/3/0/Referable/",
+        "https://admin-shell.io/aas/3/0/Reference/",
+        "https://admin-shell.io/aas/3/0/ReferenceElement/",
+        "https://admin-shell.io/aas/3/0/RelationshipElement/",
+        "https://admin-shell.io/aas/3/0/Submodel/",
+        "https://admin-shell.io/aas/3/0/SubmodelElementCollection/",
+        "https://admin-shell.io/aas/3/0/SubmodelElementList/"
+      ],
+      "records": [
+        {
+          "index": 0,
+          "index_values": [
+            "0"
+          ],
+          "resource_kind": "uri",
+          "operations": [
+            "PUT"
+          ],
+          "targets": [
+            {
+              "reference_kind": "blank",
+              "reference_types": [
+                "https://admin-shell.io/aas/3/0/ReferenceTypes/ExternalReference"
+              ],
+              "keys_order_explicit_unique": true,
+              "target_uuid_key": "1a527a90-c6bd-40d8-be1d-9c735220aca3",
+              "aml_uuid_uri": "https://w3id.org/hsu-aut/AutomationML#1a527a90-c6bd-40d8-be1d-9c735220aca3",
+              "actual_aml_subject_exists": true,
+              "aml_types": [
+                "https://w3id.org/hsu-aut/AutomationML#InternalElement",
+                "https://w3id.org/hsu-aut/AutomationML#TE_SystemUnitClassLibrary/Pump"
+              ],
+              "aml_names": [
+                "PR_Pumpe"
+              ],
+              "exact_hasID_match_count": 0,
+              "normalized_hasID_match_count": 0
+            }
+          ],
+          "operation_state_requirements": {
+            "current": true,
+            "changed": true
+          },
+          "required_literal_state_available": {
+            "current": true,
+            "changed": true
+          },
+          "current_states": [
+            {
+              "reference_root_kind": "uri",
+              "references": [
+                {
+                  "resource_kind": "blank",
+                  "reference_types": [
+                    "https://admin-shell.io/aas/3/0/ReferenceTypes/ModelReference"
+                  ],
+                  "rdf_types": [
+                    "https://admin-shell.io/aas/3/0/Reference"
+                  ],
+                  "keys_order_is_explicit_unique": true,
+                  "keys": [
+                    {
+                      "resource_kind": "blank",
+                      "index": 0,
+                      "index_values": [
+                        "0"
+                      ],
+                      "type": [
+                        "https://admin-shell.io/aas/3/0/KeyTypes/Submodel"
+                      ],
+                      "values": [
+                        {
+                          "kind": "literal",
+                          "value": "https://www.aut.ruhr-uni-bochum.de/SM_PR_Pumpe"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "identifier_resolutions": [
+                {
+                  "identifier": "https://www.aut.ruhr-uni-bochum.de/SM_PR_Pumpe",
+                  "exact_identifiable_id_matches": 1,
+                  "matched_resource_kinds": [
+                    "uri"
+                  ]
+                }
+              ],
+              "resolved_literal_count": 15,
+              "state_root_idShort": [
+                "TechnicalData_PR_Pumpe"
+              ],
+              "technical_property_literals": [
+                {
+                  "path": [
+                    "TechnicalData_PR_Pumpe",
+                    "TechnicalProperties",
+                    "Flow"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "1.0"
+                  }
+                },
+                {
+                  "path": [
+                    "TechnicalData_PR_Pumpe",
+                    "TechnicalProperties",
+                    "Power"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "120.0"
+                  }
+                },
+                {
+                  "path": [
+                    "TechnicalData_PR_Pumpe",
+                    "TechnicalProperties",
+                    "Pressure"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "1.0"
+                  }
+                },
+                {
+                  "path": [
+                    "TechnicalData_PR_Pumpe",
+                    "TechnicalProperties",
+                    "Rotational_Speed"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "25.0"
+                  }
+                },
+                {
+                  "path": [
+                    "TechnicalData_PR_Pumpe",
+                    "TechnicalProperties",
+                    "State"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "20.0"
+                  }
+                },
+                {
+                  "path": [
+                    "TechnicalData_PR_Pumpe",
+                    "TechnicalProperties",
+                    "Temperature"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "20.0"
+                  }
+                }
+              ],
+              "traversal_truncated": false
+            }
+          ],
+          "changed_states": [
+            {
+              "reference_root_kind": "uri",
+              "references": [
+                {
+                  "resource_kind": "blank",
+                  "reference_types": [
+                    "https://admin-shell.io/aas/3/0/ReferenceTypes/ModelReference"
+                  ],
+                  "rdf_types": [
+                    "https://admin-shell.io/aas/3/0/Reference"
+                  ],
+                  "keys_order_is_explicit_unique": true,
+                  "keys": [
+                    {
+                      "resource_kind": "blank",
+                      "index": 0,
+                      "index_values": [
+                        "0"
+                      ],
+                      "type": [
+                        "https://admin-shell.io/aas/3/0/KeyTypes/Submodel"
+                      ],
+                      "values": [
+                        {
+                          "kind": "literal",
+                          "value": "https://www.aut.ruhr-uni-bochum.de/New_SM_PR_Pumpe"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "identifier_resolutions": [
+                {
+                  "identifier": "https://www.aut.ruhr-uni-bochum.de/New_SM_PR_Pumpe",
+                  "exact_identifiable_id_matches": 1,
+                  "matched_resource_kinds": [
+                    "uri"
+                  ]
+                }
+              ],
+              "resolved_literal_count": 14,
+              "state_root_idShort": [
+                "New_TechnicalData_PR_Pumpe"
+              ],
+              "technical_property_literals": [
+                {
+                  "path": [
+                    "New_TechnicalData_PR_Pumpe",
+                    "TechnicalProperties",
+                    "Flow"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "1.0"
+                  }
+                },
+                {
+                  "path": [
+                    "New_TechnicalData_PR_Pumpe",
+                    "TechnicalProperties",
+                    "Power"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "120.0"
+                  }
+                },
+                {
+                  "path": [
+                    "New_TechnicalData_PR_Pumpe",
+                    "TechnicalProperties",
+                    "Pressure"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "2.0"
+                  }
+                },
+                {
+                  "path": [
+                    "New_TechnicalData_PR_Pumpe",
+                    "TechnicalProperties",
+                    "Rotational_Speed"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "25.0"
+                  }
+                },
+                {
+                  "path": [
+                    "New_TechnicalData_PR_Pumpe",
+                    "TechnicalProperties",
+                    "State"
+                  ],
+                  "term": {
+                    "kind": "literal",
+                    "value": "20.0"
+                  }
+                }
+              ],
+              "traversal_truncated": false
+            }
+          ]
+        }
+      ],
+      "planned_relation_endpoint_observations": [],
+      "source_conflicts": [],
+      "source_gaps": [],
+      "source_warnings": []
+    }
+  ]
+}

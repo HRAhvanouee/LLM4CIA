@@ -109,6 +109,7 @@ class CIAService:
         )
 
     def _record_evidence(self, store: EvidenceStore, records: list[dict[str, Any]]) -> None:
+        store.set_selected_change_uris(record["uri"] for record in records)
         for record in records:
             facts = record.get("facts", [])
             # Chunk deterministic source facts rather than silently truncating

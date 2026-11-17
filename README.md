@@ -89,6 +89,47 @@ evidence and agent state. See [implementation and paper alignment](docs/IMPLEMEN
 for diagnosis, source-data limitations, and the distinction between regression
 tests and scientific evaluation.
 
+## Frozen scenario evaluation
+
+The 48 upstream inputs are versioned in `evaluation/scenarios.json`: 40
+development cases and eight reserved final cases. Read
+[the protocol](evaluation/PROTOCOL.md) before opening final cases. The workbook
+contains task descriptions, without expert expected impacts. The development
+[source review](evaluation/development-source-review.json) records input
+contradictions and missing or ambiguous source data separately from software
+failures. Do not silently correct the frozen inputs.
+
+Run offline development checks first:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/evaluate_scenarios.py
+```
+
+After offline checks, `--live --cases EC01,EC05,EC48` explicitly enables a small
+development probe. The runner keeps `gpt-6-sol`, disables result caching and
+provider retries, and blocks reviewed input contradictions. It retains every
+attempt under `tmp/scenario-evaluation`, including failed requests. Successful
+identical measured runs can be resumed without another model call; resumed
+results are identified as reused rather than fresh measurements.
+
+A shared persistent `tmp/scenario-evaluation/budget.json` enforces the user's
+USD 10 total evaluation limit across batches and final testing. Before each
+actual inference request, the runner uses the free exact Responses input-token
+counter and reserves a conservative charge including the output cap. Unknown
+usage retains its reservation and stops further inference. Recorded token
+charges are conservative upper bounds at the documented rates, not invoices.
+Do not delete or replace the ledger to restart spending.
+
+The default message guard remains 300,000 characters. The current benchmark
+configuration uses `--max-input-characters 500000` so larger composite cases can
+retain their complete evidence, together with the same hard USD 10 ledger.
+Character sizes describe context volume; they are not billed-token estimates.
+
+Final cases require an explicit implementation/configuration freeze and a
+matching `--frozen-run` identity. Run them only after development is complete;
+an explicit freeze does not establish quality. Passing source, coverage and
+citation checks does not measure engineering impact accuracy.
+
 ## Cost controls
 
 OpenAI remains `gpt-6-sol` for every inference role. Model evidence uses a

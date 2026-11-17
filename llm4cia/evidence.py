@@ -31,6 +31,19 @@ def is_resource_uri(value: Any) -> bool:
         return False
 
 
+def _is_source_file_iri(value: Any) -> bool:
+    """Recognize a local-source identifier, never an asset/tool permission."""
+    if not isinstance(value, str) or not value or value != value.strip():
+        return False
+    if any(char.isspace() or ord(char) < 32 or char in '<>"\'{}|\\^`' for char in value):
+        return False
+    try:
+        parsed = urlsplit(value)
+        return parsed.scheme == "file" and parsed.path.startswith("/") and parsed.username is None and parsed.password is None
+    except ValueError:
+        return False
+
+
 def _result_rows(raw: Any) -> tuple[list[dict[str, Any]], bool]:
     if not isinstance(raw, dict):
         raise EvidenceError("Graph results must be a SPARQL JSON object.")
@@ -74,6 +87,27 @@ class EvidenceStore:
         self._packets: list[dict[str, Any]] = []
         self._rows: dict[str, dict[str, Any]] = {}
         self._requirements: list[dict[str, str]] = []
+        self._selected_change_uris: frozenset[str] = frozenset()
+
+    def set_selected_change_uris(self, uris: Iterable[str]) -> None:
+        """Register exact repository-selected identities before recording facts.
+
+        This application-only allowlist is not populated from query result
+        labels or model-written retrieval tasks. Source file IRIs are opaque
+        change identifiers; they remain forbidden for asset/tool operations.
+        """
+        if isinstance(uris, (str, bytes)):
+            raise EvidenceError("Selected change identifiers must be a collection of absolute source IRIs.")
+        try:
+            selected = tuple(uris)
+        except TypeError:
+            raise EvidenceError("Selected change identifiers must be a collection of absolute source IRIs.") from None
+        if not all(is_resource_uri(uri) or _is_source_file_iri(uri) for uri in selected):
+            raise EvidenceError("Selected change identifiers must be absolute source IRIs.")
+        with self._lock:
+            if self._packets:
+                raise EvidenceError("Selected change identities must be registered before recording evidence.")
+            self._selected_change_uris = frozenset(selected)
 
     @property
     def packets(self) -> list[dict[str, Any]]:
@@ -200,9 +234,15 @@ class ImpactValidator:
         with self.store._lock:
             packets, reference_rows = self.store.snapshot()
             requirements = copy.deepcopy(self.store._requirements)
+            selected_change_uris = self.store._selected_change_uris
         impact = copy.deepcopy(parsed) if isinstance(parsed, dict) else {}
         issues: list[str] = []
         missing: list[dict[str, str]] = []
+
+        def is_change_identifier(value: Any) -> bool:
+            return is_resource_uri(value) or (
+                isinstance(value, str) and value in selected_change_uris and _is_source_file_iri(value)
+            )
 
         def supports(reference: str, uri: str) -> bool:
             if not re.fullmatch(r"Q[1-9]\d*:R[1-9]\d*", reference):
@@ -288,13 +328,13 @@ class ImpactValidator:
         impact["affected_assets"] = cleaned_assets
 
         analyzed = impact.get("analyzed_change_uris", [])
-        if not isinstance(analyzed, list) or not all(isinstance(uri, str) and is_resource_uri(uri) for uri in analyzed):
+        if not isinstance(analyzed, list) or not all(is_change_identifier(uri) for uri in analyzed):
             analyzed = []
             require("Analyzed change-record identifiers are invalid.", "Retrieve the exact selected change-record URIs and their explicit targets.")
         impact["analyzed_change_uris"] = list(dict.fromkeys(analyzed))
         analyses = impact.get("change_analyses", [])
         if not isinstance(analyses, list) or not all(
-            isinstance(item, dict) and is_resource_uri(item.get("change_uri")) and isinstance(item.get("impact_summary"), str)
+            isinstance(item, dict) and is_change_identifier(item.get("change_uri")) and isinstance(item.get("impact_summary"), str)
             for item in analyses
         ):
             analyses = []
