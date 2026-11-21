@@ -155,6 +155,7 @@ class Settings:
     analysis_cache_size: int = 8
     analysis_cache_ttl: float = 900
     graph_files: tuple[Path, ...] = ()
+    show_evidence_details: bool = False
 
     def __post_init__(self) -> None:
         providers = dict(self.providers)
@@ -174,6 +175,8 @@ class Settings:
             raise ConfigurationError("LLM_RETRIES must be a non-negative integer.")
         if not isinstance(self.standard_retrieval, bool):
             raise ConfigurationError("STANDARD_RETRIEVAL must be true or false.")
+        if not isinstance(self.show_evidence_details, bool):
+            raise ConfigurationError("SHOW_EVIDENCE_DETAILS must be true or false.")
         if isinstance(self.analysis_cache_size, bool) or not isinstance(self.analysis_cache_size, int) or self.analysis_cache_size < 0:
             raise ConfigurationError("ANALYSIS_CACHE_SIZE must be a non-negative integer.")
         for name in ("graphdb_timeout", "llm_timeout", "analysis_cache_ttl"):
@@ -241,4 +244,5 @@ class Settings:
             analysis_cache_size=_integer(values, "ANALYSIS_CACHE_SIZE", 8, minimum=0),
             analysis_cache_ttl=_timeout(values, "ANALYSIS_CACHE_TTL", 900),
             graph_files=graph_files,
+            show_evidence_details=_boolean(values, "SHOW_EVIDENCE_DETAILS", False),
         )

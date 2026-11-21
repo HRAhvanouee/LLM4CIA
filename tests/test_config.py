@@ -24,6 +24,7 @@ def test_default_settings_preserve_ki_models_and_allow_unconfigured_startup(tmp_
     assert settings.graph_files == ()
     assert settings.max_query_attempts == 3
     assert settings.max_agent_steps == 12
+    assert settings.show_evidence_details is False
 
 
 def test_env_file_precedence_without_process_mutation(tmp_path, monkeypatch):
@@ -42,10 +43,14 @@ def test_env_file_precedence_without_process_mutation(tmp_path, monkeypatch):
 
 
 def test_explicit_environ_overrides_local_file(tmp_path):
-    (tmp_path / ".env.local").write_text("DEFAULT_PROVIDER=kiconnect\nOPENAI_API_KEY=file-test-secret\n", encoding="utf-8")
-    settings = Settings.from_env(tmp_path, environ={"DEFAULT_PROVIDER": "openai", "OPENAI_API_KEY": "env-test-secret"})
+    (tmp_path / ".env.local").write_text("DEFAULT_PROVIDER=kiconnect\nOPENAI_API_KEY=file-test-secret\nSHOW_EVIDENCE_DETAILS=true\n", encoding="utf-8")
+    assert Settings.from_env(tmp_path, environ={}).show_evidence_details is True
+    settings = Settings.from_env(tmp_path, environ={
+        "DEFAULT_PROVIDER": "openai", "OPENAI_API_KEY": "env-test-secret", "SHOW_EVIDENCE_DETAILS": "false",
+    })
     assert settings.default_provider == "openai"
     assert settings.providers["openai"].api_key == "env-test-secret"
+    assert settings.show_evidence_details is False
 
 
 def test_frozen_settings_and_secret_safe_repr(tmp_path):
@@ -162,6 +167,7 @@ def test_cost_limits_load_without_switching_the_requested_model(tmp_path):
 @pytest.mark.parametrize('name,value', [
     ('MAX_MODEL_CALLS','0'), ('MAX_OUTPUT_TOKENS','-1'), ('MAX_INPUT_CHARACTERS','0'), ('STANDARD_RETRIEVAL','maybe'),
     ('ANALYSIS_CACHE_SIZE','-1'), ('ANALYSIS_CACHE_TTL','nan'),
+    ('SHOW_EVIDENCE_DETAILS', 'maybe'),
 ])
 def test_invalid_cost_controls_rejected(tmp_path,name,value):
     with pytest.raises(ConfigurationError):

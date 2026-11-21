@@ -79,10 +79,11 @@ class EvidenceStore:
     complete analysis.
     """
 
-    def __init__(self, max_rows: int = 50) -> None:
+    def __init__(self, max_rows: int = 50, *, include_graphdb_results: bool = True) -> None:
         if isinstance(max_rows, bool) or not isinstance(max_rows, int) or max_rows < 1:
             raise ValueError("max_rows must be a positive integer.")
         self.max_rows = max_rows
+        self._include_graphdb_results = include_graphdb_results
         self._lock = RLock()
         self._packets: list[dict[str, Any]] = []
         self._rows: dict[str, dict[str, Any]] = {}
@@ -148,23 +149,13 @@ class EvidenceStore:
     ) -> dict[str, Any]:
         packet_id = f"Q{len(self._packets) + 1}"
         visible = rows[:self.max_rows]
-        lines = []
         for number, row in enumerate(visible, 1):
             reference = f"{packet_id}:R{number}"
             self._rows[reference] = copy.deepcopy(row)
-            lines.append(f"{reference} | {json.dumps(row, ensure_ascii=False, sort_keys=True)}")
         truncated = len(rows) > self.max_rows
-        if not rows:
-            lines.append(f"{packet_id}: No results found.")
-        if truncated:
-            lines.append(
-                f"TRUNCATED: {len(rows) - self.max_rows} returned rows omitted from context; "
-                "retrieve narrower evidence before claiming completeness."
-            )
         packet = {
             "packet_id": packet_id,
             "query": query,
-            "graphdb_results": "\n".join(lines),
             "raw_results": raw,
             "source_task": source_task if isinstance(source_task, str) else "",
             "row_count": len(rows),
@@ -174,6 +165,19 @@ class EvidenceStore:
             "meaningful": ask or bool(rows),
             "query_kind": "derived_context" if source_queries is not None or source_task == "selected_change_context" else "executed_query",
         }
+        if self._include_graphdb_results:
+            lines = [
+                f"{packet_id}:R{number} | {json.dumps(row, ensure_ascii=False, sort_keys=True)}"
+                for number, row in enumerate(visible, 1)
+            ]
+            if not rows:
+                lines.append(f"{packet_id}: No results found.")
+            if truncated:
+                lines.append(
+                    f"TRUNCATED: {len(rows) - self.max_rows} returned rows omitted from context; "
+                    "retrieve narrower evidence before claiming completeness."
+                )
+            packet["graphdb_results"] = "\n".join(lines)
         if source_queries is not None:
             packet["retrieval_queries"] = list(source_queries)
         self._packets.append(packet)
