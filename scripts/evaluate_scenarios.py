@@ -204,13 +204,13 @@ def runtime_identity() -> dict[str, Any]:
         except package_metadata.PackageNotFoundError:
             versions[name] = "not-installed"
     return {"python": sys.version, "implementation": platform.python_implementation(),
-            "executable": str(Path(sys.executable).resolve()), "platform": platform.system(),
+            "executable_sha256": digest(Path(sys.executable).read_bytes()), "platform": platform.system(),
             "machine": platform.machine(), "installed_dependencies": versions}
 
 
 def run_identity(root: Path, manifest: dict[str, Any], settings: Settings, args: argparse.Namespace,
                  source_review_sha256: str | None = None) -> tuple[str, dict[str, Any]]:
-    sources = list((root / "llm4cia").glob("*.py"))
+    sources = list((root / "llm4cia").rglob("*.py"))
     sources += [root / "scripts" / "evaluate_scenarios.py", root / "scripts" / "evaluation_budget.py", root / "requirements.lock"]
     code = {str(path.relative_to(root)).replace("\\", "/"): digest(path.read_bytes()) for path in sorted(sources) if path.is_file()}
     frozen = {"manifest_sha256": digest(canonical(manifest)), "source_review_sha256": source_review_sha256,

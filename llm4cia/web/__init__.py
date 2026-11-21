@@ -6,11 +6,11 @@ from typing import Any
 
 from flask import Flask, jsonify, render_template, request
 
-from .changes import AASChangeRepository
-from .agents import AgentBudgetExceededError, RateLimitError, QuotaExceededError
-from .config import Settings
-from .graph import GraphDBClient, GraphQueryError, RDFLibGraphClient
-from .providers import ModelProviderRegistry, ProviderError
+from ..agents import AgentBudgetExceededError, QuotaExceededError, RateLimitError
+from ..changes import AASChangeRepository
+from ..config import Settings
+from ..graph import GraphDBClient, GraphQueryError, RDFLibGraphClient
+from ..providers import ModelProviderRegistry, ProviderError
 
 
 MAX_REQUEST_CHARS = 20_000
@@ -53,7 +53,7 @@ def create_app(settings=None, service=None, registry=None, graph_client=None) ->
             else GraphDBClient(settings.graphdb_endpoint, settings.graphdb_timeout)
         )
     if service is None:
-        from .service import CIAService
+        from ..service import CIAService
 
         service = CIAService(settings, registry, graph_client)
 

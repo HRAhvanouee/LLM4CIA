@@ -16,8 +16,9 @@ from typing import Any, Callable
 def analysis_version(settings: Any, selected_provider: Any) -> str:
     """Include executable/prompt/config identity, with no plaintext key in cache IDs."""
     digest = hashlib.sha256()
-    for source in sorted(Path(__file__).parent.glob("*.py")):
-        digest.update(source.name.encode())
+    package = Path(__file__).parent
+    for source in sorted(package.rglob("*.py")):
+        digest.update(source.relative_to(package).as_posix().encode())
         digest.update(source.read_bytes())
     config = {key: value for key, value in vars(settings).items() if key != "providers"}
     config["provider_endpoint"] = selected_provider.base_url

@@ -7,9 +7,10 @@ venv/
 __pycache__/
 *.py[cod]
 
-# Temporary document extraction and local tooling caches
+# Local build, test, and analysis output
 tmp/
 .coverage
+.coverage.*
 htmlcov/
 coverage.xml
 .pytest_cache/

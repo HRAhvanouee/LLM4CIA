@@ -4,17 +4,19 @@
 
 The frozen final cohort produced **3 complete bounded analyses, 1 incomplete
 inference result, and 4 stops before inference**. This does not establish full
-generality or engineering impact accuracy. No implementation, prompt, model,
-runtime setting, source input, or scoring-rubric changes were made during or
-after the final cohort.
+generality or engineering impact accuracy. The implementation, prompts,
+runtime configuration, inputs and scoring rubric remained fixed through the
+final cohort. This report describes that evaluated revision.
 
-See the detailed [Persian report](REPORT_FA.md), [per-request costs](request-costs.json),
-[final outcomes](final-results.json), and independent [grounding review](final-grounding-review.json).
+See the detailed [Persian report](REPORT_FA.md) and
+[per-request costs](request-costs.json). The project archive retains the raw
+final outcomes, independent grounding review and freeze record with their
+original workstation-specific provenance.
 
 ## Dataset and method
 
-Upstream snapshot: `fa8ed4612449c770a93780c3cac40a5fd742dc34`; local branch:
-`scenario-evaluation`. The versioned [manifest](scenarios.json) assigns
+The upstream snapshot is `fa8ed4612449c770a93780c3cac40a5fd742dc34`.
+The versioned [manifest](scenarios.json) assigns
 40 development cases and eight final cases, grouped before scenario inference.
 The eight were EC14, EC19, EC28, EC32, EC34, EC39, EC44 and EC47.
 
@@ -60,17 +62,17 @@ while retaining all 566 rows exactly in the paired offline [comparison](context-
 measured dollar-saving percentage.
 
 The compatibility discovery sweep spanned development revisions; affected cases
-were rechecked. The subsequent stable full preflight is archived in
-`tmp/scenario-evaluation/preflight-summary.json`. [Offline results](offline-results.json)
-retain the report fingerprints and execution distinctions.
+were rechecked. The [offline summary](offline-results.json) retains report
+fingerprints and execution distinctions. Local branch metadata has been
+removed from this summary.
 
 ## Final cohort, once only
 
 Frozen identity:
 `5f84f1a6660e5f9c008097469dad3733ffa0c43b59c4a0176c2f9a6abfa00c87`.
-The [freeze artifact](final-freeze.json) records runtime, source hashes, rubric
-hash and development clearance. All 25 source-file hashes, effective runtime,
-manifest and review hashes still match. One canonical attempt registry consumed
+The archived freeze record contains the runtime, source hashes, rubric hash and
+development clearance. The final checks verified the 25 implementation source
+hashes, runtime, manifest and source review. One canonical attempt registry consumed
 all eight cases; output-directory or freeze changes cannot reset that cohort.
 
 | Case | Observed result | Actual model requests | Interpretation |

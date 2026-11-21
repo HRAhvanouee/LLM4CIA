@@ -6,6 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "llm4cia"
 version = "0.1.0"
 description = "Evidence-grounded engineering change impact analysis"
+readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
   "Flask>=3.1,<4",
@@ -18,14 +19,17 @@ dependencies = [
   "requests>=2.32,<3",
 ]
 
+[project.scripts]
+llm4cia = "llm4cia.cli:main"
+
 [project.optional-dependencies]
-dev = ["pytest>=8,<10", "pytest-cov>=6,<8"]
+dev = ["httpx2>=2.16,<3", "pytest>=8,<10", "pytest-cov>=6,<8"]
 
 [tool.setuptools.packages.find]
 include = ["llm4cia*"]
 
 [tool.setuptools.package-data]
-llm4cia = ["templates/*.html", "static/*.css", "static/*.js"]
+"llm4cia.web" = ["templates/*.html", "static/*.css", "static/*.js"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

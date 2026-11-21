@@ -2,7 +2,6 @@
   "schema_version": 1,
   "reported_date": "2026-11-17",
   "report_scope": "Completed offline development checks only; canonical CLI preflight and online/final outcomes are not included.",
-  "branch": "scenario-evaluation",
   "source_commit": "fa8ed4612449c770a93780c3cac40a5fd742dc34",
   "split": {
     "development_count": 40,

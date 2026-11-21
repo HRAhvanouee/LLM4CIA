@@ -1,10 +1,10 @@
 # Agentic LLM-Driven Engineering Change Impact Analysis across Engineering Toolchains Using Semantic Knowledge Graphs
 
-> **Source and transcription status:** Complete reading copy of the repository's [source PDF](../LLM4CIA.pdf), transcribed into Markdown. Source locators below refer to **physical PDF pages 1-11**, including the highlights cover; the article's printed page numbering is inconsistent and ends at “Page 10 of 9.” Line wrapping, discretionary line-break hyphens, and extraction spacing have been normalized. The original wording, claims, model identifiers, reference numbering, tables, equation, algorithm, and figure captions are retained. Editorial notes are explicitly labeled. The source is an unfinished manuscript: its highlight items and sections 3.3, 3.4, 5.4, 5.5, 6, 7, and 8 contain placeholders or little/no substantive text. No missing methods or results have been supplied. This document records the paper's content rather than confirming its claims against the implementation.
+> **Source and transcription status:** Complete reading copy of the repository's [source PDF](LLM4CIA.pdf), transcribed into Markdown. Source locators below refer to **physical PDF pages 1-11**, including the highlights cover; the article's printed page numbering is inconsistent and ends at “Page 10 of 9.” Line wrapping, discretionary line-break hyphens, and extraction spacing have been normalized. The original wording, claims, model identifiers, reference numbering, tables, equation, algorithm, and figure captions are retained. Editorial notes are explicitly labeled. The source is an unfinished manuscript: its highlight items and sections 3.3, 3.4, 5.4, 5.5, 6, 7, and 8 contain placeholders or little/no substantive text. No missing methods or results have been supplied. This document records the paper's content rather than confirming its claims against the implementation.
 
 ## Highlights
 
-*Source: [physical page 1](../LLM4CIA.pdf#page=1).*
+*Source: [physical page 1](LLM4CIA.pdf#page=1).*
 
 **Agentic LLM-Driven Engineering Change Impact Analysis across Engineering Toolchains Using Semantic Knowledge Graphs**
 
@@ -18,7 +18,7 @@ Hesam Rezaee Ahvanouee, Sina Namaki Araghi, Marcel Auer, Mohammad Hossein Rimaz,
 
 ## Authors and article information
 
-*Source: [physical page 2](../LLM4CIA.pdf#page=2).*
+*Source: [physical page 2](LLM4CIA.pdf#page=2).*
 
 **Hesam Rezaee Ahvanouee**<sup>a,*</sup>, **Sina Namaki Araghi**<sup>b</sup>, **Marcel Auer**<sup>c</sup>, **Mohammad Hossein Rimaz**<sup>d</sup>, **Mike Barth**<sup>c</sup> and **Alexander Fay**<sup>a</sup>
 
@@ -45,13 +45,13 @@ Hesam Rezaee Ahvanouee, Sina Namaki Araghi, Marcel Auer, Mohammad Hossein Rimaz,
 
 ## Abstract
 
-*Source: [physical page 2](../LLM4CIA.pdf#page=2).*
+*Source: [physical page 2](LLM4CIA.pdf#page=2).*
 
 Engineering changes (ECs) are inevitable in modern product development within the Industry 4.0 paradigm, where modifications propagate across interconnected engineering disciplines throughout an integrated engineering toolchain. Managing this change propagation is challenging due to complex semantic dependencies and the effort required for manual impact assessment and change implementation. This paper presents an engineering change propagation approach that combines a semantic Knowledge Graph (KG) with agentic Large Language Models (LLMs) to automate engineering change management. The KG provides explicit semantic relationships for accurate dependency tracing, change propagation analysis, and context-aware impact assessment. Building on this semantic foundation, the developed agentic LLM-based framework performs automatic change impact analysis by identifying affected engineering artifacts. Beyond impact prediction, the proposed approach enables the automatic application of validated changes, establishing a closed-loop engineering change workflow within an integrated engineering toolchain. The integration of KGs and agentic LLMs enables semantic reasoning over engineering dependencies, reduces manual effort, and supports automated change propagation across heterogeneous engineering environments. The proposed approach is validated through the Factory-X project.
 
 ## 1. Introduction
 
-*Source: [physical pages 2-3](../LLM4CIA.pdf#page=2).*
+*Source: [physical pages 2-3](LLM4CIA.pdf#page=2).*
 
 In collaborative engineering toolchains and manufacturing environments, identifying and selecting appropriate engineering components based on project requirements requires effective collaboration among suppliers, industry partners, and users. Such collaboration is essential for reducing development and manufacturing time and costs [1]. However, collaborative engineering activities may lead to Engineering Changes (ECs), which are defined as modifications to the form, fit, materials, dimensions, functions, or other characteristics of engineering components [2, 3]. These changes, together with the corresponding updates to engineering artifacts throughout the engineering toolchain, must be managed systematically to maintain consistency and traceability across the involved systems [1]. Consequently, Engineering Change Management (ECM) has become an important concern in engineering toolchains, particularly for controlling the costs associated with ECs and reducing the time required for their management and propagation [4, 5].
 
@@ -74,7 +74,7 @@ The remainder of this paper is structured as follows. Section 2 reviews related 
 
 ## 2. Related Work
 
-*Source: [physical pages 3-5](../LLM4CIA.pdf#page=3).*
+*Source: [physical pages 3-5](LLM4CIA.pdf#page=3).*
 
 This section reviews existing research on the integration of LLMs with semantic knowledge for ECM, with particular emphasis on CIA and change propagation across integrated automation toolchains.
 
@@ -116,7 +116,7 @@ Existing approaches address different aspects of ECM, including AAS-based change
 
 **Table 1. Positioning of related work and the gaps addressed by the proposed framework.**
 
-*Source: [physical page 5](../LLM4CIA.pdf#page=5).*
+*Source: [physical page 5](LLM4CIA.pdf#page=5).*
 
 | Refs. | Focus | Limitation / Gap | Our Contribution |
 | --- | --- | --- | --- |
@@ -127,7 +127,7 @@ Existing approaches address different aspects of ECM, including AAS-based change
 
 ## 3. The Developed Approach
 
-*Source: [physical pages 5-8](../LLM4CIA.pdf#page=5).*
+*Source: [physical pages 5-8](LLM4CIA.pdf#page=5).*
 
 The driving idea of this work is to move beyond the automatic execution of AAS-based ECs without prior impact analysis. Instead, an agentic LLM-based approach is proposed to support the generation of appropriate KG-based representations of ECs and the engineering model, the interpretation of textual impact-analysis requests, the analysis of EC propagation across the engineering model, and the automated execution of validated ECs.
 
@@ -139,7 +139,7 @@ The designed agentic LLM-based system serves two primary purposes within the Fac
 
 ![Figure 1. System components diagram showing LLM4ECM, the LLM4CIA orchestration, query-generation and impact-analysis agents, AAS/AML RDF conversion, GraphDB, metamodels, and the engineering toolchain.](paper-assets/figure-1-system-components.png)
 
-**Figure 1:** System Components Diagram for Agentic LLM-based Change Impact Analysis Framework. *Source: [physical page 6](../LLM4CIA.pdf#page=6).*
+**Figure 1:** System Components Diagram for Agentic LLM-based Change Impact Analysis Framework. *Source: [physical page 6](LLM4CIA.pdf#page=6).*
 
 Fig. 1 illustrates the functionality of the proposed agentic LLM-based framework for analyzing the impact of ECs, entitled *LLM4CIA*, integrated into the workflow of the first use case of the Factory-X project and *LLM4ECM*. In accordance with the proposed multi-agent architecture, *LLM4ECM* provides a user interface (UI) through which users can specify NL-based engineering modifications [23]. Following the collaborative solution-finding phase and the decision on the required ECs in the AML-based engineering model, the change-propagation process is initiated through the UI. The corresponding textual change description is provided as input to the *LLM4ECM* framework, which subsequently generates formalized ECs represented using the AAS model. The generated AAS-based formalized ECs, together with the AML-based engineering model, serve as the primary inputs to the proposed *LLM4CIA* framework. Within this framework, these inputs are processed by two LLM-based agents organized into a workflow and coordinated by an orchestration LLM agent. The roles and interactions of these agents are described as follows.
 
@@ -165,7 +165,7 @@ The orchestration agent acts as the central coordination component of the propos
 
 **Algorithm 1. Agentic Orchestration of the CIA Process**
 
-*Source: [physical page 7](../LLM4CIA.pdf#page=7). Mathematical subscripts are represented with underscores in the transcription below.*
+*Source: [physical page 7](LLM4CIA.pdf#page=7). Mathematical subscripts are represented with underscores in the transcription below.*
 
 ```text
 Require: NL-based CIA request R
@@ -221,15 +221,15 @@ The orchestration agent also controls the iterative interaction between query ge
 
 ### 3.3. Query Generation Agent
 
-*Editorial note: The source contains this heading only; no section text is provided ([physical page 8](../LLM4CIA.pdf#page=8)).*
+*Editorial note: The source contains this heading only; no section text is provided ([physical page 8](LLM4CIA.pdf#page=8)).*
 
 ### 3.4. Change Impact Analysis Agent
 
-*Editorial note: The source contains this heading only; no section text is provided ([physical page 8](../LLM4CIA.pdf#page=8)).*
+*Editorial note: The source contains this heading only; no section text is provided ([physical page 8](LLM4CIA.pdf#page=8)).*
 
 ## 4. Implementation of Proposed Concept
 
-*Source: [physical page 8](../LLM4CIA.pdf#page=8); Figure 2 appears on [physical page 9](../LLM4CIA.pdf#page=9).*
+*Source: [physical page 8](LLM4CIA.pdf#page=8); Figure 2 appears on [physical page 9](LLM4CIA.pdf#page=9).*
 
 To implement the LLM4CIA framework, as depicted in Fig. 2, and to evaluate its performance and overall viability, several open-source software components and state-of-the-art LLMs were employed. The primary objective is to assess how effectively different state-of-the-art LLMs can support engineering experts in performing KG-driven CIA.
 
@@ -239,7 +239,7 @@ To evaluate the performance of LLM4CIA framework with different model architectu
 
 **Table 2. LLMs Evaluated in Developed LLM4CIA Framework**
 
-*Source: [physical page 8](../LLM4CIA.pdf#page=8). Model identifiers are copied as printed, including capitalization.*
+*Source: [physical page 8](LLM4CIA.pdf#page=8). Model identifiers are copied as printed, including capitalization.*
 
 | Model | Exact Model ID | Parameters | License |
 | --- | --- | --- | --- |
@@ -250,11 +250,11 @@ To evaluate the performance of LLM4CIA framework with different model architectu
 
 ![Figure 2. The LLM4CIA user interface, including model selection, GraphDB and model status, a natural-language user request, generated SPARQL, and change impact analysis.](paper-assets/figure-2-user-interface.png)
 
-**Figure 2:** The Developed User Interface of *LLM4CIA* for Agentic LLM-driven Change Impact Analysis Framework. *Source: [physical page 9](../LLM4CIA.pdf#page=9).*
+**Figure 2:** The Developed User Interface of *LLM4CIA* for Agentic LLM-driven Change Impact Analysis Framework. *Source: [physical page 9](LLM4CIA.pdf#page=9).*
 
 ## 5. Evaluation
 
-*Source: [physical pages 8-9](../LLM4CIA.pdf#page=8); Figures 3-4 appear on [physical page 11](../LLM4CIA.pdf#page=11).*
+*Source: [physical pages 8-9](LLM4CIA.pdf#page=8); Figures 3-4 appear on [physical page 11](LLM4CIA.pdf#page=11).*
 
 This section presents the methodology adopted to evaluate the proposed CIA approach against predefined research questions and evaluation objectives, using expert-validated ground-truth data. It describes the industrial VERA case study, the engineering change scenarios considered, the evaluation design, and the metrics used to assess the approach in terms of effectiveness, correctness, and engineering effort.
 
@@ -264,11 +264,11 @@ To evaluate the proposed framework in an industrial plant, the VERA chemical pil
 
 ![Figure 3. Photograph of the VERA pilot plant.](paper-assets/figure-3-vera-plant.png)
 
-**Figure 3:** The Plant VERA [21]. *Source: [physical page 11](../LLM4CIA.pdf#page=11).*
+**Figure 3:** The Plant VERA [21]. *Source: [physical page 11](LLM4CIA.pdf#page=11).*
 
 ![Figure 4. The piping and instrumentation diagram of the VERA plant.](paper-assets/figure-4-vera-pid.png)
 
-**Figure 4:** The P&ID diagram of Plant VERA [21]. *Source: [physical page 11](../LLM4CIA.pdf#page=11).*
+**Figure 4:** The P&ID diagram of Plant VERA [21]. *Source: [physical page 11](LLM4CIA.pdf#page=11).*
 
 ### 5.2. Evaluation Criteria and Methodology
 
@@ -284,7 +284,7 @@ To evaluate how robust the proposed approach is under varying EC characteristics
 
 **Table 3. The EC scenarios Used in Evaluation Process [23]**
 
-*Source: [physical page 9](../LLM4CIA.pdf#page=9).*
+*Source: [physical page 9](LLM4CIA.pdf#page=9).*
 
 | Cond. | Feedback type | Reasoning challenge | Representative example | Num. |
 | --- | --- | --- | --- | --- |
@@ -294,17 +294,17 @@ To evaluate how robust the proposed approach is under varying EC characteristics
 
 ### 5.4. Query Generation Evaluation
 
-*Editorial note: The source contains this heading only; no evaluation details or results are provided ([physical page 9](../LLM4CIA.pdf#page=9)).*
+*Editorial note: The source contains this heading only; no evaluation details or results are provided ([physical page 9](LLM4CIA.pdf#page=9)).*
 
 ### 5.5. End-to-End CIA Evaluation
 
 LLM without KG VS Multi-agent + KG VS Single-agent + KG
 
-*Editorial note: The preceding comparison line is the entire source section; no completed evaluation is provided ([physical page 9](../LLM4CIA.pdf#page=9)).*
+*Editorial note: The preceding comparison line is the entire source section; no completed evaluation is provided ([physical page 9](LLM4CIA.pdf#page=9)).*
 
 ## 6. Evaluation Results
 
-*Source: [physical page 9](../LLM4CIA.pdf#page=9).*
+*Source: [physical page 9](LLM4CIA.pdf#page=9).*
 
 This section presents the results of the presented evaluation scenarios.
 
@@ -312,15 +312,15 @@ This section presents the results of the presented evaluation scenarios.
 
 ## 7. Discussion & Limitations
 
-*Editorial note: The source contains this heading only; no section text is provided ([physical page 9](../LLM4CIA.pdf#page=9)).*
+*Editorial note: The source contains this heading only; no section text is provided ([physical page 9](LLM4CIA.pdf#page=9)).*
 
 ## 8. Conclusion
 
-*Editorial note: The source contains this heading only; no section text is provided ([physical page 9](../LLM4CIA.pdf#page=9)).*
+*Editorial note: The source contains this heading only; no section text is provided ([physical page 9](LLM4CIA.pdf#page=9)).*
 
 ## References
 
-*Source: [physical pages 9-10](../LLM4CIA.pdf#page=9). Reference metadata and identifiers are transcribed from the PDF and have not been independently corrected or verified.*
+*Source: [physical pages 9-10](LLM4CIA.pdf#page=9). Reference metadata and identifiers are transcribed from the PDF and have not been independently corrected or verified.*
 
 [1] H. R. Ahvanouee, J. Hoos, B. Sautter, M. Kiele-Dunsche, D. Arnold, K. Heidrich, J. Bleibdrey, J. Schmelter, H. Haag, A. Fay, Asset Administration Shells for Integrated Toolchains and Collaborative Automation Engineering: Insights from the Factory-X Project, in: 2025 IEEE 8th International Conference on Industrial Cyber-Physical Systems (ICPS), IEEE, 2025, pp. 1-6. doi: [10.1109/ICPS65515.2025.11087834](https://doi.org/10.1109/ICPS65515.2025.11087834).
 
@@ -409,14 +409,14 @@ This index is transcription metadata, not part of the paper.
 
 | Physical PDF page | Content represented above |
 | --- | --- |
-| [1](../LLM4CIA.pdf#page=1) | Highlights cover, title, authors, three placeholder highlight items |
-| [2](../LLM4CIA.pdf#page=2) | Title, authors, affiliations, article information, abstract, funding/correspondence/ORCID notes, start of section 1 |
-| [3](../LLM4CIA.pdf#page=3) | Remainder of section 1, research questions, section 2 introduction, section 2.1 |
-| [4](../LLM4CIA.pdf#page=4) | Remainder of section 2.1, sections 2.2-2.4, footnotes 1-3 |
-| [5](../LLM4CIA.pdf#page=5) | Table 1, remainder of section 2.4, section 2.5, start of section 3 |
-| [6](../LLM4CIA.pdf#page=6) | Figure 1, remainder of section 3 introduction, start of section 3.1, footnote 4 |
-| [7](../LLM4CIA.pdf#page=7) | Remainder of section 3.1, equation (1), section 3.2, Algorithm 1, footnote 5 |
-| [8](../LLM4CIA.pdf#page=8) | Table 2, remainder of section 3.2, empty sections 3.3-3.4, section 4, sections 5-5.2, footnotes 6-8 |
-| [9](../LLM4CIA.pdf#page=9) | Figure 2, Table 3, remainder of section 5.2, section 5.3, incomplete sections 5.4-8, references [1]-[2] |
-| [10](../LLM4CIA.pdf#page=10) | References [3]-[34] |
-| [11](../LLM4CIA.pdf#page=11) | Figures 3-4 and captions |
+| [1](LLM4CIA.pdf#page=1) | Highlights cover, title, authors, three placeholder highlight items |
+| [2](LLM4CIA.pdf#page=2) | Title, authors, affiliations, article information, abstract, funding/correspondence/ORCID notes, start of section 1 |
+| [3](LLM4CIA.pdf#page=3) | Remainder of section 1, research questions, section 2 introduction, section 2.1 |
+| [4](LLM4CIA.pdf#page=4) | Remainder of section 2.1, sections 2.2-2.4, footnotes 1-3 |
+| [5](LLM4CIA.pdf#page=5) | Table 1, remainder of section 2.4, section 2.5, start of section 3 |
+| [6](LLM4CIA.pdf#page=6) | Figure 1, remainder of section 3 introduction, start of section 3.1, footnote 4 |
+| [7](LLM4CIA.pdf#page=7) | Remainder of section 3.1, equation (1), section 3.2, Algorithm 1, footnote 5 |
+| [8](LLM4CIA.pdf#page=8) | Table 2, remainder of section 3.2, empty sections 3.3-3.4, section 4, sections 5-5.2, footnotes 6-8 |
+| [9](LLM4CIA.pdf#page=9) | Figure 2, Table 3, remainder of section 5.2, section 5.3, incomplete sections 5.4-8, references [1]-[2] |
+| [10](LLM4CIA.pdf#page=10) | References [3]-[34] |
+| [11](LLM4CIA.pdf#page=11) | Figures 3-4 and captions |

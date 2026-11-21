@@ -160,13 +160,12 @@ and browser asset syntax. A mocked-agent end-to-end test uses the actual Turtle
 union through the real application and checks that only the requested changes
 and their targets survive scope and citation validation.
 
-Live model and browser smoke observations are recorded after the final run in
-the accompanying [verification record](VERIFICATION.md). A small smoke run is a usability and
-integration check, not a statistical evaluation of engineering correctness.
+The [scenario evaluation](../evaluation/RESULTS.md) describes the observed
+model behavior and distinguishes software checks from engineering accuracy.
 
 ## Requested OpenAI model
 
-The selected default is `gpt-6-sol`, as requested. Its availability was verified
+The selected OpenAI default is `gpt-6-sol`. Its availability was verified
 against the project's OpenAI model listing, and a real Responses API function
 call succeeded. OpenAI uses Responses for reasoning with tools; KI:connect
 retains its existing Chat Completions-compatible transport. No temperature is
