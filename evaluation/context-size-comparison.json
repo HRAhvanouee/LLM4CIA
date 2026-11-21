@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "case_id": "EC01",
+  "diagnostic": "Offline re-encoding of the exact same saved evidence; no provider requests or frozen source changes.",
+  "before_namespace_policy": "HTTP hash/slash plus URN colon separators; encoded separators not compacted",
+  "after_namespace_policy": "same plus exact reversible percent-encoded slash/hash namespace boundaries",
+  "before_characters": 279406,
+  "after_characters": 184826,
+  "evidence_rows": 566,
+  "packet_count": 16,
+  "decoded_evidence_exactly_equal": true,
+  "raw_result_sha256": "7973d866796c3998cda803468766567379638085bc37956935b9232afba4e779",
+  "model_calls": 0,
+  "measured_dollar_savings": null,
+  "measured_token_savings": null
+}

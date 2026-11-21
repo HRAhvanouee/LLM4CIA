@@ -65,6 +65,18 @@ class EvidenceContextCodec:
                         iris.append(term["datatype"])
                     for iri in iris:
                         split = max(iri.rfind("#"), iri.rfind("/"))
+                        # Some RDF exports percent-encode an entire identifier
+                        # as a relative IRI. A declared string prefix can end
+                        # after an encoded separator without decoding the IRI
+                        # or changing its source identity.
+                        folded = iri.casefold()
+                        split = max(split, folded.rfind("%2f") + 2 if "%2f" in folded else -1,
+                                    folded.rfind("%23") + 2 if "%23" in folded else -1)
+                        # Local source skolem IDs use a repeated URN namespace.
+                        # Abbreviate that namespace while keeping the resource
+                        # identifier inline, exactly as for HTTP RDF terms.
+                        if iri.startswith("urn:"):
+                            split = max(split, iri.rfind(":"))
                         if split > 10 and split < len(iri) - 1:
                             counts[iri[:split + 1]] += 1
         prefixes: dict[str, str] = {}

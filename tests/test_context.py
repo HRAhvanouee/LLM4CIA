@@ -147,6 +147,53 @@ def test_readable_namespaces_reduce_repetition_without_changing_display_or_prove
     assert store.validates_asset_reference("Q3:R50", uri)
 
 
+def test_skolem_namespaces_keep_distinct_resources_and_literal_values_exact():
+    namespace = "urn:llm4cia:skolem:" + "a" * 64 + ":"
+    store = EvidenceStore()
+    rows = [{
+        "record": {"type": "uri", "value": namespace + "record-id"},
+        "subject": {"type": "uri", "value": namespace + "state-id"},
+        "value": {"type": "literal", "value": namespace + "record-id", "xml:lang": "en"},
+        "count": {"type": "literal", "value": "0"},
+    } for _ in range(20)]
+    store.add("SELECT ?record ?subject ?value ?count WHERE {}", select_result(*rows))
+    before = store.packets
+    compact = store.context()
+    encoded = json.loads(compact.split("\nDATA:\n", 1)[1])
+    assert namespace in encoded["prefixes"].values()
+    inline = encoded["packets"][0]["rows"]["Q1:R1"]
+    assert inline["record"]["value"].endswith(":record-id")
+    assert inline["subject"]["value"].endswith(":state-id")
+    assert inline["value"] == rows[0]["value"]
+    assert inline["count"] == rows[0]["count"]
+    assert_exact_rows(EvidenceContextCodec.decode(compact), before)
+    assert store.validates_asset_reference("Q1:R1", namespace + "record-id")
+    assert not store.validates_asset_reference("Q1:R1", namespace + "absent")
+    assert len(compact) < len(legacy_context(before))
+    assert store.packets == before
+
+
+def test_percent_encoded_source_iris_compact_without_decoding_or_changing_identity():
+    namespace = "file:///source/https%3A%2F%2Fexample.test%2Fsubmodel-elements%2F"
+    store = EvidenceStore()
+    row = {
+        "record": {"type": "uri", "value": namespace + "ChangeRecords%5B0%5D"},
+        "subject": {"type": "uri", "value": namespace + "TechnicalData%2FState"},
+        "value": {"type": "literal", "value": namespace + "ChangeRecords%5B0%5D"},
+    }
+    store.add("SELECT ?record ?subject ?value WHERE {}", select_result(*[row for _ in range(10)]))
+    before = store.packets
+    compact = store.context()
+    encoded = json.loads(compact.split("\nDATA:\n", 1)[1])
+    assert namespace in encoded["prefixes"].values()
+    inline = encoded["packets"][0]["rows"]["Q1:R1"]
+    assert inline["record"]["value"].endswith(":ChangeRecords%5B0%5D")
+    assert inline["value"]["value"] == row["value"]["value"]
+    assert_exact_rows(EvidenceContextCodec.decode(compact), before)
+    assert store.validates_asset_reference("Q1:R1", row["record"]["value"])
+    assert not store.validates_asset_reference("Q1:R1", "https://example.test/submodel-elements/ChangeRecords[0]")
+
+
 def test_named_terms_keep_zero_literal_and_interface_owner_identity_visible_without_codes():
     namespace = "https://w3id.org/hsu-aut/AutomationML#"
     store = EvidenceStore()

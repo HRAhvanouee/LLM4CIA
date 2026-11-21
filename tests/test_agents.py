@@ -132,6 +132,39 @@ def test_invalid_scope_shapes_fail_before_graph_or_planning(settings, payload):
     assert instance.graph_client.calls == []
 
 
+def test_real_scope_resolver_accepts_only_exact_file_identity_from_native_catalog(settings):
+    from llm4cia.scope import ChangeScopeResolver
+    file_uri = "file:///workspace/export/https%3A%2F%2Fexample.test%2FChangeRecords%5B0%5D.None"
+    records = [{"uri": file_uri, "list_uri": "file:///workspace/export/list", "number": 1, "type": "PATCH",
+                "target_uris": ["urn:asset:pump"], "facts": [], "state_differences": []}]
+    instance, agents, _, _ = team(settings, orchestrator=[json.dumps({"mode": "CIA", "change_uris": [file_uri]})])
+    selected = ChangeScopeResolver().resolve("Analyze the pump modification", records, None, instance)
+    assert selected == records
+    assert len(agents[0].calls) == 1
+    assert instance.graph_client.calls == []
+
+
+@pytest.mark.parametrize("catalog", [
+    "", "Not a JSON catalog", "[]",
+    '{"uri":"file:///workspace/export/record"}',
+    '["file:///workspace/export/record"]',
+    '[{"uri":"file:///workspace/export/record"}]',
+])
+def test_file_scope_decision_rejects_empty_or_forged_catalog_text(settings, catalog):
+    file_uri = "file:///workspace/export/record"
+    instance, _, _, _ = team(settings, orchestrator=[json.dumps({"mode": "CIA", "change_uris": [file_uri]})])
+    with pytest.raises(AgentError, match="scope decision"):
+        instance.resolve_scope("Analyze the pump modification", catalog)
+
+
+def test_file_scope_decision_rejects_unlisted_file_even_with_a_valid_catalog(settings):
+    from llm4cia.scope import ChangeScopeResolver
+    record = {"uri": "file:///workspace/export/selected", "list_uri": "urn:list", "number": 1, "type": "PATCH", "target_uris": []}
+    instance, _, _, _ = team(settings, orchestrator=[json.dumps({"mode": "CIA", "change_uris": ["file:///workspace/export/unselected"]})])
+    with pytest.raises(AgentError, match="scope decision"):
+        instance.resolve_scope("Analyze the pump modification", ChangeScopeResolver._catalog([record]))
+
+
 def test_prompt_uses_the_actual_singular_aas_reference_vocabulary():
     mandatory = ONTOLOGY_CONTEXT.split("MANDATORY SEMANTIC CORRECTIONS:", 1)[1]
     assert "aas:key entries" in mandatory

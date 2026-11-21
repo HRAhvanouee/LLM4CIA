@@ -14,11 +14,12 @@ from typing import Any, Protocol, runtime_checkable
 from urllib.error import URLError
 from urllib.parse import urlsplit, urlunsplit
 
-from rdflib import Graph
+from rdflib import BNode, Graph, Literal, URIRef
 from SPARQLWrapper import JSON, POST, SPARQLWrapper
 
 from .query import QueryProcessor
 from .graph_worker import run_query
+from .aas_vocab import CURRENT, PREDICATES
 
 
 class GraphQueryError(RuntimeError):
@@ -123,9 +124,12 @@ class RDFLibGraphClient:
         self.query_processor = query_processor or QueryProcessor()
 
     @classmethod
-    def from_files(cls, paths: Iterable[str | Path]) -> RDFLibGraphClient:
+    def from_files(cls, paths: Iterable[str | Path], *, skolemize_blank_nodes: bool | None = None) -> RDFLibGraphClient:
+        if skolemize_blank_nodes is not None and not isinstance(skolemize_blank_nodes, bool):
+            raise ValueError("skolemize_blank_nodes must be true, false or None.")
         graph = Graph()
         count = 0
+        sources = []
         for item in paths:
             path = Path(item).resolve()
             if not path.is_file():
@@ -138,9 +142,17 @@ class RDFLibGraphClient:
             except Exception as exc:
                 raise GraphQueryError(f"Could not parse local Turtle source: {path.name}") from exc
             count += 1
+            sources.append({"name": path.name, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
         if count == 0:
             raise GraphQueryError("At least one local Turtle file is required.")
-        return cls(graph)
+        if skolemize_blank_nodes is None:
+            # Native AAS 3.0 exports use blank Reference/Key resources. Their
+            # exact rooted paths can be named without changing legacy graphs.
+            skolemize_blank_nodes = any(graph.subjects(URIRef(CURRENT + "Referable/idShort"), Literal("ChangeRecords")))
+        client = cls(graph)
+        if skolemize_blank_nodes:
+            client.skolemization = _skolemize_local_aas(graph, sources)
+        return client
 
     def execute(self, query: str) -> dict[str, Any]:
         prepared = self.query_processor.prepare(query)
@@ -201,9 +213,81 @@ class RDFLibGraphClient:
                 process.close()
 
     def status(self) -> dict[str, Any]:
-        return {
+        result = {
             "backend": "rdflib",
             "online": True,
             "status": "online",
             "triple_count": len(self.graph),
         }
+        if hasattr(self, "skolemization"):
+            result["skolemization"] = self.skolemization
+        return result
+
+
+def _skolemize_local_aas(graph: Graph, sources: list[dict[str, str]]) -> dict[str, Any]:
+    """Name only blank nodes having an unambiguous rooted source path.
+
+    A unique predicate edge or explicit, unique ``aas:index`` establishes a
+    path. The shortest, lexicographically first rooted path is used when a
+    blank node has multiple explicit owners. RDF iteration order and
+    parser-generated blank labels never establish identity. An
+    ambiguous branch remains blank so the repository can report incompleteness.
+    The original predicates and literal values are retained exactly.
+    """
+    from collections import defaultdict
+    import heapq
+
+    grouped = defaultdict(set)
+    for subject, predicate, obj in graph:
+        if isinstance(obj, BNode):
+            grouped[(subject, predicate)].add(obj)
+    edges = defaultdict(list)
+    for (subject, predicate), children in grouped.items():
+        indices = {}
+        for child in children:
+            values = {obj for prop in PREDICATES["index"] for obj in graph.objects(child, URIRef(prop))}
+            if len(values) == 1:
+                value = next(iter(values))
+                if isinstance(value, Literal) and str(value).isdigit():
+                    indices[child] = int(str(value))
+        counts = defaultdict(int)
+        for index in indices.values():
+            counts[index] += 1
+        for child in children:
+            if child in indices and counts[indices[child]] == 1:
+                token = (str(predicate), "index", str(indices[child]))
+            elif len(children) == 1:
+                token = (str(predicate), "unique-edge")
+            else:
+                continue
+            edges[subject].append((child, token))
+    queue = []
+    serial = 0
+    for subject in edges:
+        if isinstance(subject, URIRef):
+            serial += 1
+            heapq.heappush(queue, (0, json.dumps([str(subject)]), serial, subject))
+    rooted = {}
+    while queue:
+        depth, route, _, subject = heapq.heappop(queue)
+        if isinstance(subject, BNode):
+            if subject in rooted:
+                continue
+            rooted[subject] = route
+        for child, token in edges[subject]:
+            if child in rooted:
+                continue
+            serial += 1
+            next_route = route + "/" + json.dumps(token)
+            heapq.heappush(queue, (depth + 1, next_route, serial, child))
+    source_hash = hashlib.sha256(json.dumps(sorted(item["sha256"] for item in sources)).encode()).hexdigest()
+    replacements = {node: URIRef("urn:llm4cia:skolem:" + source_hash + ":" + hashlib.sha256(route.encode()).hexdigest()) for node, route in rooted.items()}
+    for subject, predicate, obj in list(graph):
+        new_subject = replacements.get(subject, subject)
+        new_obj = replacements.get(obj, obj)
+        if new_subject != subject or new_obj != obj:
+            graph.remove((subject, predicate, obj))
+            graph.add((new_subject, predicate, new_obj))
+    return {"method": "explicit-rooted-path-v1", "sources": sources,
+            "skolemized_blank_node_count": len(replacements),
+            "unresolved_blank_node_count": len({node for triple in graph for node in triple if isinstance(node, BNode)})}
