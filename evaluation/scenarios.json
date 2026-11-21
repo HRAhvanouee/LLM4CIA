@@ -1,0 +1,573 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository": "https://github.com/HRAhvanouee/LLM4CIA",
+    "commit": "fa8ed4612449c770a93780c3cac40a5fd742dc34",
+    "workbook": {
+      "path": "RDF-based EC Senarios/Applied_ECs.xlsx",
+      "sha256": "5362917dcad23d31b982659d419f7ceacf5b2f8d4e1da3dff3aa91ea395c5bee",
+      "sheet": "Tabellenblatt1",
+      "columns": {
+        "category": "A",
+        "request": "B",
+        "filename": "C",
+        "expert_attribution": "D"
+      },
+      "data_range": "A2:D49"
+    }
+  },
+  "split_method": {
+    "version": "grouped-curator-v1",
+    "chosen_before_any_scenario_model_runs": true,
+    "development_count": 40,
+    "holdout_count": 8,
+    "holdout_category_counts": {
+      "C1": 3,
+      "C2": 3,
+      "C3": 2
+    },
+    "grouping_basis": "Curator review of input task templates within each source category. Opaque group IDs preserve descriptions of held-out tasks. Every listed template group stays in one split. Shared primitive operations and the common plant graph may occur in both splits.",
+    "holdout_requests_in_manifest": false
+  },
+  "reference_annotations": {
+    "expected_engineering_impacts_present": false,
+    "workbook_expert_column_is": "Input-author attribution; not an expected-impact annotation or correctness label."
+  },
+  "budget": {
+    "maximum_total_usd": 10.0,
+    "offline_first": true,
+    "charge_policy": "Do not begin online runs until current provider pricing and enforceable worst-case reservations are established. Missing usage or ambiguous pricing must stop further paid execution."
+  },
+  "cases": [
+    {
+      "id": "EC01",
+      "path": "RDF-based EC Senarios/EC01.ttl",
+      "sha256": "d63b2c10f967ae6bbd6420cfd2cf684d950923e83787e05fd3f6f4125d89c5d8",
+      "split": "development",
+      "category": "C1",
+      "group_id": "g01",
+      "workbook_row": 2,
+      "expert_source": "Expert 1",
+      "request": "Update the state of PR_Pumpe from 20% to 30%."
+    },
+    {
+      "id": "EC02",
+      "path": "RDF-based EC Senarios/EC02.ttl",
+      "sha256": "55dbb1f1e3fe32133798a71a82725b8200f93e69caa713899aabd70d27058f82",
+      "split": "development",
+      "category": "C1",
+      "group_id": "g02",
+      "workbook_row": 3,
+      "expert_source": "Expert 1",
+      "request": "Update and increase the rotational speed of PS2_Pumpe from 100.0 rpm to 150.0 rpm."
+    },
+    {
+      "id": "EC03",
+      "path": "RDF-based EC Senarios/EC03.ttl",
+      "sha256": "59be504721ff46bd752046df473739e0ed658d65e6df9e47cfb9fab11d4f4265",
+      "split": "development",
+      "category": "C1",
+      "group_id": "g02",
+      "workbook_row": 4,
+      "expert_source": "Expert 1",
+      "request": "Update the rotational speed of reactor TS to 10.0 rpm."
+    },
+    {
+      "id": "EC04",
+      "path": "RDF-based EC Senarios/EC04.ttl",
+      "sha256": "35fd90c4c5f59682e1c8309810bcf5a67cfaa0a816b131df9eac9ba152062f3b",
+      "split": "development",
+      "category": "C1",
+      "group_id": "g03",
+      "workbook_row": 5,
+      "expert_source": "Expert 1",
+      "request": "Increase the pressure of pipe Pipe_PR_Ventil to 2kPa."
+    },
+    {
+      "id": "EC05",
+      "path": "RDF-based EC Senarios/EC05.ttl",
+      "sha256": "83832fa250bf03514c7157cc65bd31292527269495aba9e1adc5aa79857732e5",
+      "split": "development",
+      "category": "C2",
+      "group_id": "g06",
+      "workbook_row": 6,
+      "expert_source": "Expert 1",
+      "request": "Add the attribute \"voltage\" with a value of 220.0 V to PS2_Pumpe."
+    },
+    {
+      "id": "EC06",
+      "path": "RDF-based EC Senarios/EC06.ttl",
+      "sha256": "a63545376a0b40dbe3c278d59ed7ed0b16353c6c2e4b03a34562afce127efdb6",
+      "split": "development",
+      "category": "C2",
+      "group_id": "g07",
+      "workbook_row": 7,
+      "expert_source": "Expert 1",
+      "request": "Delete PR_Pumpe from AML model and all its Relations"
+    },
+    {
+      "id": "EC07",
+      "path": "RDF-based EC Senarios/EC07.ttl",
+      "sha256": "12a983210c0537428bf5869da3019f2b98de8fb8bbf079514540f874b336b6e0",
+      "split": "development",
+      "category": "C2",
+      "group_id": "g08",
+      "workbook_row": 8,
+      "expert_source": "Expert 1",
+      "request": "Add a tank with Name Tank5_T5 with pressure 1.0 kPa, temperature 25.0 °C and level 25.0 cm."
+    },
+    {
+      "id": "EC08",
+      "path": "RDF-based EC Senarios/EC08.ttl",
+      "sha256": "39eb9a5f8b5fd4fba481c3fd37219da10ac4b3e7eb803b120571ea46a1a4cd20",
+      "split": "development",
+      "category": "C2",
+      "group_id": "g10",
+      "workbook_row": 9,
+      "expert_source": "Expert 1",
+      "request": "Replace level sensor SD_L2_T4 with a temperature sensor with this name SC_T1_T4 for Tank4_T4"
+    },
+    {
+      "id": "EC09",
+      "path": "RDF-based EC Senarios/EC09.ttl",
+      "sha256": "4ee6b9cc14af4458816a9182d4a8ec81695a251aa12a505af8e492e0b4663f4e",
+      "split": "development",
+      "category": "C3",
+      "group_id": "g12",
+      "workbook_row": 10,
+      "expert_source": "Expert 1",
+      "request": "Add a new attribute, \"weight\", with a value of 80.0 kg to Tank2_T2, and update the pressure of Tank1_T1 to 5 kPa."
+    },
+    {
+      "id": "EC10",
+      "path": "RDF-based EC Senarios/EC10.ttl",
+      "sha256": "4badcc0a13b7d4ecfd2f51a50fc790ae86125460ca3295a41d7db4b85a3775da",
+      "split": "development",
+      "category": "C3",
+      "group_id": "g13",
+      "workbook_row": 11,
+      "expert_source": "Expert 1",
+      "request": "Add a tank with Name Tank5_T5 with pressure 5.0 kPa, temperature 35.0 °C and level 25.0 cm and add a pipe with pressure 5.0 kPa, temperature 35.0 °C and flow 20.0 m³/h  titeld Pipe_T1_T5 between Tank1_T1 and Tank5_T5."
+    },
+    {
+      "id": "EC11",
+      "path": "RDF-based EC Senarios/EC11.ttl",
+      "sha256": "20c2e8a0301bae13bd20f8d1fe6d6d7c14aa476b97ac737d16da75fdf7d27c68",
+      "split": "development",
+      "category": "C3",
+      "group_id": "g14",
+      "workbook_row": 12,
+      "expert_source": "Expert 1",
+      "request": "Define the attribute material Steel  and for Tank1_T1, Tank2_T2, Tank3_T3, Tank4_T4, add capacity 20.0 m³ for Tank1_T1, Tank2_T2, Tank3_T3, Tank4_T4, update the pressure of Tank1_T1 to 5.0 kPa."
+    },
+    {
+      "id": "EC12",
+      "path": "RDF-based EC Senarios/EC12.ttl",
+      "sha256": "81a16f3832fdf541e67c558cba817b4486145fc3832104eee0de9877eed5c893",
+      "split": "development",
+      "category": "C3",
+      "group_id": "g15",
+      "workbook_row": 13,
+      "expert_source": "Expert 1",
+      "request": "Put SC_PH1_T1 as meter for measuring PH in Tank1_T1 instead of levelmeter SD_L1_T1 and Add the attribute \"voltage\" with a value of 220.0 V to this sensor"
+    },
+    {
+      "id": "EC13",
+      "path": "RDF-based EC Senarios/EC13.ttl",
+      "sha256": "ffb1ff37a1f322b375e054a81db6f9a7874916c9473e711d782f41fae6a5cb64",
+      "split": "development",
+      "category": "C1",
+      "group_id": "g03",
+      "workbook_row": 14,
+      "expert_source": "Expert 2",
+      "request": "Update the pressure of Pipe_V1_PRT1_T1 from 1.0 kPa to 1.8 kPa."
+    },
+    {
+      "id": "EC14",
+      "path": "RDF-based EC Senarios/EC14.ttl",
+      "sha256": "b4f467e43b424db77eaea652e0e27ea6e864fb128fd739518bbebbb0c0137c58",
+      "split": "holdout",
+      "category": "C1",
+      "group_id": "g04",
+      "workbook_row": 15,
+      "expert_source": "Expert 2"
+    },
+    {
+      "id": "EC15",
+      "path": "RDF-based EC Senarios/EC15.ttl",
+      "sha256": "aa228da2106b7d0f318321dda0ead5a7242f2b647ab16429fc9e776334e9773a",
+      "split": "development",
+      "category": "C1",
+      "group_id": "g01",
+      "workbook_row": 16,
+      "expert_source": "Expert 2",
+      "request": "Open the valve AD_V1_T2TB partially and update its state from 14% to 75%."
+    },
+    {
+      "id": "EC16",
+      "path": "RDF-based EC Senarios/EC16.ttl",
+      "sha256": "28d1020c859099731c8b4ecc97a4937e17e59d98043698e214ebb67d88b1302b",
+      "split": "development",
+      "category": "C1",
+      "group_id": "g05",
+      "workbook_row": 17,
+      "expert_source": "Expert 2",
+      "request": "Increase the flow rate of Pipe_TB_V1_TB from 2.0 m³/h to 3.0 m³/h."
+    },
+    {
+      "id": "EC17",
+      "path": "RDF-based EC Senarios/EC17.ttl",
+      "sha256": "3eb6e5dabd31c6af82d628afbc94b9f20f178ef92a3738b8c7f8fb5bc2c8e93f",
+      "split": "development",
+      "category": "C2",
+      "group_id": "g06",
+      "workbook_row": 18,
+      "expert_source": "Expert 2",
+      "request": "Add the attribute \"voltage\" with a value of 24.0 V to SC_PH1_T4_pH."
+    },
+    {
+      "id": "EC18",
+      "path": "RDF-based EC Senarios/EC18.ttl",
+      "sha256": "c16266bb6e22edd444c62ff12da14f72bc2db131970686ec3b759a87a5a336ba",
+      "split": "development",
+      "category": "C2",
+      "group_id": "g07",
+      "workbook_row": 19,
+      "expert_source": "Expert 2",
+      "request": "Delete AD_V1_PSTB from the AML model and remove all its relations."
+    },
+    {
+      "id": "EC19",
+      "path": "RDF-based EC Senarios/EC19.ttl",
+      "sha256": "62f6c1996df80f91628339d9e92225b96dff693e11443b16bc1750c7e3486c91",
+      "split": "holdout",
+      "category": "C2",
+      "group_id": "g09",
+      "workbook_row": 20,
+      "expert_source": "Expert 2"
+    },
+    {
+      "id": "EC20",
+      "path": "RDF-based EC Senarios/EC20.ttl",
+      "sha256": "638b10a87b80767f7028c2d0384e45eeccf5f15bff12dfc882273072fe807026",
+      "split": "development",
+      "category": "C2",
+      "group_id": "g10",
+      "workbook_row": 21,
+      "expert_source": "Expert 2",
+      "request": "Replace the level sensor SD_L3_TB with a pH sensor named SC_PH2_TB for TB."
+    },
+    {
+      "id": "EC21",
+      "path": "RDF-based EC Senarios/EC21.ttl",
+      "sha256": "db4db1b7df7be2e40551169f4cd3bf76eed2cdb20d77771926a35ff96787d03d",
+      "split": "development",
+      "category": "C3",
+      "group_id": "g12",
+      "workbook_row": 22,
+      "expert_source": "Expert 2",
+      "request": "Add the attribute \"material\" with value stainless steel to PR_Pumpe and increase the pressure of Pipe_PR to 2.2 kPa."
+    },
+    {
+      "id": "EC22",
+      "path": "RDF-based EC Senarios/EC22.ttl",
+      "sha256": "2fbc181dba8d6e26f54c44019848085459fe4377745f5e691f53f952b563ed85",
+      "split": "development",
+      "category": "C3",
+      "group_id": "g13",
+      "workbook_row": 23,
+      "expert_source": "Expert 2",
+      "request": "Add a tank named Tank6_T6 with pressure 2.0 kPa, temperature 22.0 °C, and level 40.0 cm, and connect it to PB via a new pipe Pipe_PB_T6 with flow 0.8 m³/h."
+    },
+    {
+      "id": "EC23",
+      "path": "RDF-based EC Senarios/EC23.ttl",
+      "sha256": "458d7394224c932213290ba52ffe5b5ddf7819ce20c6b2fa576ec8719b6d67e2",
+      "split": "development",
+      "category": "C3",
+      "group_id": "g15",
+      "workbook_row": 24,
+      "expert_source": "Expert 2",
+      "request": "Replace AD_V1_PBTM with a continuously controlled valve AC_SV1_PBTM, keep the existing connections to Pipe_V1_PBTM_TM, and add voltage 220.0 V."
+    },
+    {
+      "id": "EC24",
+      "path": "RDF-based EC Senarios/EC24.ttl",
+      "sha256": "1b59460fee4c10a88aa63d6be4994d070810eb8b708e8b1006e1523583758401",
+      "split": "development",
+      "category": "C3",
+      "group_id": "g16",
+      "workbook_row": 25,
+      "expert_source": "Expert 2",
+      "request": "Replace the level sensor SD_L4_TB with a pH sensor SC_PH2_TB and update the pressure of Pipe_V1_TB_SV1_TBRC to 4.0 kPa."
+    },
+    {
+      "id": "EC25",
+      "path": "RDF-based EC Senarios/EC25.ttl",
+      "sha256": "eeb808750c8224598317d752f19d6bba8d61a5c531c28b051f22909e84486b24",
+      "split": "development",
+      "category": "C1",
+      "group_id": "g03",
+      "workbook_row": 26,
+      "expert_source": "Expert 3",
+      "request": "Increase the pressure of Pipe_V1_T3TM_TM from 1.0 kPa to 2.5 kPa."
+    },
+    {
+      "id": "EC26",
+      "path": "RDF-based EC Senarios/EC26.ttl",
+      "sha256": "c43537608b83fc92caf18b45f606714ccec02f3284d3c160f4dc87121b3a587e",
+      "split": "development",
+      "category": "C1",
+      "group_id": "g02",
+      "workbook_row": 27,
+      "expert_source": "Expert 3",
+      "request": "Reduce the rotational speed of PS1_Pumpe from 12.0 rpm to 9.0 rpm."
+    },
+    {
+      "id": "EC27",
+      "path": "RDF-based EC Senarios/EC27.ttl",
+      "sha256": "71d49b66ae1ec562d8641e92c269128f925ad3ec6a4a12ecf2552a90234781fc",
+      "split": "development",
+      "category": "C1",
+      "group_id": "g01",
+      "workbook_row": 28,
+      "expert_source": "Expert 3",
+      "request": "Change the state of AD_V1_T4TS from 14% to 70%."
+    },
+    {
+      "id": "EC28",
+      "path": "RDF-based EC Senarios/EC28.ttl",
+      "sha256": "877d07c720c1156b5e715c5a5c2cfbff5044606f700fbf49789dfe21831873b2",
+      "split": "holdout",
+      "category": "C1",
+      "group_id": "g04",
+      "workbook_row": 29,
+      "expert_source": "Expert 3"
+    },
+    {
+      "id": "EC29",
+      "path": "RDF-based EC Senarios/EC29.ttl",
+      "sha256": "277eacc1456cd5b5a7d935964cefd25e6fa54a20212f3350593372c808d5125e",
+      "split": "development",
+      "category": "C2",
+      "group_id": "g06",
+      "workbook_row": 30,
+      "expert_source": "Expert 3",
+      "request": "Add a ph measurement to SC_PH1_T3_pH with value 6.8"
+    },
+    {
+      "id": "EC30",
+      "path": "RDF-based EC Senarios/EC30.ttl",
+      "sha256": "65149c169d62c38fc02d4b13fef92b4e2ec8dfee461b9ce57f56cf6147ba1658",
+      "split": "development",
+      "category": "C2",
+      "group_id": "g07",
+      "workbook_row": 31,
+      "expert_source": "Expert 3",
+      "request": "Delete the pipe Pipe_V1_T3TB_TB and remove all its relations."
+    },
+    {
+      "id": "EC31",
+      "path": "RDF-based EC Senarios/EC31.ttl",
+      "sha256": "335f6894233729de779e9cba5b79f26a76e69c1537c0dd0220cac2d58903c3ba",
+      "split": "development",
+      "category": "C2",
+      "group_id": "g07",
+      "workbook_row": 32,
+      "expert_source": "Expert 3",
+      "request": "Delete the sensor SD_L3_TB and remove all its relations."
+    },
+    {
+      "id": "EC32",
+      "path": "RDF-based EC Senarios/EC32.ttl",
+      "sha256": "e612e6e859699f91446c722c7a56745f60c68d7ad03db8450825fcf436e5a938",
+      "split": "holdout",
+      "category": "C2",
+      "group_id": "g09",
+      "workbook_row": 33,
+      "expert_source": "Expert 3"
+    },
+    {
+      "id": "EC33",
+      "path": "RDF-based EC Senarios/EC33.ttl",
+      "sha256": "783183e1ab450096b873057734ec8024d89850bd0620534864a4cf3ddf2b86e1",
+      "split": "development",
+      "category": "C3",
+      "group_id": "g17",
+      "workbook_row": 34,
+      "expert_source": "Expert 3",
+      "request": "Delete valve AD_V1_PBTM and assign a voltage attribute of 220.0 V to pump PS2_Pumpe."
+    },
+    {
+      "id": "EC34",
+      "path": "RDF-based EC Senarios/EC34.ttl",
+      "sha256": "d890ec1569664793ea75542388040f4542464202cdb27ff09de2cc6ec3450df8",
+      "split": "holdout",
+      "category": "C3",
+      "group_id": "g18",
+      "workbook_row": 35,
+      "expert_source": "Expert 3"
+    },
+    {
+      "id": "EC35",
+      "path": "RDF-based EC Senarios/EC35.ttl",
+      "sha256": "19ac81c592e28f6bbf862f96af0e4e388bb031021ec081ed174ce45330303bfe",
+      "split": "development",
+      "category": "C3",
+      "group_id": "g12",
+      "workbook_row": 36,
+      "expert_source": "Expert 3",
+      "request": "Add the attribute \"voltage\" with a value of 220.0 V to AC_SV1_T2 and set its state to 50%."
+    },
+    {
+      "id": "EC36",
+      "path": "RDF-based EC Senarios/EC36.ttl",
+      "sha256": "8029a2f77cabb6f6c4f87bbcb49c5824ae6758f47652f77d0a14c92e93997a98",
+      "split": "development",
+      "category": "C3",
+      "group_id": "g13",
+      "workbook_row": 37,
+      "expert_source": "Expert 3",
+      "request": "Add a new tank T6_Tank with level 30.0 cm and connect it to PS2_Pumpe via a new pipe Pipe_PS2_T6 with flow 0.6 m3/h."
+    },
+    {
+      "id": "EC37",
+      "path": "RDF-based EC Senarios/EC37.ttl",
+      "sha256": "4f99dcd836fd50bb56e64626152d20751362de75921d7450b5a30ad3e6471024",
+      "split": "development",
+      "category": "C1",
+      "group_id": "g05",
+      "workbook_row": 38,
+      "expert_source": "Expert 4",
+      "request": "Increae and update the flow rate of AD_V1_T3TB valve from 1.0 m³/h to 2.5 m³/h."
+    },
+    {
+      "id": "EC38",
+      "path": "RDF-based EC Senarios/EC38.ttl",
+      "sha256": "fd22c512c8cf074a4bbf7962f81dff2bc606bcf3f8c8a2639b181ec9d40c9e7b",
+      "split": "development",
+      "category": "C1",
+      "group_id": "g01",
+      "workbook_row": 39,
+      "expert_source": "Expert 4",
+      "request": "Close the valve AD_V1_PRT4 and change its state to 0%."
+    },
+    {
+      "id": "EC39",
+      "path": "RDF-based EC Senarios/EC39.ttl",
+      "sha256": "b93d6b7b0c26435633b2cad9b388fffcde18030292d27f984a57455089160128",
+      "split": "holdout",
+      "category": "C1",
+      "group_id": "g04",
+      "workbook_row": 40,
+      "expert_source": "Expert 4"
+    },
+    {
+      "id": "EC40",
+      "path": "RDF-based EC Senarios/EC40.ttl",
+      "sha256": "0551b3ec9052875ca082f7ba15a339aae537c8843f32e5082610d16786819416",
+      "split": "development",
+      "category": "C1",
+      "group_id": "g01",
+      "workbook_row": 41,
+      "expert_source": "Expert 4",
+      "request": "Open completely the control valve AC_SV1_T2 and update the its state to 100 %."
+    },
+    {
+      "id": "EC41",
+      "path": "RDF-based EC Senarios/EC41.ttl",
+      "sha256": "f0413c07c51295e527c9dc3b01117b12b9d30df3a6ceff065761f7303b8e2deb",
+      "split": "development",
+      "category": "C2",
+      "group_id": "g06",
+      "workbook_row": 42,
+      "expert_source": "Expert 4",
+      "request": "Add the attribute \"voltage\" with a value of 220.0 V to continuesly control valve AC_SV1_T2 and AC_SV1_TBRC."
+    },
+    {
+      "id": "EC42",
+      "path": "RDF-based EC Senarios/EC42.ttl",
+      "sha256": "d5508ec117c64c7ca7f4c426316fade1362abfc460797fcb25ecdd6552403261",
+      "split": "development",
+      "category": "C2",
+      "group_id": "g10",
+      "workbook_row": 43,
+      "expert_source": "Expert 4",
+      "request": "Replace SC_PH1_T1 as meter for measuring PH to Tank1_T1 instead of SD_L2_T1 and SC_PH1_T2 as meter for measuring PH to Tank2_T2 instead of SC_L1_T2_Fuellstand."
+    },
+    {
+      "id": "EC43",
+      "path": "RDF-based EC Senarios/EC43.ttl",
+      "sha256": "b3d1ffee67df3549cffdd3c8a0571b6c5b49d6a9692c93182d96c3398b1c5922",
+      "split": "development",
+      "category": "C2",
+      "group_id": "g11",
+      "workbook_row": 44,
+      "expert_source": "Expert 4",
+      "request": "Add new attributes capacity 27.0 m³ and material steel  for Tank1_T1 and update its level to 50 cm."
+    },
+    {
+      "id": "EC44",
+      "path": "RDF-based EC Senarios/EC44.ttl",
+      "sha256": "1a3a567dae0320938e3fd830e16e34146360ecb4230395a12a2e7003fdc10610",
+      "split": "holdout",
+      "category": "C2",
+      "group_id": "g09",
+      "workbook_row": 45,
+      "expert_source": "Expert 4"
+    },
+    {
+      "id": "EC45",
+      "path": "RDF-based EC Senarios/EC45.ttl",
+      "sha256": "6e443892cde81fab5a78f5c98bc24f2a7a5a0e2e0dde9e92f58bf9877ab8d4ed",
+      "split": "development",
+      "category": "C3",
+      "group_id": "g19",
+      "workbook_row": 46,
+      "expert_source": "Expert 4",
+      "request": "Replace the valve AD_V1_PBT2 with a continuesly control valve AC_SV2_T2 with same attributes and relationships"
+    },
+    {
+      "id": "EC46",
+      "path": "RDF-based EC Senarios/EC46.ttl",
+      "sha256": "049ecd237aa46a40a5c061ca024bfcfd6d9da3588e2ef23427ed59feea4af9af",
+      "split": "development",
+      "category": "C3",
+      "group_id": "g20",
+      "workbook_row": 47,
+      "expert_source": "Expert 4",
+      "request": "Delete levelmeter SD_L1_T2 and SD_L2_T2 from Tank2_T2 and add SC_PH1_T2 as meter for measuring PH to Tank2_T2."
+    },
+    {
+      "id": "EC47",
+      "path": "RDF-based EC Senarios/EC47.ttl",
+      "sha256": "62ebaa58c928dfa16484dda626d81815b4905536e940c12255c2b5d498fa57ef",
+      "split": "holdout",
+      "category": "C3",
+      "group_id": "g18",
+      "workbook_row": 48,
+      "expert_source": "Expert 4"
+    },
+    {
+      "id": "EC48",
+      "path": "RDF-based EC Senarios/EC48.ttl",
+      "sha256": "6b81317379f3941fe08b69bb3605af9972282a9df01e1e157b6a282052cb84cc",
+      "split": "development",
+      "category": "C3",
+      "group_id": "g21",
+      "workbook_row": 49,
+      "expert_source": "Expert 4",
+      "request": "Add new attributes capacity 29.0 m³ and material steel  for Tank2_T2 withput presentation of level attribute."
+    }
+  ],
+  "supporting_graphs": [
+    {
+      "path": "AML.ttl",
+      "sha256": "cba72824d57cee76ab7b32c5fc15fb08f21fbd2f78426da9ecd39255cc183f74"
+    },
+    {
+      "path": "KG_links.ttl",
+      "sha256": "3ce2a19e0689d4639bc80edd8ac307eb06a63a366dc22e0d301ef2a16b859113"
+    }
+  ]
+}

@@ -1,0 +1,1041 @@
+{
+  "schema_version": 1,
+  "source_commit": "fa8ed4612449c770a93780c3cac40a5fd742dc34",
+  "model": "gpt-6-sol",
+  "budget_cap_usd": 10,
+  "engineering_accuracy_measured": false,
+  "holdout_opened": true,
+  "development_rounds": [
+    {
+      "round": 1,
+      "run_identity": "49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b",
+      "configuration": {
+        "allow_source_incomplete": false,
+        "analysis_cache_size": 0,
+        "analysis_cache_ttl": 900.0,
+        "default_provider": "openai",
+        "graphdb_endpoint": "http://localhost:7200/repositories/test",
+        "graphdb_timeout": 15.0,
+        "input_token_counting": "provider_exact_fail_closed",
+        "llm_retries": 0,
+        "llm_timeout": 120.0,
+        "max_agent_steps": 12,
+        "max_cia_iterations": 3,
+        "max_input_characters": 500000,
+        "max_model_calls": 4,
+        "max_output_tokens": 8000,
+        "max_query_attempts": 3,
+        "max_repeat_missing_task": 2,
+        "max_result_rows": 50,
+        "max_stagnation_rounds": 2,
+        "max_total_input_tokens": 3000000,
+        "max_total_output_tokens": 200000,
+        "model": "gpt-6-sol",
+        "provider": "openai",
+        "provider_endpoint": "https://api.openai.com/v1",
+        "request_protocol": "workbook",
+        "skolemize_blank_nodes": null,
+        "standard_retrieval": true,
+        "usd_cap": "10.000000000"
+      },
+      "case_count": 3,
+      "new_model_calls": 6,
+      "new_input_tokens": 364080,
+      "new_output_tokens": 13604,
+      "conservative_cost_upper_bound_usd": "1.150864000",
+      "cases": [
+        {
+          "id": "EC01",
+          "status": "completed",
+          "complete": false,
+          "analysis_status": "incomplete",
+          "validation": {
+            "cited_reference_count": 16,
+            "engineering_accuracy_measured": false,
+            "errors": [],
+            "exact_record_coverage": false,
+            "valid": true
+          },
+          "validation_errors": [
+            "An affected asset lacks valid supporting graph references or required metadata.",
+            "Analyzed change-record identifiers are invalid.",
+            "Per-record impact analyses are invalid."
+          ],
+          "usage": {
+            "budget_exhausted": false,
+            "calls": [
+              {
+                "cache_write_tokens": 63859,
+                "cached_input_tokens": 0,
+                "call": 1,
+                "input_characters": 197363,
+                "input_tokens": 63862,
+                "output_tokens": 3824,
+                "reasoning_tokens": 976,
+                "source": "model_callback",
+                "stage": "impact_analysis",
+                "status": "completed",
+                "total_tokens": 67686
+              },
+              {
+                "cache_write_tokens": 66389,
+                "cached_input_tokens": 0,
+                "call": 2,
+                "input_characters": 205600,
+                "input_tokens": 66392,
+                "output_tokens": 948,
+                "reasoning_tokens": 757,
+                "source": "model_callback",
+                "stage": "consistency_review",
+                "status": "completed",
+                "total_tokens": 67340
+              }
+            ],
+            "input_character_limit": 500000,
+            "input_character_limit_reached": false,
+            "input_character_measure": "Unicode content plus compact JSON structured content/tool calls; excludes tool schemas and is not billed tokens.",
+            "largest_rejected_input_characters": null,
+            "max_model_calls": 4,
+            "model": "gpt-6-sol",
+            "model_calls": 2,
+            "output_limit_reached": false,
+            "provider": "openai",
+            "query_cache_hits": 0,
+            "remaining_model_calls": 2,
+            "reported_totals": {
+              "cache_write_tokens": 130248,
+              "cached_input_tokens": 0,
+              "input_tokens": 130254,
+              "output_tokens": 4772,
+              "reasoning_tokens": 1733,
+              "total_tokens": 135026
+            },
+            "task_cache_hits": 0,
+            "totals": {
+              "cache_write_tokens": 130248,
+              "cached_input_tokens": 0,
+              "input_tokens": 130254,
+              "output_tokens": 4772,
+              "reasoning_tokens": 1733,
+              "total_tokens": 135026
+            },
+            "usage_available": true,
+            "usage_complete": true
+          },
+          "elapsed_seconds": 76.958,
+          "raw_result_path": "tmp/scenario-evaluation/49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b/live/EC01/result.json",
+          "raw_result_sha256": "fe525c0b70d68632b2098a0408a34052267336a55efc905c42f80942d37f6a45"
+        },
+        {
+          "id": "EC05",
+          "status": "completed",
+          "complete": false,
+          "analysis_status": "incomplete",
+          "validation": {
+            "cited_reference_count": 4,
+            "engineering_accuracy_measured": false,
+            "errors": [],
+            "exact_record_coverage": false,
+            "valid": true
+          },
+          "validation_errors": [
+            "Analyzed change-record identifiers are invalid.",
+            "Per-record impact analyses are invalid."
+          ],
+          "usage": {
+            "budget_exhausted": false,
+            "calls": [
+              {
+                "cache_write_tokens": 56892,
+                "cached_input_tokens": 1728,
+                "call": 1,
+                "input_characters": 185061,
+                "input_tokens": 58623,
+                "output_tokens": 1458,
+                "reasoning_tokens": 463,
+                "source": "model_callback",
+                "stage": "impact_analysis",
+                "status": "completed",
+                "total_tokens": 60081
+              },
+              {
+                "cache_write_tokens": 57782,
+                "cached_input_tokens": 1691,
+                "call": 2,
+                "input_characters": 188702,
+                "input_tokens": 59476,
+                "output_tokens": 1489,
+                "reasoning_tokens": 477,
+                "source": "model_callback",
+                "stage": "consistency_review",
+                "status": "completed",
+                "total_tokens": 60965
+              }
+            ],
+            "input_character_limit": 500000,
+            "input_character_limit_reached": false,
+            "input_character_measure": "Unicode content plus compact JSON structured content/tool calls; excludes tool schemas and is not billed tokens.",
+            "largest_rejected_input_characters": null,
+            "max_model_calls": 4,
+            "model": "gpt-6-sol",
+            "model_calls": 2,
+            "output_limit_reached": false,
+            "provider": "openai",
+            "query_cache_hits": 0,
+            "remaining_model_calls": 2,
+            "reported_totals": {
+              "cache_write_tokens": 114674,
+              "cached_input_tokens": 3419,
+              "input_tokens": 118099,
+              "output_tokens": 2947,
+              "reasoning_tokens": 940,
+              "total_tokens": 121046
+            },
+            "task_cache_hits": 0,
+            "totals": {
+              "cache_write_tokens": 114674,
+              "cached_input_tokens": 3419,
+              "input_tokens": 118099,
+              "output_tokens": 2947,
+              "reasoning_tokens": 940,
+              "total_tokens": 121046
+            },
+            "usage_available": true,
+            "usage_complete": true
+          },
+          "elapsed_seconds": 62.384,
+          "raw_result_path": "tmp/scenario-evaluation/49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b/live/EC05/result.json",
+          "raw_result_sha256": "61d19ffccfc8fb358bbcac1ba43782b17acf3fda251c210d9390906bca2ccf25"
+        },
+        {
+          "id": "EC48",
+          "status": "completed",
+          "complete": false,
+          "analysis_status": "incomplete",
+          "validation": {
+            "cited_reference_count": 10,
+            "engineering_accuracy_measured": false,
+            "errors": [],
+            "exact_record_coverage": false,
+            "valid": true
+          },
+          "validation_errors": [
+            "Analyzed change-record identifiers are invalid.",
+            "Per-record impact analyses are invalid."
+          ],
+          "usage": {
+            "budget_exhausted": false,
+            "calls": [
+              {
+                "cache_write_tokens": 55145,
+                "cached_input_tokens": 1728,
+                "call": 1,
+                "input_characters": 175948,
+                "input_tokens": 56876,
+                "output_tokens": 2743,
+                "reasoning_tokens": 374,
+                "source": "model_callback",
+                "stage": "impact_analysis",
+                "status": "completed",
+                "total_tokens": 59619
+              },
+              {
+                "cache_write_tokens": 57157,
+                "cached_input_tokens": 1691,
+                "call": 2,
+                "input_characters": 182544,
+                "input_tokens": 58851,
+                "output_tokens": 3142,
+                "reasoning_tokens": 837,
+                "source": "model_callback",
+                "stage": "consistency_review",
+                "status": "completed",
+                "total_tokens": 61993
+              }
+            ],
+            "input_character_limit": 500000,
+            "input_character_limit_reached": false,
+            "input_character_measure": "Unicode content plus compact JSON structured content/tool calls; excludes tool schemas and is not billed tokens.",
+            "largest_rejected_input_characters": null,
+            "max_model_calls": 4,
+            "model": "gpt-6-sol",
+            "model_calls": 2,
+            "output_limit_reached": false,
+            "provider": "openai",
+            "query_cache_hits": 0,
+            "remaining_model_calls": 2,
+            "reported_totals": {
+              "cache_write_tokens": 112302,
+              "cached_input_tokens": 3419,
+              "input_tokens": 115727,
+              "output_tokens": 5885,
+              "reasoning_tokens": 1211,
+              "total_tokens": 121612
+            },
+            "task_cache_hits": 0,
+            "totals": {
+              "cache_write_tokens": 112302,
+              "cached_input_tokens": 3419,
+              "input_tokens": 115727,
+              "output_tokens": 5885,
+              "reasoning_tokens": 1211,
+              "total_tokens": 121612
+            },
+            "usage_available": true,
+            "usage_complete": true
+          },
+          "elapsed_seconds": 77.57,
+          "raw_result_path": "tmp/scenario-evaluation/49624ec36fb20481684cd122e50cf487f1f286b4e2d4260fe082ec2ae503f87b/live/EC48/result.json",
+          "raw_result_sha256": "a963de9b8630e7b158ed64943a546b78dbb4734895a2930edab5875c5a19be54"
+        }
+      ],
+      "interpretation": "All three inference runs returned incomplete outcomes. The validator rejected actual selected source file IRIs and removed per-record coverage. This is a generic implementation defect, not measured engineering inaccuracy. EC01 also retained one invalid citation requirement. Fixes must be checked offline before another paid run."
+    },
+    {
+      "round": 2,
+      "run_identity": "5f84f1a6660e5f9c008097469dad3733ffa0c43b59c4a0176c2f9a6abfa00c87",
+      "configuration": {
+        "allow_source_incomplete": false,
+        "analysis_cache_size": 0,
+        "analysis_cache_ttl": 900.0,
+        "default_provider": "openai",
+        "graphdb_endpoint": "http://localhost:7200/repositories/test",
+        "graphdb_timeout": 15.0,
+        "input_token_counting": "provider_exact_fail_closed",
+        "llm_retries": 0,
+        "llm_timeout": 120.0,
+        "max_agent_steps": 12,
+        "max_cia_iterations": 3,
+        "max_input_characters": 500000,
+        "max_model_calls": 4,
+        "max_output_tokens": 8000,
+        "max_query_attempts": 3,
+        "max_repeat_missing_task": 2,
+        "max_result_rows": 50,
+        "max_stagnation_rounds": 2,
+        "max_total_input_tokens": 3000000,
+        "max_total_output_tokens": 200000,
+        "model": "gpt-6-sol",
+        "provider": "openai",
+        "provider_endpoint": "https://api.openai.com/v1",
+        "request_protocol": "workbook",
+        "skolemize_blank_nodes": null,
+        "standard_retrieval": true,
+        "usd_cap": "10.000000000"
+      },
+      "case_count": 8,
+      "all_software_gate_checks_pass": true,
+      "totals": {
+        "model_calls": 16,
+        "input_tokens": 1083609,
+        "output_tokens": 24133
+      },
+      "cases": [
+        {
+          "id": "EC01",
+          "gate_pass": true,
+          "status": "completed",
+          "complete": true,
+          "analysis_status": "complete",
+          "validation": {
+            "cited_reference_count": 7,
+            "engineering_accuracy_measured": false,
+            "errors": [],
+            "exact_record_coverage": true,
+            "valid": true
+          },
+          "usage": {
+            "budget_exhausted": false,
+            "calls": [
+              {
+                "cache_write_tokens": 62131,
+                "cached_input_tokens": 1728,
+                "call": 1,
+                "input_characters": 197363,
+                "input_tokens": 63862,
+                "output_tokens": 2095,
+                "reasoning_tokens": 628,
+                "source": "model_callback",
+                "stage": "impact_analysis",
+                "status": "completed",
+                "total_tokens": 65957
+              },
+              {
+                "cache_write_tokens": 63572,
+                "cached_input_tokens": 1691,
+                "call": 2,
+                "input_characters": 202296,
+                "input_tokens": 65266,
+                "output_tokens": 566,
+                "reasoning_tokens": 500,
+                "source": "model_callback",
+                "stage": "consistency_review",
+                "status": "completed",
+                "total_tokens": 65832
+              }
+            ],
+            "input_character_limit": 500000,
+            "input_character_limit_reached": false,
+            "input_character_measure": "Unicode content plus compact JSON structured content/tool calls; excludes tool schemas and is not billed tokens.",
+            "largest_rejected_input_characters": null,
+            "max_model_calls": 4,
+            "model": "gpt-6-sol",
+            "model_calls": 2,
+            "output_limit_reached": false,
+            "provider": "openai",
+            "query_cache_hits": 0,
+            "remaining_model_calls": 2,
+            "reported_totals": {
+              "cache_write_tokens": 125703,
+              "cached_input_tokens": 3419,
+              "input_tokens": 129128,
+              "output_tokens": 2661,
+              "reasoning_tokens": 1128,
+              "total_tokens": 131789
+            },
+            "task_cache_hits": 0,
+            "totals": {
+              "cache_write_tokens": 125703,
+              "cached_input_tokens": 3419,
+              "input_tokens": 129128,
+              "output_tokens": 2661,
+              "reasoning_tokens": 1128,
+              "total_tokens": 131789
+            },
+            "usage_available": true,
+            "usage_complete": true
+          },
+          "final_review_corrected": false,
+          "elapsed_seconds": 53.553,
+          "raw_result_path": "tmp/scenario-evaluation/5f84f1a6660e5f9c008097469dad3733ffa0c43b59c4a0176c2f9a6abfa00c87/live/EC01/result.json",
+          "raw_result_sha256": "7973d866796c3998cda803468766567379638085bc37956935b9232afba4e779"
+        },
+        {
+          "id": "EC02",
+          "gate_pass": true,
+          "status": "completed",
+          "complete": true,
+          "analysis_status": "complete",
+          "validation": {
+            "cited_reference_count": 4,
+            "engineering_accuracy_measured": false,
+            "errors": [],
+            "exact_record_coverage": true,
+            "valid": true
+          },
+          "usage": {
+            "budget_exhausted": false,
+            "calls": [
+              {
+                "cache_write_tokens": 56198,
+                "cached_input_tokens": 1728,
+                "call": 1,
+                "input_characters": 182825,
+                "input_tokens": 57929,
+                "output_tokens": 1315,
+                "reasoning_tokens": 233,
+                "source": "model_callback",
+                "stage": "impact_analysis",
+                "status": "completed",
+                "total_tokens": 59244
+              },
+              {
+                "cache_write_tokens": 57271,
+                "cached_input_tokens": 1691,
+                "call": 2,
+                "input_characters": 186875,
+                "input_tokens": 58965,
+                "output_tokens": 423,
+                "reasoning_tokens": 358,
+                "source": "model_callback",
+                "stage": "consistency_review",
+                "status": "completed",
+                "total_tokens": 59388
+              }
+            ],
+            "input_character_limit": 500000,
+            "input_character_limit_reached": false,
+            "input_character_measure": "Unicode content plus compact JSON structured content/tool calls; excludes tool schemas and is not billed tokens.",
+            "largest_rejected_input_characters": null,
+            "max_model_calls": 4,
+            "model": "gpt-6-sol",
+            "model_calls": 2,
+            "output_limit_reached": false,
+            "provider": "openai",
+            "query_cache_hits": 0,
+            "remaining_model_calls": 2,
+            "reported_totals": {
+              "cache_write_tokens": 113469,
+              "cached_input_tokens": 3419,
+              "input_tokens": 116894,
+              "output_tokens": 1738,
+              "reasoning_tokens": 591,
+              "total_tokens": 118632
+            },
+            "task_cache_hits": 0,
+            "totals": {
+              "cache_write_tokens": 113469,
+              "cached_input_tokens": 3419,
+              "input_tokens": 116894,
+              "output_tokens": 1738,
+              "reasoning_tokens": 591,
+              "total_tokens": 118632
+            },
+            "usage_available": true,
+            "usage_complete": true
+          },
+          "final_review_corrected": false,
+          "elapsed_seconds": 46.613,
+          "raw_result_path": "tmp/scenario-evaluation/5f84f1a6660e5f9c008097469dad3733ffa0c43b59c4a0176c2f9a6abfa00c87/live/EC02/result.json",
+          "raw_result_sha256": "a0268ca016e7ab3ea89e236c9c1da91246e2d2c104910faed73a481ce2638714"
+        },
+        {
+          "id": "EC05",
+          "gate_pass": true,
+          "status": "completed",
+          "complete": true,
+          "analysis_status": "complete",
+          "validation": {
+            "cited_reference_count": 4,
+            "engineering_accuracy_measured": false,
+            "errors": [],
+            "exact_record_coverage": true,
+            "valid": true
+          },
+          "usage": {
+            "budget_exhausted": false,
+            "calls": [
+              {
+                "cache_write_tokens": 56892,
+                "cached_input_tokens": 1728,
+                "call": 1,
+                "input_characters": 185061,
+                "input_tokens": 58623,
+                "output_tokens": 1560,
+                "reasoning_tokens": 467,
+                "source": "model_callback",
+                "stage": "impact_analysis",
+                "status": "completed",
+                "total_tokens": 60183
+              },
+              {
+                "cache_write_tokens": 57974,
+                "cached_input_tokens": 1691,
+                "call": 2,
+                "input_characters": 189114,
+                "input_tokens": 59668,
+                "output_tokens": 248,
+                "reasoning_tokens": 193,
+                "source": "model_callback",
+                "stage": "consistency_review",
+                "status": "completed",
+                "total_tokens": 59916
+              }
+            ],
+            "input_character_limit": 500000,
+            "input_character_limit_reached": false,
+            "input_character_measure": "Unicode content plus compact JSON structured content/tool calls; excludes tool schemas and is not billed tokens.",
+            "largest_rejected_input_characters": null,
+            "max_model_calls": 4,
+            "model": "gpt-6-sol",
+            "model_calls": 2,
+            "output_limit_reached": false,
+            "provider": "openai",
+            "query_cache_hits": 0,
+            "remaining_model_calls": 2,
+            "reported_totals": {
+              "cache_write_tokens": 114866,
+              "cached_input_tokens": 3419,
+              "input_tokens": 118291,
+              "output_tokens": 1808,
+              "reasoning_tokens": 660,
+              "total_tokens": 120099
+            },
+            "task_cache_hits": 0,
+            "totals": {
+              "cache_write_tokens": 114866,
+              "cached_input_tokens": 3419,
+              "input_tokens": 118291,
+              "output_tokens": 1808,
+              "reasoning_tokens": 660,
+              "total_tokens": 120099
+            },
+            "usage_available": true,
+            "usage_complete": true
+          },
+          "final_review_corrected": false,
+          "elapsed_seconds": 45.995,
+          "raw_result_path": "tmp/scenario-evaluation/5f84f1a6660e5f9c008097469dad3733ffa0c43b59c4a0176c2f9a6abfa00c87/live/EC05/result.json",
+          "raw_result_sha256": "fa15b11cb6fbd484fa71cfb317b1612d4e5ad339370c530afcec88786c460b9a"
+        },
+        {
+          "id": "EC08",
+          "gate_pass": true,
+          "status": "completed",
+          "complete": true,
+          "analysis_status": "complete",
+          "validation": {
+            "cited_reference_count": 6,
+            "engineering_accuracy_measured": false,
+            "errors": [],
+            "exact_record_coverage": true,
+            "valid": true
+          },
+          "usage": {
+            "budget_exhausted": false,
+            "calls": [
+              {
+                "cache_write_tokens": 47413,
+                "cached_input_tokens": 1728,
+                "call": 1,
+                "input_characters": 154390,
+                "input_tokens": 49144,
+                "output_tokens": 1321,
+                "reasoning_tokens": 174,
+                "source": "model_callback",
+                "stage": "impact_analysis",
+                "status": "completed",
+                "total_tokens": 50465
+              },
+              {
+                "cache_write_tokens": 48549,
+                "cached_input_tokens": 1691,
+                "call": 2,
+                "input_characters": 158564,
+                "input_tokens": 50243,
+                "output_tokens": 1809,
+                "reasoning_tokens": 634,
+                "source": "model_callback",
+                "stage": "consistency_review",
+                "status": "completed",
+                "total_tokens": 52052
+              }
+            ],
+            "input_character_limit": 500000,
+            "input_character_limit_reached": false,
+            "input_character_measure": "Unicode content plus compact JSON structured content/tool calls; excludes tool schemas and is not billed tokens.",
+            "largest_rejected_input_characters": null,
+            "max_model_calls": 4,
+            "model": "gpt-6-sol",
+            "model_calls": 2,
+            "output_limit_reached": false,
+            "provider": "openai",
+            "query_cache_hits": 0,
+            "remaining_model_calls": 2,
+            "reported_totals": {
+              "cache_write_tokens": 95962,
+              "cached_input_tokens": 3419,
+              "input_tokens": 99387,
+              "output_tokens": 3130,
+              "reasoning_tokens": 808,
+              "total_tokens": 102517
+            },
+            "task_cache_hits": 0,
+            "totals": {
+              "cache_write_tokens": 95962,
+              "cached_input_tokens": 3419,
+              "input_tokens": 99387,
+              "output_tokens": 3130,
+              "reasoning_tokens": 808,
+              "total_tokens": 102517
+            },
+            "usage_available": true,
+            "usage_complete": true
+          },
+          "final_review_corrected": true,
+          "elapsed_seconds": 55.868,
+          "raw_result_path": "tmp/scenario-evaluation/5f84f1a6660e5f9c008097469dad3733ffa0c43b59c4a0176c2f9a6abfa00c87/live/EC08/result.json",
+          "raw_result_sha256": "7e9cc2c48b5401645eca0b08c3663e2a30080892ea6dc9c3a3f80a08914d98c0"
+        },
+        {
+          "id": "EC09",
+          "gate_pass": true,
+          "status": "completed",
+          "complete": true,
+          "analysis_status": "complete",
+          "validation": {
+            "cited_reference_count": 15,
+            "engineering_accuracy_measured": false,
+            "errors": [],
+            "exact_record_coverage": true,
+            "valid": true
+          },
+          "usage": {
+            "budget_exhausted": false,
+            "calls": [
+              {
+                "cache_write_tokens": 110885,
+                "cached_input_tokens": 1728,
+                "call": 1,
+                "input_characters": 342383,
+                "input_tokens": 112616,
+                "output_tokens": 3728,
+                "reasoning_tokens": 965,
+                "source": "model_callback",
+                "stage": "impact_analysis",
+                "status": "completed",
+                "total_tokens": 116344
+              },
+              {
+                "cache_write_tokens": 113550,
+                "cached_input_tokens": 1691,
+                "call": 2,
+                "input_characters": 350868,
+                "input_tokens": 115244,
+                "output_tokens": 743,
+                "reasoning_tokens": 689,
+                "source": "model_callback",
+                "stage": "consistency_review",
+                "status": "completed",
+                "total_tokens": 115987
+              }
+            ],
+            "input_character_limit": 500000,
+            "input_character_limit_reached": false,
+            "input_character_measure": "Unicode content plus compact JSON structured content/tool calls; excludes tool schemas and is not billed tokens.",
+            "largest_rejected_input_characters": null,
+            "max_model_calls": 4,
+            "model": "gpt-6-sol",
+            "model_calls": 2,
+            "output_limit_reached": false,
+            "provider": "openai",
+            "query_cache_hits": 0,
+            "remaining_model_calls": 2,
+            "reported_totals": {
+              "cache_write_tokens": 224435,
+              "cached_input_tokens": 3419,
+              "input_tokens": 227860,
+              "output_tokens": 4471,
+              "reasoning_tokens": 1654,
+              "total_tokens": 232331
+            },
+            "task_cache_hits": 0,
+            "totals": {
+              "cache_write_tokens": 224435,
+              "cached_input_tokens": 3419,
+              "input_tokens": 227860,
+              "output_tokens": 4471,
+              "reasoning_tokens": 1654,
+              "total_tokens": 232331
+            },
+            "usage_available": true,
+            "usage_complete": true
+          },
+          "final_review_corrected": false,
+          "elapsed_seconds": 78.372,
+          "raw_result_path": "tmp/scenario-evaluation/5f84f1a6660e5f9c008097469dad3733ffa0c43b59c4a0176c2f9a6abfa00c87/live/EC09/result.json",
+          "raw_result_sha256": "30752b0b2e193e43cc73417b296f4c6dc70d91e4543affc3331cfbd96ee64014"
+        },
+        {
+          "id": "EC27",
+          "gate_pass": true,
+          "status": "completed",
+          "complete": true,
+          "analysis_status": "complete",
+          "validation": {
+            "cited_reference_count": 6,
+            "engineering_accuracy_measured": false,
+            "errors": [],
+            "exact_record_coverage": true,
+            "valid": true
+          },
+          "usage": {
+            "budget_exhausted": false,
+            "calls": [
+              {
+                "cache_write_tokens": 53795,
+                "cached_input_tokens": 1728,
+                "call": 1,
+                "input_characters": 173153,
+                "input_tokens": 55526,
+                "output_tokens": 1945,
+                "reasoning_tokens": 324,
+                "source": "model_callback",
+                "stage": "impact_analysis",
+                "status": "completed",
+                "total_tokens": 57471
+              },
+              {
+                "cache_write_tokens": 55381,
+                "cached_input_tokens": 1691,
+                "call": 2,
+                "input_characters": 178092,
+                "input_tokens": 57075,
+                "output_tokens": 2905,
+                "reasoning_tokens": 1221,
+                "source": "model_callback",
+                "stage": "consistency_review",
+                "status": "completed",
+                "total_tokens": 59980
+              }
+            ],
+            "input_character_limit": 500000,
+            "input_character_limit_reached": false,
+            "input_character_measure": "Unicode content plus compact JSON structured content/tool calls; excludes tool schemas and is not billed tokens.",
+            "largest_rejected_input_characters": null,
+            "max_model_calls": 4,
+            "model": "gpt-6-sol",
+            "model_calls": 2,
+            "output_limit_reached": false,
+            "provider": "openai",
+            "query_cache_hits": 0,
+            "remaining_model_calls": 2,
+            "reported_totals": {
+              "cache_write_tokens": 109176,
+              "cached_input_tokens": 3419,
+              "input_tokens": 112601,
+              "output_tokens": 4850,
+              "reasoning_tokens": 1545,
+              "total_tokens": 117451
+            },
+            "task_cache_hits": 0,
+            "totals": {
+              "cache_write_tokens": 109176,
+              "cached_input_tokens": 3419,
+              "input_tokens": 112601,
+              "output_tokens": 4850,
+              "reasoning_tokens": 1545,
+              "total_tokens": 117451
+            },
+            "usage_available": true,
+            "usage_complete": true
+          },
+          "final_review_corrected": true,
+          "elapsed_seconds": 66.362,
+          "raw_result_path": "tmp/scenario-evaluation/5f84f1a6660e5f9c008097469dad3733ffa0c43b59c4a0176c2f9a6abfa00c87/live/EC27/result.json",
+          "raw_result_sha256": "9ae75cd96290b81df315aae70f7a47f98fb6a720dc4b3cc2be4d8698cc8ebafa"
+        },
+        {
+          "id": "EC46",
+          "gate_pass": true,
+          "status": "completed",
+          "complete": true,
+          "analysis_status": "complete",
+          "validation": {
+            "cited_reference_count": 8,
+            "engineering_accuracy_measured": false,
+            "errors": [],
+            "exact_record_coverage": true,
+            "valid": true
+          },
+          "usage": {
+            "budget_exhausted": false,
+            "calls": [
+              {
+                "cache_write_tokens": 79331,
+                "cached_input_tokens": 1728,
+                "call": 1,
+                "input_characters": 250152,
+                "input_tokens": 81062,
+                "output_tokens": 1841,
+                "reasoning_tokens": 334,
+                "source": "model_callback",
+                "stage": "impact_analysis",
+                "status": "completed",
+                "total_tokens": 82903
+              },
+              {
+                "cache_write_tokens": 80812,
+                "cached_input_tokens": 1691,
+                "call": 2,
+                "input_characters": 255060,
+                "input_tokens": 82506,
+                "output_tokens": 392,
+                "reasoning_tokens": 319,
+                "source": "model_callback",
+                "stage": "consistency_review",
+                "status": "completed",
+                "total_tokens": 82898
+              }
+            ],
+            "input_character_limit": 500000,
+            "input_character_limit_reached": false,
+            "input_character_measure": "Unicode content plus compact JSON structured content/tool calls; excludes tool schemas and is not billed tokens.",
+            "largest_rejected_input_characters": null,
+            "max_model_calls": 4,
+            "model": "gpt-6-sol",
+            "model_calls": 2,
+            "output_limit_reached": false,
+            "provider": "openai",
+            "query_cache_hits": 0,
+            "remaining_model_calls": 2,
+            "reported_totals": {
+              "cache_write_tokens": 160143,
+              "cached_input_tokens": 3419,
+              "input_tokens": 163568,
+              "output_tokens": 2233,
+              "reasoning_tokens": 653,
+              "total_tokens": 165801
+            },
+            "task_cache_hits": 0,
+            "totals": {
+              "cache_write_tokens": 160143,
+              "cached_input_tokens": 3419,
+              "input_tokens": 163568,
+              "output_tokens": 2233,
+              "reasoning_tokens": 653,
+              "total_tokens": 165801
+            },
+            "usage_available": true,
+            "usage_complete": true
+          },
+          "final_review_corrected": false,
+          "elapsed_seconds": 56.717,
+          "raw_result_path": "tmp/scenario-evaluation/5f84f1a6660e5f9c008097469dad3733ffa0c43b59c4a0176c2f9a6abfa00c87/live/EC46/result.json",
+          "raw_result_sha256": "4edd93990696f924ed43dfbd00a59968e567c5ea694979e82f530ea6367a203c"
+        },
+        {
+          "id": "EC48",
+          "gate_pass": true,
+          "status": "completed",
+          "complete": true,
+          "analysis_status": "complete",
+          "validation": {
+            "cited_reference_count": 11,
+            "engineering_accuracy_measured": false,
+            "errors": [],
+            "exact_record_coverage": true,
+            "valid": true
+          },
+          "usage": {
+            "budget_exhausted": false,
+            "calls": [
+              {
+                "cache_write_tokens": 55145,
+                "cached_input_tokens": 1728,
+                "call": 1,
+                "input_characters": 175948,
+                "input_tokens": 56876,
+                "output_tokens": 2871,
+                "reasoning_tokens": 607,
+                "source": "model_callback",
+                "stage": "impact_analysis",
+                "status": "completed",
+                "total_tokens": 59747
+              },
+              {
+                "cache_write_tokens": 57310,
+                "cached_input_tokens": 1691,
+                "call": 2,
+                "input_characters": 182951,
+                "input_tokens": 59004,
+                "output_tokens": 371,
+                "reasoning_tokens": 306,
+                "source": "model_callback",
+                "stage": "consistency_review",
+                "status": "completed",
+                "total_tokens": 59375
+              }
+            ],
+            "input_character_limit": 500000,
+            "input_character_limit_reached": false,
+            "input_character_measure": "Unicode content plus compact JSON structured content/tool calls; excludes tool schemas and is not billed tokens.",
+            "largest_rejected_input_characters": null,
+            "max_model_calls": 4,
+            "model": "gpt-6-sol",
+            "model_calls": 2,
+            "output_limit_reached": false,
+            "provider": "openai",
+            "query_cache_hits": 0,
+            "remaining_model_calls": 2,
+            "reported_totals": {
+              "cache_write_tokens": 112455,
+              "cached_input_tokens": 3419,
+              "input_tokens": 115880,
+              "output_tokens": 3242,
+              "reasoning_tokens": 913,
+              "total_tokens": 119122
+            },
+            "task_cache_hits": 0,
+            "totals": {
+              "cache_write_tokens": 112455,
+              "cached_input_tokens": 3419,
+              "input_tokens": 115880,
+              "output_tokens": 3242,
+              "reasoning_tokens": 913,
+              "total_tokens": 119122
+            },
+            "usage_available": true,
+            "usage_complete": true
+          },
+          "final_review_corrected": false,
+          "elapsed_seconds": 58.204,
+          "raw_result_path": "tmp/scenario-evaluation/5f84f1a6660e5f9c008097469dad3733ffa0c43b59c4a0176c2f9a6abfa00c87/live/EC48/result.json",
+          "raw_result_sha256": "65aff82794687ce6aee3ae2815e9b916353aa4cd08a4e7333db4c937541d9e0e"
+        }
+      ],
+      "engineering_accuracy_measured": false
+    }
+  ],
+  "budget_ledger_path": "tmp/scenario-evaluation/budget.json",
+  "cost_measure": "conservative_token_cost_upper_bound_including_10_percent_regional_margin",
+  "status": "evaluation_completed_under_shared_budget",
+  "software_readiness_gate": {
+    "development_cases": [
+      "EC01",
+      "EC02",
+      "EC05",
+      "EC08",
+      "EC09",
+      "EC27",
+      "EC46",
+      "EC48"
+    ],
+    "requirements": [
+      "40 offline source/selection outcomes recorded",
+      "software regressions pass",
+      "8 final-configuration eligible development analyses complete, exact scope, valid citations, final consistency"
+    ],
+    "engineering_accuracy_threshold_measured": false,
+    "policy": "Keep final eight unopened if gate not met within total USD10."
+  },
+  "budget_checkpoint": {
+    "committed_or_reserved_usd": "4.396251750",
+    "remaining_usd": "5.603748250",
+    "cost_measure": "conservative_token_cost_upper_bound_including_10_percent_regional_margin",
+    "pricing_source": "https://developers.openai.com/api/docs/models/gpt-6-sol",
+    "pricing_checked": "2026-11-17"
+  },
+  "holdout_frozen_identity": "5f84f1a6660e5f9c008097469dad3733ffa0c43b59c4a0176c2f9a6abfa00c87",
+  "final_results": "evaluation/final-results.json",
+  "final_budget_checkpoint": {
+    "committed_or_reserved_usd": "6.548223000",
+    "remaining_usd": "3.451777000",
+    "cost_measure": "conservative_token_cost_upper_bound_including_10_percent_regional_margin",
+    "pricing_source": "https://developers.openai.com/api/docs/models/gpt-6-sol",
+    "pricing_checked": "2026-11-17"
+  },
+  "holdout_cases_consumed": true,
+  "no_retuning_after_final": true,
+  "final_inference_stage": {
+    "cases_attempted": 8,
+    "cases_reaching_model": 4,
+    "model_requests": 11,
+    "complete_analyses": 3,
+    "incomplete_after_inference": 1,
+    "stopped_before_inference": 4,
+    "input_tokens": 713659,
+    "output_tokens": 17219
+  },
+  "all_stages_usage": {
+    "model_requests": 33,
+    "free_token_count_requests": 33,
+    "openai_http_requests_total": 66,
+    "distinct_scenarios_reaching_model": 12,
+    "inference_scenario_attempts_including_repeats": 15,
+    "input_tokens": 2161348,
+    "output_tokens": 54956,
+    "total_tokens": 2216304,
+    "conservative_cost_upper_bound_usd": "6.548223000",
+    "unused_authorized_budget_usd": "3.451777000",
+    "mean_cost_upper_bound_per_paid_request_usd": "0.198431000",
+    "minimum_request_usd": "0.010356500",
+    "maximum_request_usd": "0.350702000",
+    "all_usage_settled": true,
+    "is_invoice": false
+  },
+  "report": "evaluation/REPORT_FA.md",
+  "request_cost_details": "evaluation/request-costs.json",
+  "genericity_review": "evaluation/genericity-review.json",
+  "independent_final_source_review": "evaluation/holdout-source-review.json"
+}

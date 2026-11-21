@@ -6,3 +6,6 @@ graphify-out/
 .venv/
 venv/
 __pycache__/
+# Preserve the frozen evaluation split: scenario and workbook contents must not
+# leak into general code-navigation or prompt context during development.
+RDF-based EC Senarios/

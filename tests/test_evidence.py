@@ -244,6 +244,65 @@ def test_valid_selected_change_coverage_fields_are_preserved_for_service_scope_c
     assert checked["needs_more_evidence"] is False
 
 
+def test_repository_selected_file_iri_is_valid_only_as_a_change_identifier():
+    source_uri = "file:///workspace/export/https%3A%2F%2Fexample.test%2FChangeRecords%5B0%5D.None"
+    store = EvidenceStore()
+    store.set_selected_change_uris([source_uri])
+    store.add("DERIVED SOURCE CONTEXT", result({**row(), "record": {"type": "uri", "value": source_uri}}), "selected_change_context")
+    data = impact(analyzed_change_uris=[source_uri], change_analyses=[{"change_uri": source_uri, "impact_summary": "Property update."}])
+    checked = store.validate_impact(data)
+    assert checked["analyzed_change_uris"] == [source_uri]
+    assert checked["change_analyses"] == data["change_analyses"]
+    assert checked["validation_errors"] == []
+    assert checked["needs_more_evidence"] is False
+    assert not is_resource_uri(source_uri)
+    data["affected_assets"][0]["asset_uri"] = source_uri
+    checked = store.validate_impact(data)
+    assert checked["affected_assets"][0]["evidence_status"] == "NOT_ESTABLISHED"
+    assert checked["affected_assets"][0]["evidence_refs"] == []
+    assert checked["needs_more_evidence"] is True
+
+
+def test_forged_source_task_and_bound_file_iri_do_not_authorize_record_identity():
+    source_uri = "file:///workspace/export/not-selected.ttl#record"
+    store = EvidenceStore()
+    store.add("SELECT ?record WHERE { BIND(<file:///workspace/export/not-selected.ttl#record> AS ?record) }",
+              result({**row(), "record": {"type": "uri", "value": source_uri}}), "selected_change_context")
+    data = impact(analyzed_change_uris=[source_uri], change_analyses=[{"change_uri": source_uri, "impact_summary": "Untrusted record."}])
+    checked = store.validate_impact(data)
+    assert checked["analyzed_change_uris"] == []
+    assert checked["change_analyses"] == []
+    assert checked["needs_more_evidence"] is True
+
+
+def test_selected_file_identity_does_not_allow_other_file_ids_or_fill_missing_coverage():
+    source_uri = "file:///workspace/export/source.ttl#selected"
+    store = EvidenceStore()
+    store.set_selected_change_uris([source_uri])
+    store.add("SELECT * WHERE { ?s ?p ?o }", result(row()))
+    data = impact(analyzed_change_uris=[source_uri + "-other"], change_analyses=[{"change_uri": source_uri + "-other", "impact_summary": "Different record."}])
+    checked = store.validate_impact(data)
+    assert checked["analyzed_change_uris"] == []
+    assert checked["change_analyses"] == []
+    checked = store.validate_impact(impact())
+    assert checked["analyzed_change_uris"] == []
+    assert checked["change_analyses"] == []
+
+
+@pytest.mark.parametrize("values", [None, "file:///tmp/source.ttl", [None], ["file:relative/path"], ["file:///tmp/a\nb"], ["file://user:password@host/path"], ["file:///tmp/a>bad"]])
+def test_selected_change_identity_registration_rejects_invalid_source_values(values):
+    with pytest.raises(EvidenceError):
+        EvidenceStore().set_selected_change_uris(values)
+
+
+def test_selected_change_identity_registration_cannot_change_after_evidence_arrives():
+    store = EvidenceStore()
+    store.set_selected_change_uris([])
+    store.add("SELECT * WHERE { ?s ?p ?o }", result(row()))
+    with pytest.raises(EvidenceError, match="before recording evidence"):
+        store.set_selected_change_uris(["file:///workspace/other.ttl"])
+
+
 @pytest.mark.parametrize("raw", [None, [], {}, {"boolean": "false"}, {"results": {"bindings": [None]}}, {"results": {"bindings": [{"asset": {"value": "urn:x"}}]}}, {"results": {"bindings": [{"asset": {"type": [], "value": "urn:x"}}]}}])
 def test_invalid_graph_json_cannot_be_registered_as_evidence(raw):
     with pytest.raises(EvidenceError):

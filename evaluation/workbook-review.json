@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-17",
+  "workbook": "RDF-based EC Senarios/Applied_ECs.xlsx",
+  "sha256": "5362917dcad23d31b982659d419f7ceacf5b2f8d4e1da3dff3aa91ea395c5bee",
+  "sheet_names": [
+    "Tabellenblatt1"
+  ],
+  "visible_sheet_count": 1,
+  "declared_dimension": "A1:K1000",
+  "actual_nonempty_range": "A1:D49",
+  "nonempty_cells": 196,
+  "headers": [
+    "Scenario",
+    "Textual Description",
+    "AAS File Name",
+    "Expert"
+  ],
+  "development_requests_compared": 40,
+  "development_requests_exact_matches": 40,
+  "development_request_mismatches": 0,
+  "hidden_rows_columns_sheets": false,
+  "comments_or_notes": false,
+  "formulas": false,
+  "merged_ranges": false,
+  "textboxes_or_drawings": false,
+  "additional_populated_cells": false,
+  "additional_global_test_instructions": false,
+  "expected_engineering_impact_answers_present": false,
+  "expert_column": "Input-author attribution, not correctness labels",
+  "holdout_descriptions_disclosed_to_development_agents": false,
+  "provider_requests": 0
+}

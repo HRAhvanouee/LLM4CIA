@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 from rdflib import Literal, URIRef
 
 from .graph import GraphClient
+from .aas_vocab import CURRENT, PREDICATES, key_type, path, predicate_name
 
 
 AAS = "https://admin-shell.io/aas/3/"
@@ -46,8 +47,10 @@ def _state_values(facts: list[dict[str, Any]]) -> tuple[dict[tuple[str, ...], li
     """Identify leaf values by explicit counterpart-relative AAS paths."""
     properties: dict[str, dict[str, list[dict[str, str]]]] = defaultdict(lambda: defaultdict(list))
     for fact in facts:
-        properties[fact["subject"]][fact["predicate"]].append(fact["object"])
-    containment = {AAS + "value", AAS + "submodelElement"}
+        name = predicate_name(fact["predicate"])
+        if fact["object"] not in properties[fact["subject"]][name]:
+            properties[fact["subject"]][name].append(fact["object"])
+    containment = {"value", "submodelElement"}
     children, incoming = defaultdict(set), set()
     for subject, predicates in properties.items():
         for predicate in containment:
@@ -55,7 +58,7 @@ def _state_values(facts: list[dict[str, Any]]) -> tuple[dict[tuple[str, ...], li
                 if term.get("type") == "uri" and term["value"] in properties:
                     children[subject].add(term["value"])
                     incoming.add(term["value"])
-    roots = [subject for subject, predicates in properties.items() if predicates[AAS + "submodelElement"] and subject not in incoming]
+    roots = [subject for subject, predicates in properties.items() if predicates["submodelElement"] and subject not in incoming]
     if len(roots) != 1:
         return {}, ["State values lack one unambiguous resolved technical submodel root."] if facts else []
     entries: dict[tuple[str, ...], list[tuple[str, list[dict[str, str]]]]] = defaultdict(list)
@@ -66,12 +69,12 @@ def _state_values(facts: list[dict[str, Any]]) -> tuple[dict[tuple[str, ...], li
             warnings.append("A state containment cycle prevents complete path comparison.")
             return
         predicates = properties[subject]
-        values = [term for term in predicates[AAS + "value"] if term.get("type") in {"literal", "typed-literal"}]
+        values = [term for term in predicates["value"] if term.get("type") in {"literal", "typed-literal"}]
         if values:
             entries[path].append((subject, values))
         for child in sorted(children[subject]):
-            names = properties[child][AAS + "idShort"]
-            indices = properties[child][AAS + "index"]
+            names = properties[child]["idShort"]
+            indices = properties[child]["index"]
             if len(names) == 1 and names[0].get("value"):
                 name = names[0]["value"]
             elif len(indices) == 1 and _integer(indices[0]) is not None:
@@ -134,18 +137,33 @@ class AASChangeRepository:
         restriction = f"VALUES ?list {{ {_iri(list_uri)} }}" if list_uri is not None else ""
         query = f"""
 PREFIX aas: <{AAS}>
-SELECT DISTINCT ?list ?record ?index ?operation ?target ?current ?changed
+SELECT DISTINCT ?list ?record ?membership_predicate ?discovery_method ?index ?operation ?target ?current ?changed
 WHERE {{
   {restriction}
-  ?submodel a aas:Submodel ; aas:idShort "DeterministicEngineeringChange" ; aas:submodelElement ?list .
-  ?list aas:idShort "ChangeRecords" ; aas:value ?record .
-  OPTIONAL {{ ?record aas:index ?index . }}
-  OPTIONAL {{ ?record aas:value ?op . ?op aas:idShort "ChangeType" ; aas:value ?operation . }}
+  VALUES ?submodel_type {{ aas:Submodel <{CURRENT}Submodel> }}
+  ?submodel a ?submodel_type ; {path('submodelElement')} ?list .
+  ?list {path('idShort')} "ChangeRecords" ; ?membership_predicate ?record .
+  VALUES ?membership_predicate {{ {' '.join(_iri(uri) for uri in PREDICATES['value'])} }}
+  BIND(EXISTS {{
+    VALUES ?submodel_name {{ "DeterministicEngineeringChange" "FormalizedEngineeringChange" }}
+    ?submodel {path('idShort')} ?submodel_name .
+  }} AS ?declared_change_submodel)
+  FILTER(?declared_change_submodel || EXISTS {{
+    ?submodel a <{CURRENT}Submodel> .
+    ?list a <{CURRENT}SubmodelElementList> .
+    ?record a <{CURRENT}SubmodelElementCollection> ; {path('value')} ?shape_operation, ?shape_item .
+    ?shape_operation {path('idShort')} "ChangeType" ; {path('value')} ?shape_operation_value .
+    VALUES ?shape_operation_value {{ "PATCH" "POST" "PUT" "DELETE" }}
+    ?shape_item {path('idShort')} "ItemChange" .
+  }})
+  BIND(IF(?declared_change_submodel, "declared_change_submodel", "typed_record_structure") AS ?discovery_method)
+  OPTIONAL {{ ?record {path('index')} ?index . }}
+  OPTIONAL {{ ?record {path('value')} ?op . ?op {path('idShort')} "ChangeType" ; {path('value')} ?operation . }}
   OPTIONAL {{
-    ?record aas:value ?item . ?item aas:idShort "ItemChange" .
-    OPTIONAL {{ ?item aas:value ?targetElement . ?targetElement aas:idShort "AMLElement" ; aas:value ?target . }}
-    OPTIONAL {{ ?item aas:value ?currentElement . ?currentElement aas:idShort "TechnicalDataCurrentState" ; aas:value ?current . }}
-    OPTIONAL {{ ?item aas:value ?changedElement . ?changedElement aas:idShort "TechnicalDataChanges" ; aas:value ?changed . }}
+    ?record {path('value')} ?item . ?item {path('idShort')} "ItemChange" .
+    OPTIONAL {{ ?item {path('value')} ?targetElement . ?targetElement {path('idShort')} "AMLElement" ; {path('value')} ?target . }}
+    OPTIONAL {{ ?item {path('value')} ?currentElement . ?currentElement {path('idShort')} "TechnicalDataCurrentState" ; {path('value')} ?current . }}
+    OPTIONAL {{ ?item {path('value')} ?changedElement . ?changedElement {path('idShort')} "TechnicalDataChanges" ; {path('value')} ?changed . }}
   }}
 }}
 """
@@ -157,12 +175,14 @@ WHERE {{
             key = (row["list"]["value"], row["record"]["value"])
             record = records.setdefault(key, {
                 "uri": key[1], "list_uri": key[0], "_indices": [], "_types": [],
-                "target_terms": [], "_current": [], "_changed": [],
+                "discovery_method": row.get("discovery_method", {}).get("value", ""),
+                "target_terms": [], "_current": [], "_changed": [], "_membership_predicates": [],
                 "_metadata_query": query,
             })
             for field, collection in (
                 ("index", "_indices"), ("operation", "_types"), ("target", "target_terms"),
                 ("current", "_current"), ("changed", "_changed"),
+                ("membership_predicate", "_membership_predicates"),
             ):
                 if field in row and row[field] not in record[collection]:
                     record[collection].append(dict(row[field]))
@@ -182,7 +202,7 @@ WHERE {{
         # Traverse breadth first rather than a chain of optional paths. The
         # latter enumerates exponentially many duplicate paths in RDFLib.
         # Only explicit AAS containment, references and keys grow the frontier.
-        traversable = {AAS + name for name in ("value", "submodelElement", "key", "first", "second")} | {AAS_EXT + "resolvesTo"}
+        traversable = {uri for name in ("value", "submodelElement", "key", "first", "second") for uri in PREDICATES[name]} | {AAS_EXT + "resolvesTo"}
         frontier, seen, facts, issues = {root}, set(), [], []
         for depth in range(self.max_depth + 1):
             frontier -= seen
@@ -211,30 +231,67 @@ LIMIT {self.max_facts - len(facts) + 1}
                         message = "A blank-node AAS containment/reference branch cannot be retrieved safely across SPARQL requests; skolemize blank nodes to stable IRIs before analysis."
                         if message not in issues:
                             issues.append(message)
+            # AAS model references use an explicit Submodel key and the
+            # target's Identifiable/id. Follow only a unique exact match;
+            # the actual key/id facts remain the provenance, with no invented
+            # resolvesTo edge added to source evidence.
+            next_frontier.update(self._resolved_submodels(facts, trace))
             frontier = next_frontier - seen
         return facts, bool(frontier), issues
+
+    def _resolved_submodels(self, facts: list[dict[str, Any]], trace: list[str] | None) -> set[str]:
+        members = defaultdict(set)
+        for fact in facts:
+            if predicate_name(fact["predicate"]) == "key":
+                members[fact["subject"]].add(fact["object"].get("value"))
+        references = set(members)
+        keys = self._keys([{"type": "uri", "value": uri} for uri in references], facts)
+        grouped = defaultdict(list)
+        for key in keys:
+            grouped[key["reference_uri"]].append(key)
+        identifiers = {entries[0]["value"]["value"] for reference, entries in grouped.items()
+                       if len(members[reference]) == len(entries) == 1 and entries[0]["index"] == 0
+                       and key_type(entries[0]["type"], "Submodel")
+                       and entries[0]["value"].get("type") in {"literal", "typed-literal"}}
+        if not identifiers:
+            return set()
+        values = " ".join(Literal(value).n3() for value in sorted(identifiers))
+        result = self._execute(f"""
+SELECT DISTINCT ?identifier ?target WHERE {{
+  VALUES ?identifier {{ {values} }}
+  VALUES ?submodel_type {{ <{AAS}Submodel> <{CURRENT}Submodel> }}
+  ?target a ?submodel_type ; {path('id')} ?identifier .
+}} ORDER BY ?identifier ?target
+""", trace)
+        matches = defaultdict(set)
+        for row in _rows(result):
+            if row.get("target", {}).get("type") == "uri":
+                matches[row["identifier"]["value"]].add(row["target"]["value"])
+        return {next(iter(targets)) for targets in matches.values() if len(targets) == 1}
 
     @staticmethod
     def _keys(terms: list[dict[str, str]], facts: list[dict[str, Any]]) -> list[dict[str, Any]]:
         objects: dict[str, dict[str, list[dict[str, str]]]] = defaultdict(lambda: defaultdict(list))
         for fact in facts:
-            objects[fact["subject"]][fact["predicate"]].append(fact["object"])
+            name = predicate_name(fact["predicate"])
+            if fact["object"] not in objects[fact["subject"]][name]:
+                objects[fact["subject"]][name].append(fact["object"])
         keys = []
         for term in terms:
             if term.get("type") != "uri":
                 continue
-            for key_term in objects[term["value"]][AAS + "key"]:
+            for key_term in objects[term["value"]]["key"]:
                 properties = objects[key_term["value"]]
-                indices = properties[AAS + "index"]
+                indices = properties["index"]
                 index = _integer(indices[0]) if len(indices) == 1 else None
-                types = properties[AAS + "keyType"]
+                types = properties["keyType"]
                 key_type = types[0]["value"] if len(types) == 1 else ""
-                for value in properties[AAS + "value"]:
+                for value in properties["value"]:
                     keys.append({"uri": key_term["value"], "reference_uri": term["value"], "index": index, "type": key_type, "value": dict(value)})
         return sorted(keys, key=lambda key: (key["reference_uri"], key["index"] is None, key["index"] or 0, key["uri"]))
 
     def _targets(self, terms: list[dict[str, str]], keys: list[dict[str, Any]], trace: list[str] | None = None) -> tuple[list[str], list[dict[str, Any]], list[dict[str, Any]]]:
-        candidates = [key["value"]["value"] for key in keys if key["type"] == AAS + "KeyType_FragmentReference"]
+        candidates = [key["value"]["value"] for key in keys if key_type(key["type"], "FragmentReference")]
         candidates.extend(term["value"] for term in terms if term.get("type") in {"uri", "literal", "typed-literal"})
         if not candidates:
             return [], [], []
@@ -252,7 +309,7 @@ WHERE {{
 """, trace)
         targets = {row["target"]["value"] for row in _rows(result)}
         methods = {target: {"explicit_hasID"} for target in targets}
-        fragments = sorted({key["value"]["value"] for key in keys if key["type"] == AAS + "KeyType_FragmentReference" and key["value"].get("value")})
+        fragments = sorted({key["value"]["value"] for key in keys if key_type(key["type"], "FragmentReference") and key["value"].get("value")})
         if fragments:
             fragment_values = " ".join(Literal(value).n3() for value in fragments)
             fragment_result = self._execute(f"""
@@ -309,7 +366,8 @@ SELECT DISTINCT ?target ?predicate ?object WHERE {{
         if record["type"] not in {"PATCH", "POST", "PUT", "DELETE"}:
             warn("Record has an unknown, missing or ambiguous change operation.", True)
         facts, truncated, traversal_issues = self._facts(record["uri"], trace)
-        facts.append({"subject": record["list_uri"], "predicate": AAS + "value", "object": {"type": "uri", "value": record["uri"]}})
+        for membership in metadata.get("_membership_predicates") or [{"value": AAS + "value"}]:
+            facts.append({"subject": record["list_uri"], "predicate": membership["value"], "object": {"type": "uri", "value": record["uri"]}})
         if truncated:
             warn("Record facts reached the traversal depth or fact limit.", True)
         for issue in traversal_issues:
@@ -322,7 +380,7 @@ SELECT DISTINCT ?target ?predicate ?object WHERE {{
         valid_keys = []
         for reference_keys in by_reference.values():
             indices = [key["index"] for key in reference_keys]
-            fragments = [key for key in reference_keys if key["type"] == AAS + "KeyType_FragmentReference"]
+            fragments = [key for key in reference_keys if key_type(key["type"], "FragmentReference")]
             if (
                 any(index is None for index in indices)
                 or len(set(indices)) != len(indices)
@@ -341,10 +399,10 @@ SELECT DISTINCT ?target ?predicate ?object WHERE {{
             if fact not in facts:
                 facts.append(fact)
         record["facts"] = facts
-        relation_lists = {fact["subject"] for fact in facts if fact["predicate"] == AAS + "idShort" and fact["object"].get("value") == "AMLRelationsList"}
+        relation_lists = {fact["subject"] for fact in facts if predicate_name(fact["predicate"]) == "idShort" and fact["object"].get("value") == "AMLRelationsList"}
         record["relation_lists"] = [{
             "uri": uri,
-            "members": [fact["object"] for fact in facts if fact["subject"] == uri and fact["predicate"] == AAS + "value"],
+            "members": [fact["object"] for fact in facts if fact["subject"] == uri and predicate_name(fact["predicate"]) == "value"],
             "fully_retrieved": not truncated and not traversal_issues,
         } for uri in sorted(relation_lists)]
         for relation_list in record["relation_lists"]:
@@ -370,17 +428,23 @@ SELECT DISTINCT ?target ?predicate ?object WHERE {{
                     if fact not in field_facts:
                         field_facts.append(fact)
             record[field] = field_facts
+            if required and field_facts:
+                _, field_path_warnings = _state_values(field_facts)
+                for issue in field_path_warnings:
+                    if issue not in blocking_warnings:
+                        warn(issue, True)
             if metadata[metadata_field]:
-                named = {fact["subject"] for fact in field_facts if fact["predicate"] == AAS + "idShort"}
-                if not any(fact["subject"] in named and fact["predicate"] == AAS + "value" and fact["object"].get("type") in {"literal", "typed-literal"} for fact in field_facts):
+                named = {fact["subject"] for fact in field_facts if predicate_name(fact["predicate"]) == "idShort"}
+                if not any(fact["subject"] in named and predicate_name(fact["predicate"]) == "value" and fact["object"].get("type") in {"literal", "typed-literal"} for fact in field_facts):
                     warn(f"{field} reference has no resolved technical property values in the available graph.", required)
             elif required:
                 warn(f"{record['type']} requires explicit resolved {field} information.", True)
         record["warnings"] = warnings
         differences, difference_warnings = _state_differences(record["current_state"], record["changed_state"])
         record["state_differences"] = differences
-        record["warnings"].extend(difference_warnings)
-        blocking_warnings.extend(difference_warnings)
+        record["warnings"].extend(issue for issue in difference_warnings if issue not in record["warnings"])
+        if all(record["state_requirements"].values()):
+            blocking_warnings.extend(issue for issue in difference_warnings if issue not in blocking_warnings)
         record["blocking_warnings"] = blocking_warnings
         record["retrieval_queries"] = trace
         return record
