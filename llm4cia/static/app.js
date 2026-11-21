@@ -265,13 +265,15 @@ function renderAnalysis(data, provider, model, requestedIndices) {
         body.textContent = text;
         content.append(heading, body);
     }
-    const evidence = document.createElement("details");
-    const evidenceTitle = document.createElement("summary");
-    evidenceTitle.textContent = "Graph evidence and row references";
-    const evidenceBody = document.createElement("div");
-    evidenceBody.textContent = readable(data.results, "No graph evidence returned.");
-    evidence.append(evidenceTitle, evidenceBody);
-    content.append(evidence);
+    if (uiConfig.show_evidence_details) {
+        const evidence = document.createElement("details");
+        const evidenceTitle = document.createElement("summary");
+        evidenceTitle.textContent = "Graph evidence and row references";
+        const evidenceBody = document.createElement("div");
+        evidenceBody.textContent = readable(data.results, "No graph evidence returned.");
+        evidence.append(evidenceTitle, evidenceBody);
+        content.append(evidence);
+    }
     document.getElementById("impact").replaceChildren(content);
 }
 
@@ -294,11 +296,13 @@ async function generateQuery() {
     }
     const button = document.getElementById("insertButton");
     const loading = document.getElementById("loading");
+    const resultState = document.getElementById("resultState");
+    const resultCount = document.getElementById("resultCount");
     button.disabled = true;
     document.getElementById("provider").disabled = true;
     document.getElementById("model").disabled = true;
-    document.getElementById("resultState").textContent = "Processing";
-    document.getElementById("resultCount").textContent = "PROCESSING";
+    resultState.textContent = "Processing";
+    if (resultCount) resultCount.textContent = "PROCESSING";
     clearQuerySelection();
     setResultPlaceholder("ANALYSIS IN PROGRESS", "The Orchestrator is coordinating the SPARQL and Change Impact agents.");
     loading.style.display = "flex";
@@ -315,18 +319,20 @@ async function generateQuery() {
         if (!response.ok || !data.success) throw new Error(data.error || "Analysis could not be completed.");
         populateQuerySelection(data);
         renderAnalysis(data, provider, model, changeIndices);
-        const rows = Array.isArray(data.evidence_packets)
-            ? data.evidence_packets.reduce((count, packet) => count + (Number(packet.visible_row_count) || 0), 0)
-            : readable(data.results).split("\n").filter((line) => /^Q\d+:R\d+\s*\|/.test(line)).length;
+        if (resultCount) {
+            const rows = Array.isArray(data.evidence_packets)
+                ? data.evidence_packets.reduce((count, packet) => count + (Number(packet.visible_row_count) || 0), 0)
+                : readable(data.results).split("\n").filter((line) => /^Q\d+:R\d+\s*\|/.test(line)).length;
+            resultCount.textContent = rows + " EVIDENCE ROWS";
+        }
         const incomplete = data.complete === false || data.analysis_status === "incomplete" || Boolean(data.impact_json && data.impact_json.needs_more_evidence);
-        document.getElementById("resultCount").textContent = rows + " EVIDENCE ROWS";
-        document.getElementById("resultState").textContent = incomplete ? "Incomplete evidence" : "Complete";
+        resultState.textContent = incomplete ? "Incomplete evidence" : "Complete";
         toast(incomplete ? "Analysis returned with evidence gaps." : "Multi-agent analysis completed.");
     } catch (error) {
         clearQuerySelection();
         setResultPlaceholder("ANALYSIS FAILED", error.message);
-        document.getElementById("resultState").textContent = "Error";
-        document.getElementById("resultCount").textContent = "ERROR";
+        resultState.textContent = "Error";
+        if (resultCount) resultCount.textContent = "ERROR";
         toast(error.message, "error");
     } finally {
         button.disabled = false;

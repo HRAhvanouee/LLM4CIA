@@ -71,6 +71,12 @@ The available-changes button shows source metadata. A change-list URI can
 disambiguate multiple lists. Missing/ambiguous indices and references produce
 an explicit error or incomplete result rather than a guessed mapping.
 
+Graph evidence and row references are hidden in the browser and `/analyze`
+responses by default. Set `SHOW_EVIDENCE_DETAILS=true` in `.env.local` and
+restart the app to include them. Use `false` to hide them again. The compact
+response skips formatting raw graph rows locally. Both modes use the same
+model calls and evidence checks and show the generated SPARQL and analysis.
+
 ## Tests and architecture
 
 ```powershell

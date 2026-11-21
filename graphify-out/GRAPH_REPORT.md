@@ -1,17 +1,17 @@
-# Graph Report - LLM4CIA  (2026-11-17)
+# Graph Report - LLM4CIA  (2026-11-21)
 
 ## Corpus Check
-- 79 files · ~134,472 words
+- 79 files · ~135,052 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 9 file(s) not represented in the graph (top: (none) 3, .ttl 3, .example 1)
 
 ## Summary
-- 1135 nodes · 2907 edges · 57 communities (40 shown, 17 thin omitted)
+- 1139 nodes · 2918 edges · 52 communities (37 shown, 15 thin omitted)
 - Extraction: 90% EXTRACTED · 10% INFERRED · 0% AMBIGUOUS · INFERRED: 299 edges (avg confidence: 0.92)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `fa8ed461`
+- Built from commit: `03c1d5ee`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -23,8 +23,8 @@
 - RDFLibGraphClient
 - AgentTeam
 - EvidenceStore
-- query.py
-- agents.py
+- QueryProcessor
+- CIAService
 - test_service.py
 - ModelProviderRegistry
 - Agentic LLM-Driven Engineering Change Impact Analysis across Engineering Toolchains Using Semantic Knowledge Graphs
@@ -32,7 +32,7 @@
 - app.js
 - راهنمای اصلاح مقالهٔ LLM4CIA و متن‌های پیشنهادی
 - LLM4CIA project context
-- test_evaluation.py
+- write_json
 - llm4cia
 - UsageTracker
 - test_ontology.py
@@ -42,27 +42,23 @@
 - evaluate_scenarios.py
 - test_cache.py
 - config.py
-- DenyAsyncTransport
+- EvaluationBudgetError
 - evaluation_budget.py
-- factory
-- BudgetTransport
+- test_retrieval.py
+- test_evaluation.py
+- without_row_references
 - RetryPolicy
-- EvaluationInputError
+- Any
 - test_actual_langchain_tool_followup_cannot_bypass_model_call_budget
-- CIAService
 - Implementation diagnosis and paper alignment
 - LLM4CIA project context
 - ScriptedAgent
 - 🔗  Engineering Change Impact Analysis with Knowledge Graphs and Agentic LLMs
 - Scenario evaluation protocol
 - Initial LLM4CIA code review
-- factory
 - execute_live
-- test_retrieval.py
+- agents.py
 - graph.py
-- request_key
-- ImpactPresenter
-- ۹. §3.2 و Algorithm 1 — Orchestration Agent
 - ObservedAgentTeam
 - test_actual_local_schema_tool_followup_is_covered_by_same_call_budget
 
@@ -93,7 +89,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (57 total, 17 thin omitted)
+## Communities (52 total, 15 thin omitted)
 
 ### Community 0 - "ChangeSelector"
 Cohesion: 0.28
@@ -109,27 +105,23 @@ Nodes (9): Cost observations before optimization (historical baseline), Data and
 
 ### Community 3 - "test_agents.py"
 Cohesion: 0.09
-Nodes (43): correction_impact(), Graph, team(), test_adopted_correction_has_explicit_summary_and_next_review_resets_candidate(), test_agent_fallback_budget_stops_before_another_injected_agent_invocation(), test_analysis_sees_original_scope_and_records_dependencies_during_invocation(), test_complete_returned_rows_are_partitioned_without_hiding_evidence(), test_consistency_issues_are_exposed_to_service() (+35 more)
+Nodes (44): QueryGenerationError, correction_impact(), Graph, team(), test_adopted_correction_has_explicit_summary_and_next_review_resets_candidate(), test_agent_fallback_budget_stops_before_another_injected_agent_invocation(), test_analysis_sees_original_scope_and_records_dependencies_during_invocation(), test_complete_returned_rows_are_partitioned_without_hiding_evidence() (+36 more)
 
 ### Community 4 - "RDFLibGraphClient"
-Cohesion: 0.08
-Nodes (47): key_type(), path(), predicate_name(), AASChangeRepository, ChangeSelectionError, _integer(), _iri(), _rows() (+39 more)
+Cohesion: 0.07
+Nodes (51): key_type(), path(), predicate_name(), AASChangeRepository, ChangeSelectionError, _integer(), _iri(), _rows() (+43 more)
 
 ### Community 5 - "AgentTeam"
-Cohesion: 0.13
-Nodes (7): Alignment with Algorithm 1, AgentError, AgentTeam, normalize_content(), parse_agent_json(), _valid_correction_candidate(), test_structured_text_blocks_are_read_without_stringifying_images()
+Cohesion: 0.12
+Nodes (8): Alignment with Algorithm 1, AgentError, AgentTeam, _contains_result_slice(), normalize_content(), parse_agent_json(), _valid_correction_candidate(), test_structured_text_blocks_are_read_without_stringifying_images()
 
 ### Community 6 - "EvidenceStore"
 Cohesion: 0.06
-Nodes (52): EvidenceContextCodec, EvidenceError, EvidenceStore, ImpactValidator, is_change_identifier(), is_resource_uri(), _result_rows(), assert_exact_rows() (+44 more)
+Nodes (54): _catalog_source_file_uris(), EvidenceContextCodec, EvidenceError, EvidenceStore, ImpactValidator, is_change_identifier(), is_resource_uri(), _is_source_file_iri() (+46 more)
 
-### Community 7 - "query.py"
-Cohesion: 0.07
+### Community 7 - "QueryProcessor"
+Cohesion: 0.08
 Nodes (21): _constant_expression(), _definitions(), _expression_reads(), _local_anchors(), _mask_non_code(), _node_names(), QueryProcessor, QueryValidationError (+13 more)
-
-### Community 8 - "agents.py"
-Cohesion: 0.13
-Nodes (8): _agent_factory(), _catalog_source_file_uris(), _contains_result_slice(), _error_kind(), QueryGenerationError, QuotaExceededError, RateLimitError, _is_source_file_iri()
 
 ### Community 9 - "test_service.py"
 Cohesion: 0.09
@@ -152,16 +144,16 @@ Cohesion: 0.18
 Nodes (21): changeProvider(), checkGraphDB(), checkModel(), clearQuerySelection(), copyQuery(), evidenceQueries, generateQuery(), parseChangeIndices() (+13 more)
 
 ### Community 14 - "راهنمای اصلاح مقالهٔ LLM4CIA و متن‌های پیشنهادی"
-Cohesion: 0.09
-Nodes (23): Table 2 و مشخصات بازتولید آزمایش, راهنمای اصلاح مقالهٔ LLM4CIA و متن‌های پیشنهادی, ۱. تصمیم کلی و حدود استفاده, ۱۰. §3.3 — Query Generation Agent, ۱۱. §3.4 — Change Impact Analysis Agent, ۱۲. §4، Table 2 و Figure 2 — Implementation, ۱۳. §5 و §5.1 — وضعیت ارزیابی و دادهٔ VERA, ۱۴. §5.2 — Evaluation Criteria and Methodology (+15 more)
+Cohesion: 0.08
+Nodes (26): Table 2 و مشخصات بازتولید آزمایش, تطبیق با شمارهٔ گام‌های الگوریتم فعلی, راهنمای اصلاح مقالهٔ LLM4CIA و متن‌های پیشنهادی, متن پیشنهادی جایگزین کل Algorithm 1, ۱. تصمیم کلی و حدود استفاده, ۱۰. §3.3 — Query Generation Agent, ۱۱. §3.4 — Change Impact Analysis Agent, ۱۲. §4، Table 2 و Figure 2 — Implementation (+18 more)
 
 ### Community 15 - "LLM4CIA project context"
 Cohesion: 0.50
 Nodes (3): Frozen scenario evaluation, graphify, LLM4CIA project context
 
-### Community 17 - "test_evaluation.py"
-Cohesion: 0.16
-Nodes (20): digest(), main(), save_usage(), runtime_identity(), write_json(), add_synthetic_workbook(), synthetic_workspace(), test_default_preflight_is_offline_and_uses_actual_metadata_index() (+12 more)
+### Community 17 - "write_json"
+Cohesion: 0.19
+Nodes (13): digest(), save_usage(), runtime_identity(), write_json(), add_synthetic_workbook(), synthetic_workspace(), test_entire_holdout_cohort_uses_first_freeze_even_for_an_unattempted_case(), test_holdout_uses_original_frozen_workbook_request_once_across_output_dirs_and_new_freezes() (+5 more)
 
 ### Community 23 - "UsageTracker"
 Cohesion: 0.07
@@ -185,31 +177,39 @@ Nodes (15): آیا راه‌حل برای همین کیس‌ها تنظیم شد
 
 ### Community 29 - "evaluate_scenarios.py"
 Cohesion: 0.12
-Nodes (8): canonical(), parser(), public_configuration(), reusable_result(), run_identity(), target_neighborhood(), validate_result(), test_result_validator_checks_real_uri_binding_not_just_reference_existence()
+Nodes (16): canonical(), checked_source(), EvaluationInputError, load_manifest(), load_source_review(), main(), parser(), preflight() (+8 more)
 
 ### Community 30 - "test_cache.py"
-Cohesion: 0.27
-Nodes (9): AnalysisCache, result(), test_cache_ttl_expiry_and_explicit_disable(), test_cached_snapshots_are_isolated_and_lru_is_bounded(), test_changed_snapshot_during_computation_is_not_persisted(), test_concurrent_identical_requests_share_one_computation(), compute(), test_failed_computation_is_retryable() (+1 more)
+Cohesion: 0.12
+Nodes (14): analysis_version(), AnalysisCache, request_key(), current_key(), result(), test_cache_ttl_expiry_and_explicit_disable(), test_cached_snapshots_are_isolated_and_lru_is_bounded(), test_changed_snapshot_during_computation_is_not_persisted() (+6 more)
 
 ### Community 31 - "config.py"
 Cohesion: 0.17
 Nodes (4): _provider(), ProviderSettings, main(), test_provider_url_normalization_and_immutable_model_tuple()
 
-### Community 33 - "evaluation_budget.py"
-Cohesion: 0.15
-Nodes (5): BudgetLedger, cost_bound(), EvaluationBudgetError, usd(), test_budget_prices_long_prompts_and_regional_margin_conservatively()
+### Community 32 - "EvaluationBudgetError"
+Cohesion: 0.19
+Nodes (3): DenyAsyncTransport, EvaluationBudgetError, Response
 
-### Community 35 - "BudgetTransport"
-Cohesion: 0.20
-Nodes (11): BudgetTransport, payload(), response_body(), test_actual_langchain_sdk_tool_followup_passes_guard_each_time(), handler(), test_count_failure_and_unpriced_tools_never_dispatch_inference(), test_persistent_budget_denies_before_paid_transport(), handler() (+3 more)
+### Community 33 - "evaluation_budget.py"
+Cohesion: 0.19
+Nodes (4): BudgetLedger, cost_bound(), usd(), test_budget_prices_long_prompts_and_regional_margin_conservatively()
+
+### Community 34 - "test_retrieval.py"
+Cohesion: 0.31
+Nodes (5): RetrievalTask, standard_plan(), test_shared_parent_does_not_create_a_fabricated_sibling_edge(), test_standard_queries_preserve_typed_paths_units_and_exact_scope(), test_unresolved_or_unsafe_scopes_retain_agent_fallback()
+
+### Community 35 - "test_evaluation.py"
+Cohesion: 0.12
+Nodes (17): BudgetTransport, payload(), response_body(), test_actual_langchain_sdk_tool_followup_passes_guard_each_time(), handler(), test_count_failure_and_unpriced_tools_never_dispatch_inference(), test_default_preflight_is_offline_and_uses_actual_metadata_index(), test_failure_preserves_usage_and_never_serializes_sdk_error() (+9 more)
+
+### Community 36 - "without_row_references"
+Cohesion: 0.29
+Nodes (5): ImpactPresenter, without_row_references(), test_compact_view_preserves_source_values_that_resemble_row_references(), test_empty_successful_presentation(), test_presentation_keeps_uncertainty_and_evidence_visible()
 
 ### Community 37 - "RetryPolicy"
-Cohesion: 0.27
-Nodes (9): RetryPolicy, ProviderFailure, test_budget_error_is_not_retried_or_disguised_as_provider_failure(), test_exhausted_rate_limit_has_safe_error(), action(), test_quota_failure_is_immediate_and_never_sleeps(), action(), test_rate_limit_backoff_is_bounded_and_sleep_is_injectable() (+1 more)
-
-### Community 38 - "EvaluationInputError"
-Cohesion: 0.17
-Nodes (8): checked_source(), EvaluationInputError, HoldoutAttempts, load_manifest(), load_source_review(), workbook_request(), workspace_path(), exclusive_file_lock()
+Cohesion: 0.16
+Nodes (12): _error_kind(), QuotaExceededError, RateLimitError, RetryPolicy, ProviderFailure, test_budget_error_is_not_retried_or_disguised_as_provider_failure(), test_exhausted_rate_limit_has_safe_error(), action() (+4 more)
 
 ### Community 41 - "Implementation diagnosis and paper alignment"
 Cohesion: 0.25
@@ -235,40 +235,24 @@ Nodes (5): Additional ontology examples to correct, Coverage compared with the p
 Cohesion: 0.25
 Nodes (3): execute_live(), RecordedAgentTeam, close_disabled_async_client()
 
-### Community 50 - "test_retrieval.py"
-Cohesion: 0.31
-Nodes (5): RetrievalTask, standard_plan(), test_shared_parent_does_not_create_a_fabricated_sibling_edge(), test_standard_queries_preserve_typed_paths_units_and_exact_scope(), test_unresolved_or_unsafe_scopes_retain_agent_fallback()
-
 ### Community 51 - "graph.py"
 Cohesion: 0.06
-Nodes (26): _check_result(), GraphClient, GraphDBClient, GraphQueryError, GraphTimeoutError, _safe_endpoint(), _skolemize_local_aas(), run_query() (+18 more)
-
-### Community 52 - "request_key"
-Cohesion: 0.28
-Nodes (4): analysis_version(), request_key(), test_graph_mutation_with_equal_triple_count_invalidates_request_key(), key()
-
-### Community 53 - "ImpactPresenter"
-Cohesion: 0.47
-Nodes (3): ImpactPresenter, test_empty_successful_presentation(), test_presentation_keeps_uncertainty_and_evidence_visible()
-
-### Community 54 - "۹. §3.2 و Algorithm 1 — Orchestration Agent"
-Cohesion: 0.67
-Nodes (3): تطبیق با شمارهٔ گام‌های الگوریتم فعلی, متن پیشنهادی جایگزین کل Algorithm 1, ۹. §3.2 و Algorithm 1 — Orchestration Agent
+Nodes (23): _check_result(), GraphClient, GraphDBClient, GraphQueryError, GraphTimeoutError, _safe_endpoint(), _skolemize_local_aas(), run_query() (+15 more)
 
 ## Knowledge Gaps
 - **101 isolated node(s):** `uiConfig`, `evidenceQueries`, `llm4cia`, `Frozen scenario evaluation`, `graphify` (+96 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 361 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **17 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **15 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `RDFLibGraphClient` connect `RDFLibGraphClient` to `test_agents.py`, `AgentTeam`, `EvidenceStore`, `query.py`, `test_service.py`, `test_retrieval.py`, `graph.py`, `request_key`, `test_ontology.py`, `create_app`, `evaluate_scenarios.py`, `test_cache.py`, `config.py`?**
-  _High betweenness centrality (0.135) - this node is a cross-community bridge._
-- **Why does `CIAService` connect `CIAService` to `ChangeSelector`, `service.py`, `AgentTeam`, `RDFLibGraphClient`, `EvidenceStore`, `agents.py`, `test_service.py`, `LLM4CIA project context`, `ModelProviderRegistry`, `ChangeScopeResolver`, `execute_live`, `graph.py`, `ImpactPresenter`, `create_app`, `Settings`, `evaluate_scenarios.py`, `test_cache.py`, `config.py`?**
-  _High betweenness centrality (0.095) - this node is a cross-community bridge._
-- **Why does `Alignment with Algorithm 1` connect `AgentTeam` to `ChangeSelector`, `RDFLibGraphClient`, `EvidenceStore`, `query.py`, `CIAService`, `Implementation diagnosis and paper alignment`, `ChangeScopeResolver`, `graph.py`?**
-  _High betweenness centrality (0.095) - this node is a cross-community bridge._
+- **Why does `RDFLibGraphClient` connect `RDFLibGraphClient` to `test_retrieval.py`, `test_agents.py`, `AgentTeam`, `EvidenceStore`, `QueryProcessor`, `test_service.py`, `graph.py`, `test_ontology.py`, `create_app`, `evaluate_scenarios.py`, `test_cache.py`, `config.py`?**
+  _High betweenness centrality (0.149) - this node is a cross-community bridge._
+- **Why does `CIAService` connect `CIAService` to `ChangeSelector`, `test_agents.py`, `RDFLibGraphClient`, `AgentTeam`, `EvidenceStore`, `without_row_references`, `test_service.py`, `LLM4CIA project context`, `ModelProviderRegistry`, `ChangeScopeResolver`, `execute_live`, `agents.py`, `graph.py`, `create_app`, `Settings`, `evaluate_scenarios.py`, `test_cache.py`, `config.py`?**
+  _High betweenness centrality (0.094) - this node is a cross-community bridge._
+- **Why does `Alignment with Algorithm 1` connect `AgentTeam` to `ChangeSelector`, `RDFLibGraphClient`, `EvidenceStore`, `QueryProcessor`, `CIAService`, `Implementation diagnosis and paper alignment`, `ChangeScopeResolver`, `graph.py`?**
+  _High betweenness centrality (0.085) - this node is a cross-community bridge._
 - **Are the 31 inferred relationships involving `RDFLibGraphClient` (e.g. with `Alignment with Algorithm 1` and `QueryProcessor`) actually correct?**
   _`RDFLibGraphClient` has 31 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 16 inferred relationships involving `EvidenceStore` (e.g. with `Alignment with Algorithm 1` and `AgentTeam`) actually correct?**

@@ -80,6 +80,8 @@ def test_template_and_static_assets_preserve_ui_and_add_provider_selection(colla
     assert 'href="/static/app.css"' in html
     assert 'src="/static/app.js"' in html
     assert "Generated SPARQL" in html and "Change Impact Analysis" in html
+    assert '"show_evidence_details": false' in html
+    assert 'id="resultCount"' not in html
     assert "openai-synthetic-secret" not in html
     css = collaborators.client.get("/static/app.css")
     javascript = collaborators.client.get("/static/app.js")
@@ -111,7 +113,10 @@ def test_provider_metadata_and_health_are_safe_and_match_default_provider(collab
 def test_analyze_forwards_selected_provider_model_and_change_records(collaborators, provider, model):
     response = collaborators.client.post("/analyze", json={"request": "  Review tank changes  ", "provider": provider, "model": model, "change_indices": [1, 3]})
     assert response.status_code == 200
-    assert collaborators.service.calls == [{"user_request": "Review tank changes", "provider": provider, "model": model, "change_indices": [1, 3]}]
+    assert collaborators.service.calls == [{
+        "user_request": "Review tank changes", "provider": provider, "model": model,
+        "change_indices": [1, 3], "include_evidence_details": False,
+    }]
     assert response.get_json()["change_indices"] == [1, 3]
     assert response.get_json()["provider"] == provider
     assert "اثر تغییر" in response.get_data(as_text=True)
@@ -120,7 +125,10 @@ def test_analyze_forwards_selected_provider_model_and_change_records(collaborato
 def test_natural_language_selection_uses_provider_specific_defaults(collaborators):
     response = collaborators.client.post("/analyze", json={"request": "Analyze the first and third changes", "provider": "kiconnect"})
     assert response.status_code == 200
-    assert collaborators.service.calls[0] == {"user_request": "Analyze the first and third changes", "provider": "kiconnect", "model": "ki-one", "change_indices": None}
+    assert collaborators.service.calls[0] == {
+        "user_request": "Analyze the first and third changes", "provider": "kiconnect", "model": "ki-one",
+        "change_indices": None, "include_evidence_details": False,
+    }
 
 
 def test_legacy_request_shape_uses_server_default(collaborators):
