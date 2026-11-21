@@ -12,7 +12,7 @@ from .changes import AASChangeRepository
 from .config import Settings
 from .evidence import EvidenceStore
 from .graph import GraphClient
-from .presentation import ImpactPresenter
+from .presentation import ImpactPresenter, without_row_references
 from .providers import ModelProviderRegistry
 from .selection import ChangeSelector
 from .scope import ChangeScopeResolver
@@ -137,17 +137,26 @@ class CIAService:
         provider: str | None = None,
         change_indices: list[int] | None = None,
         change_list_uri: str | None = None,
+        *,
+        include_evidence_details: bool = True,
     ) -> dict[str, Any]:
         if not isinstance(user_request, str) or not user_request.strip():
             raise ValueError("Please enter a nonempty CIA request.")
         user_request = user_request.strip()
         selected, model = self.registry.resolve(provider, model)
         numbers = ChangeSelector.parse(user_request, explicit=change_indices)
-        key = request_key(self.graph_client, self.settings, selected, user_request, model, numbers, change_list_uri)
+        def current_key() -> str | None:
+            return request_key(
+                self.graph_client, self.settings, selected, user_request, model, numbers, change_list_uri,
+                include_evidence_details=include_evidence_details,
+            )
+
+        key = current_key()
         result, status = self.cache.run(key, lambda: self._analyze_uncached(
             user_request, model=model, provider=selected.name,
             change_indices=change_indices, change_list_uri=change_list_uri,
-        ), is_current=lambda: request_key(self.graph_client, self.settings, selected, user_request, model, numbers, change_list_uri) == key)
+            include_evidence_details=include_evidence_details,
+        ), is_current=lambda: current_key() == key)
         result["cache"] = {"status": status, "hit": status in {"hit", "coalesced"}}
         if result["cache"]["hit"]:
             result["cache"]["original_usage"] = result.get("usage")
@@ -177,6 +186,8 @@ class CIAService:
         provider: str | None = None,
         change_indices: list[int] | None = None,
         change_list_uri: str | None = None,
+        *,
+        include_evidence_details: bool = True,
     ) -> dict[str, Any]:
         if not isinstance(user_request, str) or not user_request.strip():
             raise ValueError("Please enter a nonempty CIA request.")
@@ -194,7 +205,9 @@ class CIAService:
                 self.change_repository.select(list(numbers)) if numbers is not None
                 else self.change_repository.list_records()
             )
-        store = EvidenceStore(max_rows=self.settings.max_result_rows)
+        store = EvidenceStore(
+            max_rows=self.settings.max_result_rows, include_graphdb_results=include_evidence_details,
+        )
         team = self.team_factory(
             settings=self.settings, registry=self.registry, graph_client=self.graph_client,
             provider=provider, model=model, store=store,
@@ -344,16 +357,22 @@ class CIAService:
             self._require_more(final, "Final consistency check unavailable.", "Retry the final consistency check.")
         packets = store.packets
         complete = not final.get("needs_more_evidence") and not stops
-        return {
+        if include_evidence_details:
+            impact_text = self.presenter.render(final, iterations, stops)
+        else:
+            final = without_row_references(final)
+            summary = without_row_references(summary)
+            stops = without_row_references(stops)
+            correction_issues = without_row_references(correction_issues)
+            impact_text = self.presenter.render(final, iterations, stops, include_evidence_details=False)
+
+        result = {
             "provider": provider, "model": model, "request": user_request,
             "query": "\n\n".join(f"# {packet['packet_id']}\n{packet['query']}" for packet in packets if packet["source_task"] != "selected_change_context"),
-            "results": "\n\n".join(f"-- {packet['packet_id']} --\n{packet['graphdb_results']}" for packet in packets),
-            "impact": self.presenter.render(final, iterations, stops),
+            "impact": impact_text,
             "impact_json": final, "summary": summary, "early_stop_reasons": stops,
             "iterations": iterations, "evidence_packet_count": len(packets),
-            "evidence_packets": packets,
             "selected_changes": [{key: record.get(key) for key in ("uri", "list_uri", "index", "number", "type", "target_uris")} for record in records],
-            "change_sources": {record["uri"]: record.get("retrieval_queries", []) for record in records},
             "complete": complete, "analysis_status": "complete" if complete else "incomplete",
             "consistency_checked": consistency_checked,
             "retrieval_diagnostics": getattr(team, "retrieval_diagnostics", []),
@@ -363,3 +382,14 @@ class CIAService:
             "review_corrections": correction_issues,
             "agents": {"orchestrator": "active", "sparql_query_agent": "active", "change_impact_agent": "active"},
         }
+        if include_evidence_details:
+            result.update({
+                "results": "\n\n".join(f"-- {packet['packet_id']} --\n{packet['graphdb_results']}" for packet in packets),
+                "evidence_packets": packets,
+                "change_sources": {record["uri"]: record.get("retrieval_queries", []) for record in records},
+            })
+        else:
+            result["evidence_packets"] = [{
+                key: packet[key] for key in ("packet_id", "query", "source_task", "visible_row_count")
+            } for packet in packets if packet["source_task"] != "selected_change_context"]
+        return result

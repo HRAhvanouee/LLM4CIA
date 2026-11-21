@@ -204,10 +204,12 @@ You can also ask:
                 </div>
                 <span id="resultState" class="card-tag">Awaiting Query</span>
             </div>
+            {% if show_evidence_details %}
             <div class="result-toolbar">
                 <span>GraphDB Result Stream</span>
                 <span id="resultCount" class="result-count">0 RECORDS</span>
             </div>
+            {% endif %}
             <div id="impact" class="results-body">
                 <div class="placeholder">
                     <div>

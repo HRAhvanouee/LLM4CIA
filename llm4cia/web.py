@@ -80,7 +80,11 @@ def create_app(settings=None, service=None, registry=None, graph_client=None) ->
             default_provider=settings.default_provider,
             models=selected.models,
             default_model=selected.default_model,
-            ui_config={"providers": providers, "default_provider": settings.default_provider},
+            show_evidence_details=settings.show_evidence_details,
+            ui_config={
+                "providers": providers, "default_provider": settings.default_provider,
+                "show_evidence_details": settings.show_evidence_details,
+            },
         )
 
     @app.get("/providers")
@@ -191,7 +195,10 @@ def create_app(settings=None, service=None, registry=None, graph_client=None) ->
         if not selected.api_key:
             return error(f"{selected.name.upper()}_API_KEY is not configured.", 503)
         try:
-            arguments = {"user_request": prompt, "model": model_name, "provider": selected.name, "change_indices": indices}
+            arguments = {
+                "user_request": prompt, "model": model_name, "provider": selected.name,
+                "change_indices": indices, "include_evidence_details": settings.show_evidence_details,
+            }
             if change_list_uri is not None:
                 arguments["change_list_uri"] = change_list_uri
             result = service.analyze(**arguments)

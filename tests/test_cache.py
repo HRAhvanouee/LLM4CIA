@@ -87,7 +87,7 @@ def test_graph_mutation_with_equal_triple_count_invalidates_request_key(tmp_path
     provider = settings.providers['openai']
     graph = RDFLibGraphClient(Graph().parse(data='<urn:a> <urn:p> "old" .', format='turtle'))
     def key(**kwargs):
-        return request_key(graph, settings, kwargs.get('provider', provider), kwargs.get('request','Analyze change 1'), kwargs.get('model','gpt-6-sol'), kwargs.get('numbers',(1,)), kwargs.get('list_uri'))
+        return request_key(graph, settings, kwargs.get('provider', provider), kwargs.get('request','Analyze change 1'), kwargs.get('model','gpt-6-sol'), kwargs.get('numbers',(1,)), kwargs.get('list_uri'), include_evidence_details=kwargs.get('include_evidence_details', True))
     first = key()
     assert first == key()
     graph.graph.set((URIRef('urn:a'), URIRef('urn:p'), Literal('new')))
@@ -97,6 +97,7 @@ def test_graph_mutation_with_equal_triple_count_invalidates_request_key(tmp_path
     assert key(model='other-model') != baseline
     assert key(numbers=(3,)) != baseline
     assert key(list_uri='urn:list:other') != baseline
+    assert key(include_evidence_details=False) != baseline
     assert key(provider=replace(provider, api_key='different-offline-key')) != baseline
     assert request_key(object(), settings, provider, 'Analyze', 'gpt-6-sol', None, None) is None
     assert 'offline-test-secret' not in baseline

@@ -73,7 +73,8 @@ class AnalysisCache:
 
 
 def request_key(graph: Any, settings: Any, selected_provider: Any, request: str, model: str,
-                numbers: tuple[int, ...] | None, list_uri: str | None) -> str | None:
+                numbers: tuple[int, ...] | None, list_uri: str | None, *,
+                include_evidence_details: bool = True) -> str | None:
     revision = getattr(graph, "cache_token", None)
     if not settings.analysis_cache_size or not callable(revision):
         return None
@@ -82,5 +83,5 @@ def request_key(graph: Any, settings: Any, selected_provider: Any, request: str,
         return None
     value = {"graph": token, "version": analysis_version(settings, selected_provider),
              "provider": selected_provider.name, "model": model, "request": request,
-             "numbers": numbers, "list_uri": list_uri}
+             "numbers": numbers, "list_uri": list_uri, "include_evidence_details": include_evidence_details}
     return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
