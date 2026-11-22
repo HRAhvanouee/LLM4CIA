@@ -17,3 +17,9 @@ coverage.xml
 *.egg-info/
 build/
 dist/
+
+# Locally generated benchmark fixtures and report data
+/benchmark/project_cases.json
+/benchmark/project_sources.json
+/benchmark/report/*results.json
+/benchmark/report/*results.js

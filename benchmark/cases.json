@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "B01",
+      "title": "Pressure threshold adjustment",
+      "category": "parameter",
+      "request": "Change the high-pressure threshold on PressureSensor.PT101 from 3.0 to 3.4 bar.",
+      "target": "PressureSensor.PT101",
+      "local_facts": [
+        {"id": "L1", "subject": "InterlockLogic.IL101", "relation": "depends_on", "object": "PressureSensor.PT101"},
+        {"id": "L2", "subject": "Historian.H101", "relation": "monitors", "object": "PressureSensor.PT101"}
+      ],
+      "graph_facts": [
+        {"id": "G1", "subject": "PumpDrive.P101", "relation": "depends_on", "object": "InterlockLogic.IL101"},
+        {"id": "G2", "subject": "AlarmPanel.AP101", "relation": "depends_on", "object": "PressureSensor.PT101"},
+        {"id": "G3", "subject": "AuxMotor.AM101", "relation": "depends_on", "object": "PumpDrive.P101"},
+        {"id": "G4", "subject": "PressureSensor.PT101", "relation": "depends_on", "object": "PowerSupply.PS101"}
+      ],
+      "reference": {
+        "impacts": [
+          {"asset": "AlarmPanel.AP101", "kind": "direct", "evidence_ids": ["G2"]},
+          {"asset": "InterlockLogic.IL101", "kind": "direct", "evidence_ids": ["L1"]},
+          {"asset": "PumpDrive.P101", "kind": "indirect", "evidence_ids": ["L1", "G1"]}
+        ],
+        "note": "The historian uses a different relation, the motor is three hops away, and the supply is upstream of the changed sensor."
+      }
+    },
+    {
+      "id": "B02",
+      "title": "Stand-alone bench setting",
+      "category": "parameter",
+      "request": "Set the automatic timeout of CalibrationBench.CB202 to 90 seconds.",
+      "target": "CalibrationBench.CB202",
+      "local_facts": [
+        {"id": "L1", "subject": "CalibrationBench.CB202", "relation": "depends_on", "object": "BenchSupply.PS202"},
+        {"id": "L2", "subject": "CalibrationBench.CB202", "relation": "near", "object": "InspectionDesk.ID202"}
+      ],
+      "graph_facts": [
+        {"id": "G1", "subject": "BenchDisplay.BD202", "relation": "monitors", "object": "CalibrationBench.CB202"},
+        {"id": "G2", "subject": "InspectionDesk.ID202", "relation": "depends_on", "object": "BenchSupply.PS202"},
+        {"id": "G3", "subject": "Notebook.N202", "relation": "documents", "object": "CalibrationBench.CB202"}
+      ],
+      "reference": {
+        "impacts": [],
+        "note": "No downstream dependency leads to the bench. Sharing an upstream supply does not connect the bench to the desk under the scoring rule."
+      }
+    },
+    {
+      "id": "B03",
+      "title": "Fieldbus I/O module removal",
+      "category": "structural",
+      "request": "Remove IOModule.IO301 from the fieldbus assembly.",
+      "target": "IOModule.IO301",
+      "local_facts": [
+        {"id": "L1", "subject": "IOModule.IO301", "relation": "housed_in", "object": "WiringCabinet.WC301"},
+        {"id": "L2", "subject": "PackagingRobot.PR301", "relation": "depends_on", "object": "CellController.CC301"}
+      ],
+      "graph_facts": [
+        {"id": "G1", "subject": "CellController.CC301", "relation": "depends_on", "object": "IOModule.IO301"},
+        {"id": "G2", "subject": "RemoteRecorder.RR301", "relation": "depends_on", "object": "IOModule.IO301"},
+        {"id": "G3", "subject": "QualityPortal.QP301", "relation": "depends_on", "object": "RemoteRecorder.RR301"},
+        {"id": "G4", "subject": "WiringCabinet.WC301", "relation": "adjacent_to", "object": "IOModule.IO301"},
+        {"id": "G5", "subject": "ManualStation.MS301", "relation": "depends_on", "object": "PackagingRobot.PR301"}
+      ],
+      "reference": {
+        "impacts": [
+          {"asset": "CellController.CC301", "kind": "direct", "evidence_ids": ["G1"]},
+          {"asset": "RemoteRecorder.RR301", "kind": "direct", "evidence_ids": ["G2"]},
+          {"asset": "PackagingRobot.PR301", "kind": "indirect", "evidence_ids": ["G1", "L2"]},
+          {"asset": "QualityPortal.QP301", "kind": "indirect", "evidence_ids": ["G2", "G3"]}
+        ],
+        "note": "Each of two immediate consumers has a downstream consumer. The manual station is beyond the two-hop boundary."
+      }
+    },
+    {
+      "id": "B04",
+      "title": "Valve assembly replacement",
+      "category": "structural",
+      "request": "Replace ValveAssembly.V401 with a different assembly. Trace the affected assets using the dependencies of V401.",
+      "target": "ValveAssembly.V401",
+      "local_facts": [
+        {"id": "L1", "subject": "SafetyPLC.S401", "relation": "depends_on", "object": "ValveAssembly.V401"},
+        {"id": "L2", "subject": "BackupValve.BV401", "relation": "substitutes_for", "object": "ValveAssembly.V401"}
+      ],
+      "graph_facts": [
+        {"id": "G1", "subject": "BatchController.B401", "relation": "depends_on", "object": "ValveAssembly.V401"},
+        {"id": "G2", "subject": "BatchController.B401", "relation": "depends_on", "object": "SafetyPLC.S401"},
+        {"id": "G3", "subject": "TripRelay.R401", "relation": "depends_on", "object": "SafetyPLC.S401"},
+        {"id": "G4", "subject": "TripRelay.R401", "relation": "depends_on", "object": "BatchController.B401"},
+        {"id": "G5", "subject": "ValveAssembly.V401", "relation": "depends_on", "object": "BatchController.B401"}
+      ],
+      "reference": {
+        "impacts": [
+          {"asset": "BatchController.B401", "kind": "direct", "evidence_ids": ["G1"]},
+          {"asset": "SafetyPLC.S401", "kind": "direct", "evidence_ids": ["L1"]},
+          {"asset": "TripRelay.R401", "kind": "indirect", "evidence_ids": ["L1", "G3"]}
+        ],
+        "note": "The controller's direct route takes precedence over its two-hop route. The relay has two equally short proofs, and the cycle cannot turn the changed target into an impact."
+      }
+    },
+    {
+      "id": "B05",
+      "title": "Conveyor drive setting and signal",
+      "category": "composite",
+      "request": "Lower ConveyorDrive.CD501's speed limit and add a maintenance-ready signal to the same drive.",
+      "target": "ConveyorDrive.CD501",
+      "local_facts": [
+        {"id": "L1", "subject": "MotionSequencer.MS501", "relation": "depends_on", "object": "ConveyorDrive.CD501"},
+        {"id": "L2", "subject": "PalletGate.PG501", "relation": "depends_on", "object": "MotionSequencer.MS501"}
+      ],
+      "graph_facts": [
+        {"id": "G1", "subject": "MaintenanceLog.ML501", "relation": "documents", "object": "ConveyorDrive.CD501"},
+        {"id": "G2", "subject": "ConveyorDrive.CD501", "relation": "depends_on", "object": "PowerBus.PB501"},
+        {"id": "G3", "subject": "SafetyScanner.SS501", "relation": "near", "object": "PalletGate.PG501"}
+      ],
+      "reference": {
+        "impacts": [
+          {"asset": "MotionSequencer.MS501", "kind": "direct", "evidence_ids": ["L1"]},
+          {"asset": "PalletGate.PG501", "kind": "indirect", "evidence_ids": ["L1", "L2"]}
+        ],
+        "note": "The local facts already contain both scored paths. Additional rows introduce distractors without adding an impact."
+      }
+    },
+    {
+      "id": "B06",
+      "title": "Indexer control mode and output",
+      "category": "composite",
+      "request": "Update IndexerController.IC601's synchronization mode and remove its legacy completion output.",
+      "target": "IndexerController.IC601",
+      "local_facts": [
+        {"id": "L1", "subject": "GripperStation.GS601", "relation": "depends_on", "object": "TransferController.TC601"},
+        {"id": "L2", "subject": "IndexerController.IC601", "relation": "depends_on", "object": "Encoder.EN601"},
+        {"id": "L3", "subject": "OperatorPanel.OP601", "relation": "depends_on", "object": "IndexerController.IC601"}
+      ],
+      "graph_facts": [
+        {"id": "G1", "subject": "TransferController.TC601", "relation": "depends_on", "object": "IndexerController.IC601"},
+        {"id": "G2", "subject": "CellCoordinator.CC601", "relation": "depends_on", "object": "OperatorPanel.OP601"},
+        {"id": "G3", "subject": "TestConsole.TS601", "relation": "monitors", "object": "IndexerController.IC601"},
+        {"id": "G4", "subject": "CalibrationUnit.CU601", "relation": "depends_on", "object": "Encoder.EN601"}
+      ],
+      "reference": {
+        "impacts": [
+          {"asset": "OperatorPanel.OP601", "kind": "direct", "evidence_ids": ["L3"]},
+          {"asset": "TransferController.TC601", "kind": "direct", "evidence_ids": ["G1"]},
+          {"asset": "CellCoordinator.CC601", "kind": "indirect", "evidence_ids": ["L3", "G2"]},
+          {"asset": "GripperStation.GS601", "kind": "indirect", "evidence_ids": ["G1", "L1"]}
+        ],
+        "note": "The local branch through the operator panel has an unseen downstream connection, while the gripper branch is missing its first hop in local facts."
+      }
+    }
+  ]
+}

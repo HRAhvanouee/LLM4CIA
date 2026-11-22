@@ -25,7 +25,8 @@ MODEL = "gpt-6-sol"
 CONTEXT_TOKENS = 1_050_000
 MAX_OUTPUT_TOKENS = 128_000
 LONG_INPUT_THRESHOLD = 272_000
-CAP_NANODOLLARS = 10_000_000_000
+NANODOLLARS_PER_DOLLAR = 1_000_000_000
+LEGACY_LEDGER_CAP_USD = "10.000000000"
 PRICING_SOURCE = "https://developers.openai.com/api/docs/models/gpt-6-sol"
 PRICING_CHECKED = "2026-11-17"
 COUNT_FIELDS = {
@@ -41,7 +42,7 @@ REQUEST_FIELDS = COUNT_FIELDS | {
 
 
 class EvaluationBudgetError(RuntimeError):
-    """A request cannot be dispatched safely within the fixed evaluation cap."""
+    """A request cannot be dispatched safely within the authorized evaluation cap."""
 
 
 @contextmanager
@@ -77,7 +78,7 @@ def exclusive_file_lock(path: Path):
 
 
 def usd(nanodollars: int) -> str:
-    return format(Decimal(nanodollars) / Decimal(1_000_000_000), ".9f")
+    return format(Decimal(nanodollars) / Decimal(NANODOLLARS_PER_DOLLAR), ".9f")
 
 
 def cost_bound(input_tokens: int, output_tokens: int) -> int:
@@ -93,7 +94,10 @@ def cost_bound(input_tokens: int, output_tokens: int) -> int:
 class BudgetLedger:
     """One shared ledger for development, holdout, retries, and failed requests."""
 
-    def __init__(self, path: Path):
+    def __init__(self, path: Path, *, cap_usd: int = 10):
+        if type(cap_usd) is not int or cap_usd <= 0:
+            raise ValueError("The authorized evaluation cap must be positive whole USD.")
+        self._cap_usd = cap_usd
         self.path = Path(path).resolve()
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self._mutex = RLock()
@@ -106,7 +110,7 @@ class BudgetLedger:
     def _read(self) -> dict[str, Any]:
         if not self.path.exists():
             return {
-                "schema_version": 1, "cap_usd": "10.000000000", "model": MODEL,
+                "schema_version": 1, "cap_usd": LEGACY_LEDGER_CAP_USD, "model": MODEL,
                 "pricing_source": PRICING_SOURCE, "pricing_checked": PRICING_CHECKED,
                 "cost_measure": "conservative_token_cost_upper_bound_including_10_percent_regional_margin",
                 "requests": [], "counting_requests": [], "denied_requests": 0,
@@ -114,7 +118,7 @@ class BudgetLedger:
         try:
             data = json.loads(self.path.read_text(encoding="utf-8"))
             valid = (
-                data["schema_version"] == 1 and data["cap_usd"] == "10.000000000"
+                data["schema_version"] == 1 and data["cap_usd"] == LEGACY_LEDGER_CAP_USD
                 and data["model"] == MODEL and isinstance(data["requests"], list)
                 and all(type(r["charged_nanodollars"]) is int and r["charged_nanodollars"] >= 0 for r in data["requests"])
             )
@@ -131,19 +135,21 @@ class BudgetLedger:
 
     def reserve(self, case_id: str, identity: str, input_bound: int, output_bound: int, counting: str) -> str:
         amount = cost_bound(input_bound, output_bound)
+        cap = self._cap_usd * NANODOLLARS_PER_DOLLAR
         with self._locked():
             data = self._read()
             if any(r["status"] in {"reserved", "unknown_usage_reservation_retained", "bound_violation"} for r in data["requests"]):
                 raise EvaluationBudgetError("Unsettled or unknown prior usage blocks further inference.")
-            if sum(r["charged_nanodollars"] for r in data["requests"]) + amount > CAP_NANODOLLARS:
+            if sum(r["charged_nanodollars"] for r in data["requests"]) + amount > cap:
                 data["denied_requests"] += 1
                 self._write(data)
-                raise EvaluationBudgetError("The shared USD 10 evaluation budget cannot reserve another inference request.")
+                raise EvaluationBudgetError(f"The shared USD {self._cap_usd} evaluation budget cannot reserve another inference request.")
             token = uuid4().hex
             data["requests"].append({
                 "id": token, "case_id": case_id, "run_identity": identity,
                 "status": "reserved", "input_token_bound": input_bound,
                 "output_token_bound": output_bound, "counting": counting,
+                "authorization_cap_usd": usd(cap),
                 "reserved_nanodollars": amount, "charged_nanodollars": amount,
                 "usage": None,
             })
@@ -190,9 +196,10 @@ class BudgetLedger:
         with self._locked():
             data = self._read()
             charged = sum(r["charged_nanodollars"] for r in data["requests"])
+            cap = self._cap_usd * NANODOLLARS_PER_DOLLAR
             return {
-                **data, "committed_or_reserved_usd": usd(charged),
-                "remaining_usd": usd(max(0, CAP_NANODOLLARS - charged)),
+                **data, "cap_usd": usd(cap), "committed_or_reserved_usd": usd(charged),
+                "remaining_usd": usd(max(0, cap - charged)),
                 "bound_violation": any(r["status"] == "bound_violation" for r in data["requests"]),
                 "halted_for_unknown_or_pending_usage": any(r["status"] in {"reserved", "unknown_usage_reservation_retained"} for r in data["requests"]),
             }

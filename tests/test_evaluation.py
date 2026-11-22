@@ -64,6 +64,37 @@ def test_persistent_budget_denies_before_paid_transport(tmp_path):
     assert ledger.report()["denied_requests"] == 1
 
 
+def test_explicit_budget_increase_preserves_the_legacy_ledger_and_default(tmp_path):
+    path = tmp_path / "budget.json"
+    original = BudgetLedger(path)
+    tokens = (1_000_000, 100_000)
+    ticket = original.reserve("dev", "earlier-study", *tokens, "test")
+    original.settle(ticket, usage(*tokens))
+    legacy = json.loads(path.read_text(encoding="utf-8"))
+    legacy["requests"][0].pop("authorization_cap_usd")
+    path.write_text(json.dumps(legacy), encoding="utf-8")
+
+    raised = BudgetLedger(path, cap_usd=30)
+    for index in range(3):
+        ticket = raised.reserve("project", f"test-{index}", *tokens, "test")
+        raised.settle(ticket, usage(*tokens))
+    with pytest.raises(EvaluationBudgetError, match="USD 30"):
+        raised.reserve("project", "would-exceed-cap", *tokens, "test")
+    state = raised.report()
+    assert state["cap_usd"] == "30.000000000"
+    assert state["committed_or_reserved_usd"] == "28.600000000"
+    assert state["remaining_usd"] == "1.400000000"
+    assert state["requests"][0] == legacy["requests"][0]
+    assert all(row["authorization_cap_usd"] == "30.000000000" for row in state["requests"][1:])
+    assert json.loads(path.read_text(encoding="utf-8"))["cap_usd"] == legacy["cap_usd"]
+
+    reopened = BudgetLedger(path)
+    assert reopened.report()["cap_usd"] == "10.000000000"
+    assert reopened.report()["remaining_usd"] == "0.000000000"
+    with pytest.raises(EvaluationBudgetError, match="USD 10"):
+        reopened.reserve("dev", "default-still-applies", 1, 1, "test")
+
+
 def test_count_failure_and_unpriced_tools_never_dispatch_inference(tmp_path):
     paths = []
 

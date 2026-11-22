@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Paired comparisons of LLM workflows and knowledge-graph access on LLM4CIA project cases and synthetic probes.">
+  <title>LLM4CIA Architecture Benchmark</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="results.js" defer></script>
+  <script src="retrieval-results.js" defer></script>
+  <script src="discovery-results.js" defer></script>
+  <script src="pilot-results.js" defer></script>
+  <script src="report.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#design">Skip to benchmark design</a>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <a class="wordmark" href="#top" aria-label="LLM4CIA benchmark overview">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <strong>LLM4CIA</strong><span class="wordmark-divider"></span><span>Benchmark report</span>
+      </a>
+      <nav aria-label="Report sections">
+        <a href="#design">Design</a>
+        <a href="#comparison">Comparison</a>
+        <a href="#cases">Case results</a>
+        <a href="#method">Method</a>
+      </nav>
+      <a class="data-link" id="download-data" href="results.json" download>Download data</a>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="title">
+      <div class="frame hero-inner">
+        <div>
+          <p class="kicker" id="study-kicker">Engineering change impact analysis</p>
+          <h1 id="title">LLM4CIA project benchmark</h1>
+          <p class="subtitle" id="study-subtitle">The same 10 engineering change tests run through every approach, with and without graph evidence.</p>
+          <p class="hero-result" id="hero-result" hidden></p>
+        </div>
+        <dl class="study-meta" aria-label="Study summary">
+          <div><dt>Evaluation status</dt><dd id="study-status">Awaiting results file</dd></div>
+          <div><dt>Model</dt><dd id="study-model">—</dd></div>
+          <div><dt>Case set</dt><dd id="study-probes">LLM4CIA project cases</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="frame body-frame">
+      <p class="project-return" id="project-return" hidden><a href="?study=project">Return to the 60-run project benchmark</a></p>
+      <nav class="project-studies" id="project-studies" aria-label="Project benchmark experiments">
+        <a href="?study=project" id="prepared-study" aria-current="page"><strong>Prepared evidence</strong><span>Target and graph rows supplied</span></a>
+        <a href="?study=retrieval" id="retrieval-study"><strong>Find evidence</strong><span>Target supplied, graph rows retrieved</span></a>
+        <a href="?study=discovery" id="discovery-study"><strong>Discover target</strong><span>Models find the target and graph rows</span></a>
+      </nav>
+      <section id="design" aria-labelledby="design-title">
+        <div class="section-heading design-heading">
+          <h2 id="design-title">How the benchmark runs are counted</h2>
+        </div>
+        <p class="design-equation">
+          <span id="shared-tests">10 shared tests</span> <span aria-label="times">×</span>
+          <span>3 approaches</span> <span aria-label="times">×</span>
+          <span>2 graph settings</span> <span aria-label="equals">=</span>
+          <strong id="planned-runs">60 benchmark runs</strong>
+        </p>
+        <div class="panel matrix-panel">
+          <table class="design-matrix">
+            <caption class="sr-only">Three approaches, each tested without and with graph evidence. Select a cell to inspect its case runs.</caption>
+            <thead>
+              <tr><th scope="col">LLM approach</th><th scope="col">Without graph</th><th scope="col" class="matrix-graph">With graph</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Direct LLM<span id="direct-approach">One prompt · 1 request per run</span></th>
+                <td><a id="matrix-direct-no_graph" href="#cases"><strong>10 tests</strong><span>0 of 10 scored</span></a></td>
+                <td><a id="matrix-direct-kg" href="#cases"><strong>10 tests</strong><span>0 of 10 scored</span></a></td>
+              </tr>
+              <tr>
+                <th scope="row">Single agent<span id="single-approach">One role · 2 requests per run</span></th>
+                <td><a id="matrix-single-no_graph" href="#cases"><strong>10 tests</strong><span>0 of 10 scored</span></a></td>
+                <td><a id="matrix-single-kg" href="#cases"><strong>10 tests</strong><span>0 of 10 scored</span></a></td>
+              </tr>
+              <tr>
+                <th scope="row">Multi-agent<span id="multi-approach">Three roles · 3 requests per run</span></th>
+                <td><a id="matrix-multi-no_graph" href="#cases"><strong>10 tests</strong><span>0 of 10 scored</span></a></td>
+                <td><a id="matrix-multi-kg" href="#cases"><strong>10 tests</strong><span>0 of 10 scored</span></a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="design-note" id="design-evidence">Both columns receive the change request and AAS change facts. The <strong>With graph</strong> column also receives AutomationML connections.</p>
+        <p class="design-note" id="graph-catalog" hidden></p>
+        <p class="design-note">A <strong>run</strong> applies one approach and one graph setting to one test. A <strong>model request</strong> is one call to the model. The full plan <span id="request-plan-verb">uses</span> <strong id="planned-requests">120 model requests</strong>.</p>
+        <div class="panel execution-summary" id="execution-summary" hidden>
+          <h3>Execution and budget</h3>
+          <p id="execution-status"></p>
+          <dl class="execution-meters">
+            <div><dt>Inference requests recorded</dt><dd id="execution-requests">—</dd></div>
+            <div><dt>Project cost upper bound</dt><dd id="execution-cost">—</dd></div>
+            <div><dt>Shared ledger used or reserved</dt><dd id="execution-committed">—</dd></div>
+            <div><dt>Shared budget remaining</dt><dd id="execution-remaining">—</dd></div>
+          </dl>
+          <p class="execution-note">The shared ledger includes this benchmark and previous evaluation requests. Costs are conservative, usage-based estimates.</p>
+          <p class="execution-note" id="execution-incomplete" hidden></p>
+        </div>
+      </section>
+      <section id="comparison" aria-labelledby="comparison-title">
+        <div class="section-heading comparison-heading">
+          <div>
+            <p class="kicker">Paired comparison</p>
+            <h2 id="comparison-title">What changes with graph evidence?</h2>
+          </div>
+          <div class="field metric-field">
+            <label for="metric">Chart metric</label>
+            <select id="metric">
+              <option value="f1" id="f1-option">Topology F1</option>
+              <option value="target_correct" id="target-metric" hidden disabled>Target accuracy</option>
+              <option value="exact_match">Exact match</option>
+              <option value="precision" id="precision-option">Endpoint precision</option>
+              <option value="recall" id="recall-option">Endpoint recall</option>
+              <option value="evidence_valid_rate">Evidence validity</option>
+              <option value="retrieval_recall" id="retrieval-metric" hidden disabled>Evidence retrieval coverage</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="panel chart-panel">
+          <div class="chart-top">
+            <div class="legend" aria-label="Evidence conditions">
+              <span><i class="swatch no-graph" aria-hidden="true"></i>Without graph evidence</span>
+              <span><i class="swatch kg" aria-hidden="true"></i>With graph evidence</span>
+            </div>
+            <span class="chart-unit">Mean per case · %</span>
+          </div>
+          <div class="axis" aria-hidden="true"><span></span><div><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></div><span>Graph Δ</span></div>
+          <div id="paired-chart" class="chart-body" aria-live="polite"></div>
+          <noscript><p class="chart-note">Enable JavaScript to display the benchmark results. The data file is available for download.</p></noscript>
+          <p class="chart-note" id="metric-description">Topology F1 balances precision and recall for the expected set of assets and their hop distances.</p>
+        </div>
+
+        <div class="finding" id="finding">
+          <div class="finding-accent" aria-hidden="true"></div>
+          <div>
+            <p class="kicker" id="finding-label">Reading the chart</p>
+            <p id="finding-text">Each comparison uses the same cases on both sides. A difference is shown when both evidence conditions have a scored result.</p>
+            <p id="architecture-finding" hidden></p>
+          </div>
+        </div>
+
+        <div class="experiment-section" id="experiment-comparison" hidden>
+          <h3 id="experiment-title">Prepared evidence vs. evidence found by the model</h3>
+          <p class="experiment-intro" id="experiment-intro">Topology F1 with graph access in both experiments. Each row uses cases scored in both experiments for that approach.</p>
+          <div class="panel chart-panel" role="region" aria-labelledby="experiment-title">
+            <div class="chart-top">
+              <div class="legend" aria-label="Graph evidence experiments">
+                <span><i class="swatch prepared" aria-hidden="true"></i>Prepared evidence + graph</span>
+                <span><i class="swatch retrieval" aria-hidden="true"></i>Find evidence + graph</span>
+                <span id="discovery-series" hidden><i class="swatch discovery" aria-hidden="true"></i>Discover target + graph</span>
+              </div>
+              <span class="chart-unit">Mean per case · %</span>
+            </div>
+            <div class="axis" aria-hidden="true"><span></span><div><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></div><span>Difference</span></div>
+            <div id="experiment-chart" class="chart-body"></div>
+            <p class="chart-note" id="experiment-note">Jointly scored cases are required for a comparison. Differences are shown in percentage points (pp).</p>
+          </div>
+        </div>
+
+        <div class="architecture-section" aria-labelledby="architecture-title">
+          <h3 id="architecture-title">How do the three architectures compare?</h3>
+          <p>Each chart uses the cases with a score from all three architectures under its evidence condition.</p>
+          <div class="architecture-grid" id="architecture-charts" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="configurations" aria-labelledby="configurations-title">
+        <div class="section-heading">
+          <div>
+            <p class="kicker">Configuration results</p>
+            <h2 id="configurations-title">Quality and execution</h2>
+            <p class="section-intro">Quality metrics average scored results within each configuration. Request and cost totals include recorded attempts.</p>
+          </div>
+        </div>
+        <div class="panel table-panel" role="region" tabindex="0" aria-labelledby="configurations-title">
+          <table>
+            <caption class="sr-only">Aggregate scores and resource use by architecture and evidence condition</caption>
+            <thead><tr><th scope="col">Architecture</th><th scope="col">Graph</th><th scope="col" class="numeric">Scored / planned</th><th scope="col" class="numeric" id="aggregate-f1">Topology F1</th><th scope="col" class="numeric">Exact match</th><th scope="col" class="numeric">Mean latency</th><th scope="col" class="numeric">Requests</th><th scope="col" class="numeric">Cost upper bound</th><th scope="col" class="numeric" id="aggregate-lookups" hidden>Graph lookups</th><th scope="col" class="numeric" id="aggregate-coverage" hidden>Mean retrieval coverage</th><th scope="col" class="numeric" id="aggregate-target" hidden>Target accuracy</th></tr></thead>
+            <tbody id="configuration-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="cases" aria-labelledby="cases-title" tabindex="-1">
+        <div class="section-heading cases-heading">
+          <div>
+            <p class="kicker">Run-level results</p>
+            <h2 id="cases-title">Inspect the cases</h2>
+          </div>
+          <div class="filters" aria-label="Case filters">
+            <div class="field"><label for="architecture-filter">Architecture</label><select id="architecture-filter"><option value="all">All architectures</option><option value="direct">Direct LLM</option><option value="single">Single agent</option><option value="multi">Multi-agent</option></select></div>
+            <div class="field"><label for="evidence-filter">Graph evidence</label><select id="evidence-filter"><option value="all">Both conditions</option><option value="no_graph">Without graph</option><option value="kg">With graph</option></select></div>
+            <div class="field"><label for="outcome-filter">Outcome</label><select id="outcome-filter"><option value="all">All outcomes</option><option value="scored">Scored</option><option value="error">Error</option><option value="budget_blocked">Budget blocked</option><option value="not_run">Not run</option></select></div>
+          </div>
+        </div>
+        <div class="panel table-panel" role="region" tabindex="0" aria-labelledby="cases-title">
+          <table>
+            <caption class="sr-only">Individual case and configuration outcomes</caption>
+            <thead><tr><th scope="col">Case</th><th scope="col">Architecture</th><th scope="col">Graph</th><th scope="col">Outcome</th><th scope="col" class="numeric" id="case-f1">Topology F1</th><th scope="col" class="numeric" id="case-count-label">Endpoint counts</th><th scope="col" class="numeric">Requests</th><th scope="col" class="numeric">Latency</th><th scope="col" class="numeric" id="case-lookups" hidden>Graph lookups</th><th scope="col" class="numeric" id="case-coverage" hidden>Retrieval coverage</th><th scope="col" class="numeric" id="case-target" hidden>Target accuracy</th></tr></thead>
+            <tbody id="case-rows"></tbody>
+          </table>
+        </div>
+        <p class="table-note" id="visible-cases" aria-live="polite"></p>
+      </section>
+
+      <section id="source-audit" aria-labelledby="source-audit-title" hidden>
+        <div class="section-heading">
+          <div><p class="kicker">Offline source audit</p><h2 id="source-audit-title">The 10 selected project cases</h2></div>
+          <a class="method-link" href="../project_sources.json">Inspect source provenance</a>
+        </div>
+        <div class="panel chart-panel source-panel">
+          <h3 id="source-availability">Endpoints with a provable path in the available facts</h3>
+          <div id="source-bars" class="source-bars"></div>
+          <p class="chart-note" id="source-note"></p>
+        </div>
+        <div class="panel table-panel source-table" role="region" tabindex="0" aria-labelledby="source-audit-title">
+          <table>
+            <caption class="sr-only">Selected source cases and reference endpoint counts</caption>
+            <thead><tr><th scope="col">Case</th><th scope="col">Category</th><th scope="col" class="numeric">AAS facts</th><th scope="col" class="numeric">AML connections</th><th scope="col" class="numeric">One-hop endpoints</th><th scope="col" class="numeric">Two-hop endpoints</th></tr></thead>
+            <tbody id="source-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="method" aria-labelledby="method-title">
+        <div class="section-heading">
+          <div><p class="kicker">Study design</p><h2 id="method-title">Method and interpretation</h2></div>
+          <a class="method-link" href="../README.md">Read the full protocol</a>
+        </div>
+        <div class="method-grid">
+          <article class="panel method-panel">
+            <h3>Architecture factor</h3>
+            <dl class="method-list">
+              <div><dt>Direct LLM</dt><dd id="method-direct">One prompt uses the full authorized evidence and returns the analysis.</dd></div>
+              <div><dt>Single agent</dt><dd id="method-single">One solver selects focus assets for a bounded fact lookup, then answers using the focused rows and full authorized evidence.</dd></div>
+              <div><dt>Multi-agent</dt><dd id="method-multi">A planner proposes a plan, a query role selects focus assets for the same lookup, and an analyzer answers from the plan, focused rows, and full authorized evidence.</dd></div>
+            </dl>
+            <p id="method-shared">The model and impact scoring rule are shared. Within each evidence condition, all architectures have access to the same facts.</p>
+          </article>
+          <article class="panel method-panel">
+            <h3>Evidence factor</h3>
+            <dl class="method-list">
+              <div><dt>Without graph</dt><dd id="method-local">Uses the original change request, resolved target, and AAS source facts.</dd></div>
+              <div><dt>With graph</dt><dd id="method-graph">Adds scoped AutomationML RDF relationships to the same starting input.</dd></div>
+            </dl>
+            <p id="method-evidence-scope">This contrast measures the contribution of access to additional knowledge-graph evidence. A same-facts text-versus-RDF experiment would answer a different question.</p>
+          </article>
+          <article class="panel method-panel">
+            <h3>Reference and scoring</h3>
+            <p id="method-reference">Each typed AutomationML InternalLink connects the owning assets of two interfaces. The reference uses those connections in either direction and labels each asset by its shortest distance from the target, one or two links away.</p>
+            <p id="method-scores">Topology F1 compares asset–distance pairs. Exact match also requires the correct target. Evidence validity checks whether the cited visible facts establish the claimed path.</p>
+          </article>
+          <article class="panel method-panel">
+            <h3>Interpretation limits</h3>
+            <p id="method-limits">The project study measures recovery of linked assets in a topology screen. Functional dependencies, engineering consequences, and plant-wide generalization require additional evidence and expert labels.</p>
+            <p>Failed or unrun configurations have no quality score. The paired chart uses only jointly scored cases and displays the sample size for every contrast.</p>
+            <p>Reported cost is a conservative usage-based upper bound with a 10% margin. It covers this benchmark.</p>
+          </article>
+        </div>
+      </section>
+      <aside class="pilot-note" id="pilot-note" aria-label="Synthetic pilot">
+        <a href="?study=pilot">View the synthetic pilot</a>
+        <p>A rehearsal on six made-up examples. Its 36 runs are separate from the project experiments.</p>
+      </aside>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="frame footer-inner">
+      <div><strong>LLM4CIA</strong><span>Architecture benchmark</span></div>
+      <p id="provenance">Provenance appears when benchmark data is available.</p>
+    </div>
+  </footer>
+</body>
+</html>
