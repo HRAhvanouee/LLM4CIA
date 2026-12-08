@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Paired comparisons of LLM workflows and knowledge-graph access on LLM4CIA project cases and synthetic probes.">
+  <title>Change Impact Analysis | LLM4CIA</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="overview.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#design">Skip to benchmark results</a>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <a class="wordmark" href="#top" aria-label="LLM4CIA benchmark overview">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <strong>LLM4CIA</strong><span class="wordmark-divider"></span><span>Benchmark report</span>
+      </a>
+      <nav aria-label="Report sections">
+        <a href="#design">Run matrix</a>
+        <a href="#comparison">Comparison</a>
+        <a href="runs/" id="runs-link">Run-level results</a>
+      </nav>
+      <a class="data-link" id="download-data" href="#download-data" download>Download metrics</a>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="title">
+      <div class="frame hero-inner">
+        <div>
+          <p class="kicker" id="study-kicker">LLM4CIA project benchmark</p>
+          <h1 id="title">Change Impact Analysis</h1>
+          <p class="subtitle" id="study-subtitle">Compare three approaches for identifying a changed asset and recovering its one- and two-hop connections.</p>
+          <p class="hero-result" id="hero-result" hidden></p>
+        </div>
+        <dl class="study-meta" aria-label="Study summary">
+          <div><dt>Evaluation status</dt><dd id="study-status">Awaiting results file</dd></div>
+          <div><dt>Model</dt><dd id="study-model">—</dd></div>
+          <div><dt>Case set</dt><dd id="study-probes">LLM4CIA project cases</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="frame body-frame">
+      <p class="project-return" id="project-return" hidden><a href="./">Return to Change Impact Analysis</a></p>
+      <section id="design" aria-labelledby="design-title">
+        <div class="section-heading design-heading">
+          <h2 id="design-title">How the benchmark runs are counted</h2>
+        </div>
+        <p class="design-equation">
+          <span id="shared-tests">10 shared tests</span> <span aria-label="times">×</span>
+          <span>3 approaches</span> <span aria-label="times">×</span>
+          <span>2 graph settings</span> <span aria-label="equals">=</span>
+          <strong id="planned-runs">60 benchmark runs</strong>
+        </p>
+        <div class="panel matrix-panel">
+          <table class="design-matrix">
+            <caption class="sr-only">Three approaches, each tested without and with graph evidence. Select a cell to inspect its case runs.</caption>
+            <thead>
+              <tr><th scope="col">LLM approach</th><th scope="col">Without graph</th><th scope="col" class="matrix-graph">With graph</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Direct LLM<span id="direct-approach">One prompt · 1 request per run</span></th>
+                <td><a id="matrix-direct-no_graph" href="runs/"><strong>10 tests</strong><span>0 of 10 scored</span></a></td>
+                <td><a id="matrix-direct-kg" href="runs/"><strong>10 tests</strong><span>0 of 10 scored</span></a></td>
+              </tr>
+              <tr>
+                <th scope="row">Single agent<span id="single-approach">One role · 2 requests per run</span></th>
+                <td><a id="matrix-single-no_graph" href="runs/"><strong>10 tests</strong><span>0 of 10 scored</span></a></td>
+                <td><a id="matrix-single-kg" href="runs/"><strong>10 tests</strong><span>0 of 10 scored</span></a></td>
+              </tr>
+              <tr>
+                <th scope="row">Multi-agent<span id="multi-approach">Three roles · 3 requests per run</span></th>
+                <td><a id="matrix-multi-no_graph" href="runs/"><strong>10 tests</strong><span>0 of 10 scored</span></a></td>
+                <td><a id="matrix-multi-kg" href="runs/"><strong>10 tests</strong><span>0 of 10 scored</span></a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="design-note" id="design-evidence">Both columns receive the change request and AAS change facts. The <strong>With graph</strong> column also receives AutomationML connections.</p>
+        <p class="design-note" id="graph-catalog" hidden></p>
+        <p class="design-note" id="cohort-scope" hidden></p>
+        <p class="design-note">A <strong>run</strong> applies one approach and one graph setting to one test. A <strong>model request</strong> is one call to the model. The full plan <span id="request-plan-verb">uses</span> <strong id="planned-requests">120 model requests</strong>.</p>
+        <div class="panel execution-summary" id="execution-summary" hidden>
+          <h3>Execution summary</h3>
+          <p id="execution-status"></p>
+          <dl class="execution-meters">
+            <div><dt>Inference requests recorded</dt><dd id="execution-requests">—</dd></div>
+          </dl>
+          <p class="execution-note" id="execution-incomplete" hidden></p>
+          <p class="execution-note" id="coverage-status" hidden></p>
+        </div>
+      </section>
+      <section id="comparison" aria-labelledby="comparison-title">
+        <div class="section-heading comparison-heading">
+          <div>
+            <p class="kicker">Paired comparison</p>
+            <h2 id="comparison-title">What changes with graph evidence?</h2>
+          </div>
+          <div class="field metric-field">
+            <label for="metric">Chart metric</label>
+            <select id="metric">
+              <option value="f1" id="f1-option">Compromise between different metrics</option>
+              <option value="target_correct" id="target-metric" hidden disabled>Target accuracy</option>
+              <option value="exact_match">Exact match</option>
+              <option value="precision" id="precision-option">Endpoint precision</option>
+              <option value="recall" id="recall-option">Endpoint recall</option>
+              <option value="evidence_valid_rate">Evidence validity</option>
+              <option value="retrieval_recall" id="retrieval-metric" hidden disabled>Evidence retrieval coverage</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="panel chart-panel">
+          <div class="chart-top">
+            <div class="legend" aria-label="Evidence conditions">
+              <span><i class="swatch no-graph" aria-hidden="true"></i>Without graph evidence</span>
+              <span><i class="swatch kg" aria-hidden="true"></i>With graph evidence</span>
+            </div>
+            <span class="chart-unit">Mean per case · %</span>
+          </div>
+          <div class="axis" aria-hidden="true"><span></span><div><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></div><span>Graph Δ</span></div>
+          <div id="paired-chart" class="chart-body" aria-live="polite"></div>
+          <noscript><p class="chart-note">Enable JavaScript to display benchmark results.</p></noscript>
+          <p class="chart-note" id="metric-description">Compromise between different metrics balances precision and recall for the expected set of assets and their hop distances.</p>
+        </div>
+
+        <div class="finding" id="finding">
+          <div class="finding-accent" aria-hidden="true"></div>
+          <div>
+            <p class="kicker" id="finding-label">Reading the chart</p>
+            <p id="finding-text">Each comparison uses the same cases on both sides. A difference is shown when both evidence conditions have a scored result.</p>
+            <p id="architecture-finding" hidden></p>
+          </div>
+        </div>
+
+        <div class="architecture-section" aria-labelledby="architecture-title">
+          <h3 id="architecture-title">How do the three architectures compare?</h3>
+          <p>Each chart uses the cases with a score from all three architectures under its evidence condition.</p>
+          <div class="architecture-grid" id="architecture-charts" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="configurations" aria-labelledby="configurations-title">
+        <div class="section-heading">
+          <div>
+            <p class="kicker">Configuration results</p>
+            <h2 id="configurations-title">Quality and execution</h2>
+            <p class="section-intro">Each quality metric shows how many outcomes contribute to its mean. A dash marks an unavailable measurement. Request totals include recorded inference attempts.</p>
+          </div>
+        </div>
+        <div class="panel table-panel" role="region" tabindex="0" aria-labelledby="configurations-title">
+          <table>
+            <caption class="sr-only">Aggregate scores and resource use by architecture and evidence condition</caption>
+            <thead><tr><th scope="col">Architecture</th><th scope="col">Graph</th><th scope="col" class="numeric" id="aggregate-status">Inference / planned</th><th scope="col" class="numeric" id="aggregate-f1">Compromise between different metrics</th><th scope="col" class="numeric">Exact match</th><th scope="col" class="numeric">Mean latency</th><th scope="col" class="numeric">Requests</th><th scope="col" class="numeric" id="aggregate-lookups" hidden>Graph lookups</th><th scope="col" class="numeric" id="aggregate-coverage" hidden>Mean retrieval coverage</th><th scope="col" class="numeric" id="aggregate-target" hidden>Target accuracy</th></tr></thead>
+            <tbody id="configuration-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="source-audit" aria-labelledby="source-audit-title" hidden>
+        <div class="section-heading">
+          <div><p class="kicker">Offline source audit</p><h2 id="source-audit-title">Project source scenarios</h2></div>
+        </div>
+        <div class="panel chart-panel source-panel">
+          <h3 id="source-availability">Endpoints with a provable path in the available facts</h3>
+          <div id="source-bars" class="source-bars"></div>
+          <p class="chart-note" id="source-note"></p>
+        </div>
+        <div class="panel table-panel source-table" role="region" tabindex="0" aria-labelledby="source-audit-title" aria-describedby="source-note">
+          <table>
+            <caption class="sr-only">Selected source cases and reference endpoint counts</caption>
+            <thead><tr><th scope="col">Case</th><th scope="col">Category</th><th scope="col">Reference scope</th><th scope="col" class="numeric">AAS facts</th><th scope="col" class="numeric">AML connections</th><th scope="col" class="numeric">One-hop endpoints</th><th scope="col" class="numeric">Two-hop endpoints</th></tr></thead>
+            <tbody id="source-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="pilot-note" id="pilot-note" aria-label="Synthetic pilot">
+        <a href="?study=pilot">View the synthetic pilot</a>
+        <p>A rehearsal on six made-up examples. Its 36 runs are separate from the project experiments.</p>
+      </aside>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="frame footer-inner">
+      <div><strong>LLM4CIA</strong><span>Architecture benchmark</span></div>
+      <p id="provenance">Provenance appears when benchmark data is available.</p>
+    </div>
+  </footer>
+</body>
+</html>

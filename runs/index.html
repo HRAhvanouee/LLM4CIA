@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Browse benchmark cases and individual run results by approach, graph setting, and outcome.">
+  <title>Case results | LLM4CIA</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="runs.css">
+  <script src="runs.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#runs-title">Skip to case results</a>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <a class="wordmark" href="../" data-overview-link aria-label="LLM4CIA benchmark overview">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <strong>LLM4CIA</strong><span class="wordmark-divider"></span><span>Benchmark report</span>
+      </a>
+      <nav aria-label="Results navigation">
+        <a href="../" data-overview-link>Overview</a>
+        <a href="./" id="cases-link" aria-current="page">Case results</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="frame hero-inner runs-hero">
+        <div>
+          <p class="kicker" id="study-name">Change Impact Analysis</p>
+          <h1 id="page-title">Run-level results</h1>
+          <p id="study-subtitle">Inspect individual project cases across all six workflow settings.</p>
+        </div>
+      </div>
+    </section>
+    <div class="frame body-frame">
+      <section aria-labelledby="runs-title">
+        <div class="section-heading runs-heading">
+          <h2 id="runs-title" tabindex="-1">Inspect the cases</h2>
+          <div class="filters" aria-label="Run filters">
+            <div class="field">
+              <label for="case-filter">Case</label>
+              <select id="case-filter"><option value="all">All cases</option></select>
+            </div>
+            <div class="field">
+              <label for="architecture-filter">Approach</label>
+              <select id="architecture-filter">
+                <option value="all">All approaches</option><option value="direct">Direct LLM</option>
+                <option value="single">Single agent</option><option value="multi">Multi-agent</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="evidence-filter">Graph</label>
+              <select id="evidence-filter">
+                <option value="all">Both settings</option><option value="no_graph">Without graph</option>
+                <option value="kg">With graph</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="outcome-filter">Outcome</label>
+              <select id="outcome-filter">
+                <option value="all">All outcomes</option><option value="scored">Endpoint score available</option>
+                <option value="unscored">Completed without endpoint score</option>
+                <option value="evidence_gap">Evidence gap reported</option><option value="error">Error</option>
+                <option value="stopped">Stopped</option><option value="not_inferred">Did not reach inference</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="panel table-panel runs-table-panel" role="region" aria-labelledby="runs-title" tabindex="0">
+          <table class="runs-table" id="runs-table">
+            <caption class="sr-only">Individual case and configuration outcomes</caption>
+            <thead>
+              <tr>
+                <th scope="col">Case</th><th scope="col">Approach</th><th scope="col">Graph</th>
+                <th scope="col">Outcome</th><th scope="col" class="numeric runs-metric">Compromise between different metrics</th>
+                <th scope="col" class="numeric" id="counts-heading">Endpoint counts</th>
+                <th scope="col" class="numeric">Requests</th><th scope="col" class="numeric">Latency</th>
+                <th scope="col" class="numeric" data-discovery-column>Graph tools</th>
+                <th scope="col" class="numeric" data-discovery-column>Retrieval coverage</th>
+                <th scope="col" data-discovery-column>Target</th>
+              </tr>
+            </thead>
+            <tbody id="run-rows"><tr><td class="empty-table" colspan="11">Loading case results…</td></tr></tbody>
+          </table>
+        </div>
+        <div class="runs-footer">
+          <p class="table-note" id="run-range" aria-live="polite"></p>
+          <nav class="runs-pagination" aria-label="Run pages" id="pagination" hidden>
+            <button id="previous-page" type="button">Previous</button>
+            <span id="page-label" aria-live="polite"></span>
+            <button id="next-page" type="button">Next</button>
+          </nav>
+        </div>
+        <p class="table-note runs-definition" id="metric-note">The score balances precision and recall for verified target–asset–distance results. Target checks the exact canonical identifier or set of identifiers. A dash marks an unavailable reference or measurement.</p>
+        <noscript><p class="table-note">Enable JavaScript to browse the recorded runs.</p></noscript>
+      </section>
+    </div>
+  </main>
+  <footer class="footer"><div class="frame footer-inner"><div><strong>LLM4CIA</strong><span>Architecture benchmark</span></div></div></footer>
+</body>
+</html>
