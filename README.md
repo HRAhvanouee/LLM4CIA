@@ -89,6 +89,36 @@ descriptions and author attribution. The reported checks cover source,
 coverage, and citations. Expert impact annotations are needed to measure
 engineering accuracy.
 
+## Architecture benchmark
+
+[Interactive results dashboard](https://darvishiyan.github.io/llm4cia-benchmark/) ·
+[Benchmark report (PDF)](docs/LLM4CIA-benchmark.pdf)
+
+The benchmark compares Direct LLM, Single agent, and Multi-agent workflows with
+and without access to the AutomationML knowledge graph. All six configurations
+used `gpt-6-sol` and evaluated the same 48 engineering-change scenarios. All
+288 runs reached inference and issued 891 model requests. Of those runs, 165
+had an endpoint score, 110 returned answers without an eligible reference,
+and 13 ended in an execution error.
+
+The table uses the same 20 scenarios with scores in all six configurations.
+
+| Workflow | Endpoint F1 without KG | Endpoint F1 with KG | Target accuracy without KG | Target accuracy with KG |
+| --- | ---: | ---: | ---: | ---: |
+| Direct LLM | 35.0% | 73.9% | 0% | 70% |
+| Single agent | 35.0% | 90.5% | 0% | 80% |
+| Multi-agent | 35.0% | 80.5% | 0% | 80% |
+
+Endpoint F1 measures recovery of assets one or two links away in the pre-change
+AutomationML model. Target accuracy requires the full set of changed assets.
+Evaluating downstream engineering consequences requires independently validated
+reference impacts.
+
+The [benchmark suite branch](https://github.com/HRAhvanouee/LLM4CIA/blob/benchmark/evaluation-suite/benchmark/README.md)
+contains the runner, scoring code, and report interface for the original
+10-scenario development experiments and the separate synthetic pilot. The
+dashboard and PDF report summarize the expanded 48-scenario benchmark.
+
 ## Manuscript and contact
 
 *Agentic LLM-Driven Engineering Change Impact Analysis across Engineering
