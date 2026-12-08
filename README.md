@@ -123,7 +123,7 @@ dashboard summarizes the expanded 48-scenario benchmark.
 
 *Agentic LLM-Driven Engineering Change Impact Analysis across Engineering
 Toolchains Using Semantic Knowledge Graphs*, by Hesam Rezaee Ahvanouee,
-Sina Namaki Araghi, Marcel Auer, Mohammad Hossein Rimaz, Mike Barth, and
+Sina Namaki Araghi, Hesam Darvishiyan, Marcel Auer, Mike Barth, and
 Alexander Fay.
 
 For research questions or queries about reuse of the code, manuscript, or
