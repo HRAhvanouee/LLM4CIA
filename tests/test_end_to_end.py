@@ -18,8 +18,8 @@ from llm4cia.web import create_app
     ((1,), True), ((1,), False), ((2,), False), ((3,), False), ((1, 3), False), ((3, 1), False),
 ])
 def test_real_turtle_subset_flows_through_all_application_layers(tmp_path, numbers, show_details):
-    root = Path(__file__).resolve().parents[1]
-    graph = RDFLibGraphClient.from_files([root / name for name in ("AML.ttl", "EC.ttl", "KG_links.ttl")])
+    rdf = Path(__file__).resolve().parents[1] / "rdf"
+    graph = RDFLibGraphClient.from_files([rdf / name for name in ("AML.ttl", "EC.ttl", "KG_links.ttl")])
     repository = AASChangeRepository(graph)
     records = repository.select(list(numbers))
     settings = Settings.from_env(tmp_path, environ={

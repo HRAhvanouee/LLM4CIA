@@ -249,8 +249,8 @@ def test_real_turtle_selected_change_context_has_identical_facts_references_and_
     from llm4cia.graph import RDFLibGraphClient
     from llm4cia.service import CIAService
 
-    root = Path(__file__).resolve().parents[1]
-    graph = RDFLibGraphClient.from_files([root/name for name in ("AML.ttl", "EC.ttl", "KG_links.ttl")])
+    rdf = Path(__file__).resolve().parents[1] / "rdf"
+    graph = RDFLibGraphClient.from_files([rdf / name for name in ("AML.ttl", "EC.ttl", "KG_links.ttl")])
     records = AASChangeRepository(graph).select([1, 3])
     settings = Settings.from_env(tmp_path, environ={})
     service = CIAService(settings, object(), graph)

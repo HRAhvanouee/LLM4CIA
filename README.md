@@ -36,7 +36,7 @@ Set a credential for the provider you want to use in `.env.local` and select
 that provider and model in the interface. The example uses `OPENAI_API_KEY`
 for OpenAI and `KICONNECT_API_KEY` for KI:connect.
 
-- The example loads the three checked-in Turtle graphs. To use a remote
+- The example loads the three Turtle graphs in `rdf/`. To use a remote
   repository, clear `GRAPH_FILES` and set `GRAPHDB_ENDPOINT`.
 - Change numbers are one-based and use explicit AAS list indices. For
   example, `1, 3` selects records with `aas:index` values 0 and 2. The change
@@ -58,7 +58,8 @@ run `python scripts/run_analysis.py --help`.
 | `scripts/` | Command-line analysis and scenario evaluation |
 | `tests/` | Offline software regression and integration tests |
 | `evaluation/` | Scenario manifest, evaluation protocol, and results summaries |
-| `docs/` | Architecture, data guide, manuscript, and figures |
+| `rdf/` | Turtle graphs, engineering-change scenarios, and input workbook |
+| `docs/` | Architecture, data guide, and figures |
 
 The [data guide](docs/datasets.md) describes the checked-in graph and scenario
 files. The [architecture guide](docs/architecture.md) describes the request
@@ -123,8 +124,7 @@ dashboard summarizes the expanded 48-scenario benchmark.
 *Agentic LLM-Driven Engineering Change Impact Analysis across Engineering
 Toolchains Using Semantic Knowledge Graphs*, by Hesam Rezaee Ahvanouee,
 Sina Namaki Araghi, Marcel Auer, Mohammad Hossein Rimaz, Mike Barth, and
-Alexander Fay. [Manuscript PDF](docs/LLM4CIA.pdf) ·
-[Markdown reading copy](docs/LLM4CIA_PAPER.md)
+Alexander Fay.
 
 For research questions or queries about reuse of the code, manuscript, or
 dataset, contact [Hesam Rezaee Ahvanouee](mailto:hesam.rezaeeahvanouee@rub.de)

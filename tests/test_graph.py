@@ -125,8 +125,8 @@ def test_local_files_report_parse_or_missing_sources(tmp_path):
 
 
 def test_real_turtle_union_crosslinks():
-    root = Path(__file__).resolve().parents[1]
-    graph = RDFLibGraphClient.from_files([root / name for name in ('AML.ttl', 'EC.ttl', 'KG_links.ttl')])
+    rdf = Path(__file__).resolve().parents[1] / 'rdf'
+    graph = RDFLibGraphClient.from_files([rdf / name for name in ('AML.ttl', 'EC.ttl', 'KG_links.ttl')])
     result = graph.execute('''SELECT ?source ?target ?name WHERE {
       ?source ex:refersToAMLElement ?target .
       ?target a aml:InternalElement ; aml:hasName ?name .

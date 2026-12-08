@@ -27,6 +27,10 @@ KICONNECT_DEFAULT_MODEL = "its-sl-ai-gpt-6-sol"
 # Configurable rather than inferred from an account's /models response.
 OPENAI_MODELS = ("gpt-6-sol", "gpt-5.5", "gpt-5.4-mini")
 OPENAI_DEFAULT_MODEL = "gpt-6-sol"
+_LEGACY_GRAPH_FILES = frozenset({
+    Path("AML.ttl"), Path("EC.ttl"), Path("KG_links.ttl"),
+    *(Path("RDF-based EC Senarios") / f"EC{number:02d}.ttl" for number in range(1, 49)),
+})
 
 
 class ConfigurationError(ValueError):
@@ -105,6 +109,17 @@ def _boolean(values: Mapping[str, str], name: str, default: bool) -> bool:
     if value not in {"true", "false", "1", "0"}:
         raise ConfigurationError(f"{name} must be true or false.")
     return value in {"true", "1"}
+
+
+def _graph_file_path(root: Path, value: str) -> Path:
+    path = Path(value)
+    configured = root / path
+    # Existing .env files may still name the bundled graphs at their previous locations.
+    if path in _LEGACY_GRAPH_FILES and not configured.exists():
+        relocated = root / "rdf" / path.name
+        if relocated.is_file():
+            return relocated.resolve()
+    return configured.resolve()
 
 
 def _provider(
@@ -219,7 +234,7 @@ class Settings:
             paths = [item.strip() for item in graph_files_value.split(separator)]
             if any(not path for path in paths):
                 raise ConfigurationError("GRAPH_FILES must contain non-empty paths.")
-            graph_files = tuple((root / Path(path)).resolve() for path in paths)
+            graph_files = tuple(_graph_file_path(root, path) for path in paths)
 
         return cls(
             providers={

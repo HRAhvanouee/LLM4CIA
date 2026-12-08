@@ -49,8 +49,8 @@ def test_unresolved_or_unsafe_scopes_retain_agent_fallback(records):
 
 @pytest.mark.integration
 def test_real_turtle_templates_preserve_known_neighbors_and_state_metadata():
-    root = Path(__file__).resolve().parents[1]
-    graph = RDFLibGraphClient.from_files(root/name for name in ('AML.ttl','EC.ttl','KG_links.ttl'))
+    rdf = Path(__file__).resolve().parents[1] / 'rdf'
+    graph = RDFLibGraphClient.from_files(rdf / name for name in ('AML.ttl', 'EC.ttl', 'KG_links.ttl'))
     records = AASChangeRepository(graph).select([1,3])
     tasks = standard_plan(records)
     results = [graph.execute_bounded(task.query, timeout=15)['results']['bindings'] for task in tasks]

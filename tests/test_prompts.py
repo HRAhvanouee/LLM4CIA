@@ -140,8 +140,8 @@ def test_attribute_prompt_example_retains_lexical_value_type_unit_and_nested_att
 
 @pytest.mark.integration
 def test_short_connectivity_example_agrees_with_raw_fixture_adjacency():
-    root = Path(__file__).resolve().parents[1]
-    client = RDFLibGraphClient.from_files([root/name for name in ('AML.ttl','EC.ttl','KG_links.ttl')])
+    rdf = Path(__file__).resolve().parents[1] / 'rdf'
+    client = RDFLibGraphClient.from_files([rdf / name for name in ('AML.ttl', 'EC.ttl', 'KG_links.ttl')])
     aml = Namespace('https://w3id.org/hsu-aut/AutomationML#')
     graph = client.graph
     adjacency = {}

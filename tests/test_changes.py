@@ -233,8 +233,8 @@ def test_empty_fully_retrieved_relation_list_is_explicit_context():
 
 
 def test_real_turtle_first_and_third_records_resolve_correctly():
-    root = Path(__file__).resolve().parents[1]
-    graph = RDFLibGraphClient.from_files([root / name for name in ('AML.ttl', 'EC.ttl', 'KG_links.ttl')])
+    rdf = Path(__file__).resolve().parents[1] / 'rdf'
+    graph = RDFLibGraphClient.from_files([rdf / name for name in ('AML.ttl', 'EC.ttl', 'KG_links.ttl')])
     records = AASChangeRepository(graph).select([1, 3])
     assert [record['index'] for record in records] == [0, 2]
     assert [record['type'] for record in records] == ['PATCH', 'DELETE']

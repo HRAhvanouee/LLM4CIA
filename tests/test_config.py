@@ -137,6 +137,30 @@ def test_graph_files_resolve_from_project_root(tmp_path):
         Settings.from_env(tmp_path, environ={"GRAPH_FILES": "model.ttl,,changes.ttl"})
 
 
+def test_legacy_graph_paths_use_relocated_files_only_when_the_original_path_is_missing(tmp_path):
+    rdf = tmp_path / "rdf"
+    rdf.mkdir()
+    for name in ("AML.ttl", "EC.ttl", "KG_links.ttl", "custom.ttl", "EC01.ttl", "EC02.ttl", "EC49.ttl"):
+        (rdf / name).touch()
+    (tmp_path / "AML.ttl").touch()
+    legacy_scenarios = tmp_path / "RDF-based EC Senarios"
+    legacy_scenarios.mkdir()
+    (legacy_scenarios / "EC02.ttl").touch()
+    (tmp_path / ".env").write_text(
+        f"GRAPH_FILES=AML.ttl,EC.ttl,KG_links.ttl,custom.ttl,other/EC.ttl,{tmp_path / 'EC.ttl'},"
+        "RDF-based EC Senarios/EC01.ttl,RDF-based EC Senarios/EC02.ttl,RDF-based EC Senarios/EC49.ttl\n",
+        encoding="utf-8",
+    )
+
+    settings = Settings.from_env(tmp_path, environ={})
+
+    assert settings.graph_files == (
+        tmp_path / "AML.ttl", rdf / "EC.ttl", rdf / "KG_links.ttl", tmp_path / "custom.ttl",
+        tmp_path / "other/EC.ttl", tmp_path / "EC.ttl",
+        rdf / "EC01.ttl", legacy_scenarios / "EC02.ttl", legacy_scenarios / "EC49.ttl",
+    )
+
+
 def test_direct_dataclass_construction_validates_limits_and_mapping(tmp_path):
     settings = Settings.from_env(tmp_path, environ={})
     with pytest.raises(ConfigurationError):

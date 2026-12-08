@@ -1,6 +1,7 @@
 """Benchmark safety and accounting tests using synthetic data and mocked HTTP."""
 
 import json
+from pathlib import Path
 from zipfile import ZipFile
 
 import pytest
@@ -218,6 +219,49 @@ def add_synthetic_workbook(root, manifest, *, shared=False):
     runner.write_json(root / "evaluation/scenarios.json", manifest)
     write_review(root, manifest)
     return request
+
+
+@pytest.mark.parametrize("legacy_path", ["RDF-based EC Senarios/EC01.ttl", "RDF-based EC Senarios/Applied_ECs.xlsx",
+                                         "AML.ttl", "EC.ttl", "KG_links.ttl"])
+def test_frozen_sources_resolve_after_rdf_relocation(tmp_path, legacy_path):
+    source = b"frozen fixture"
+    entry = {"path": legacy_path, "sha256": runner.digest(source)}
+    relocated = tmp_path / "rdf" / Path(legacy_path).name
+    relocated.parent.mkdir()
+    relocated.write_bytes(source)
+
+    assert runner.checked_source(tmp_path, entry) == relocated
+
+    relocated.write_bytes(b"changed fixture")
+    with pytest.raises(runner.EvaluationInputError, match="missing or has changed"):
+        runner.checked_source(tmp_path, entry)
+
+
+def test_preflight_preserves_relative_iris_after_relocation(synthetic_workspace):
+    root, manifest = synthetic_workspace
+    case = manifest["cases"][0]
+    support = manifest["supporting_graphs"]
+    old_snapshot = root / "RDF-based EC Senarios" / "EC01.ttl"
+    old_snapshot.parent.mkdir()
+    case["path"] = old_snapshot.relative_to(root).as_posix()
+    old_snapshot.write_bytes((root / "case.ttl").read_bytes())
+    old_support = root / support[0]["path"]
+    relative_triple = b"\n<#relative> <urn:test:predicate> <urn:test:object> .\n"
+    for path, entry in ((old_snapshot, case), (old_support, support[0])):
+        contents = path.read_bytes() + relative_triple
+        path.write_bytes(contents)
+        entry["sha256"] = runner.digest(contents)
+    original, _, _ = runner.preflight(root, case, support, False)
+
+    relocated = root / "rdf"
+    relocated.mkdir()
+    for path in (old_snapshot, old_support, root / support[1]["path"]):
+        path.rename(relocated / path.name)
+    moved, _, _ = runner.preflight(root, case, support, False)
+
+    assert set(moved.graph) == set(original.graph)
+    for path in (old_snapshot, old_support):
+        assert (URIRef(f"{path.as_uri()}#relative"), URIRef("urn:test:predicate"), URIRef("urn:test:object")) in moved.graph
 
 
 def test_default_preflight_is_offline_and_uses_actual_metadata_index(synthetic_workspace, monkeypatch):

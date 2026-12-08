@@ -7,7 +7,7 @@ import hashlib
 import math
 import multiprocessing
 import socket
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from pathlib import Path
 from numbers import Real
 from typing import Any, Protocol, runtime_checkable
@@ -20,6 +20,14 @@ from SPARQLWrapper import JSON, POST, SPARQLWrapper
 from .query import QueryProcessor
 from .graph_worker import run_query
 from .aas_vocab import CURRENT, PREDICATES
+
+
+LEGACY_SCENARIO_DIRECTORY = Path("RDF-based EC Senarios")
+_BUNDLED_ROOT = Path(__file__).resolve().parents[1]
+_BUNDLED_SCENARIO_URIS = {
+    _BUNDLED_ROOT / "rdf" / name: (_BUNDLED_ROOT / LEGACY_SCENARIO_DIRECTORY / name).as_uri()
+    for name in (f"EC{number:02d}.ttl" for number in range(1, 49))
+}
 
 
 class GraphQueryError(RuntimeError):
@@ -124,9 +132,14 @@ class RDFLibGraphClient:
         self.query_processor = query_processor or QueryProcessor()
 
     @classmethod
-    def from_files(cls, paths: Iterable[str | Path], *, skolemize_blank_nodes: bool | None = None) -> RDFLibGraphClient:
+    def from_files(
+        cls, paths: Iterable[str | Path], *, skolemize_blank_nodes: bool | None = None,
+        public_ids: Mapping[Path, str] | None = None,
+    ) -> RDFLibGraphClient:
+        """Load Turtle streams, optionally using logical base URIs keyed by resolved paths."""
         if skolemize_blank_nodes is not None and not isinstance(skolemize_blank_nodes, bool):
             raise ValueError("skolemize_blank_nodes must be true, false or None.")
+        document_uris = {**_BUNDLED_SCENARIO_URIS, **(public_ids or {})}
         graph = Graph()
         count = 0
         sources = []
@@ -138,7 +151,7 @@ class RDFLibGraphClient:
                 # Parse an open stream with an explicit format. No path or URL
                 # is handed to RDFLib's remote-loading input source resolver.
                 with path.open("rb") as source:
-                    graph.parse(source=source, format="turtle", publicID=path.as_uri())
+                    graph.parse(source=source, format="turtle", publicID=document_uris.get(path, path.as_uri()))
             except Exception as exc:
                 raise GraphQueryError(f"Could not parse local Turtle source: {path.name}") from exc
             count += 1

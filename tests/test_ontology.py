@@ -12,8 +12,8 @@ from llm4cia.graph import RDFLibGraphClient
 
 @pytest.fixture(scope='module')
 def real_graph():
-    root = Path(__file__).resolve().parents[1]
-    return RDFLibGraphClient.from_files([root / name for name in ('AML.ttl', 'EC.ttl', 'KG_links.ttl')])
+    rdf = Path(__file__).resolve().parents[1] / 'rdf'
+    return RDFLibGraphClient.from_files([rdf / name for name in ('AML.ttl', 'EC.ttl', 'KG_links.ttl')])
 
 
 def ec_example(heading):

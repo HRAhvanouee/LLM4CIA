@@ -136,10 +136,6 @@ SPARQL cannot use updates, SERVICE, or FROM to access arbitrary datasets.
    variance, latency, and inference usage. Hold the model fixed for algorithm
    and prompt ablations, then compare models with the same inputs and settings.
 
-The source transcription in `LLM4CIA_PAPER.md` is preserved as a faithful copy;
-this report is the implementation assessment, not a silent rewrite of the
-authors' manuscript.
-
 ## Uncertainty is a valid result
 
 A real graph neighbor with a verified citation can have an effect marked

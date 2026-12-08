@@ -120,7 +120,7 @@ def test_local_anchor_policy_accepts_repeated_anchors_and_finite_paths(processor
 def test_actual_link_subgraph_exposes_lost_union_target_and_local_values_fix(processor):
     aml = Namespace('https://w3id.org/hsu-aut/AutomationML#')
     root = Path(__file__).resolve().parents[1]
-    source = Graph().parse(root / 'AML.ttl', format='turtle')
+    source = Graph().parse(root / 'rdf' / 'AML.ttl', format='turtle')
     link = sorted(source.subjects(RDF.type, aml.InternalLink))[0]
     side_a, side_b = source.value(link, aml.hasRefPartnerSideA), source.value(link, aml.hasRefPartnerSideB)
     target, neighbor = source.value(predicate=aml.hasInterface, object=side_a), source.value(predicate=aml.hasInterface, object=side_b)

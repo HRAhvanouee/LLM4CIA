@@ -41,7 +41,7 @@ from rdflib import Namespace, RDF, URIRef
 from llm4cia.agents import AgentTeam
 from llm4cia.changes import AASChangeRepository
 from llm4cia.config import Settings
-from llm4cia.graph import RDFLibGraphClient
+from llm4cia.graph import LEGACY_SCENARIO_DIRECTORY, RDFLibGraphClient
 from llm4cia.providers import ModelProviderRegistry
 from llm4cia.scope import ChangeScopeResolver
 from llm4cia.service import CIAService
@@ -50,6 +50,7 @@ from scripts.evaluation_budget import BudgetLedger, BudgetTransport, DenyAsyncTr
 
 DEFAULT_REQUEST = "Analyze all changes and their dependencies."
 AML = Namespace("https://w3id.org/hsu-aut/AutomationML#")
+LEGACY_ROOT_GRAPHS = {Path("AML.ttl"), Path("EC.ttl"), Path("KG_links.ttl")}
 
 
 class EvaluationInputError(ValueError):
@@ -147,7 +148,11 @@ def workspace_path(root: Path, value: str | Path) -> Path:
 def checked_source(root: Path, entry: dict[str, Any]) -> Path:
     if not isinstance(entry, dict) or not isinstance(entry.get("path"), str) or not re.fullmatch(r"[a-fA-F0-9]{64}", entry.get("sha256", "")):
         raise EvaluationInputError("Each source requires a path and SHA256.")
-    path = workspace_path(root, entry["path"])
+    source = Path(entry["path"])
+    path = workspace_path(root, source)
+    if not path.exists() and (source.parent == LEGACY_SCENARIO_DIRECTORY or source in LEGACY_ROOT_GRAPHS):
+        # Preserve the recorded manifest paths and resolve the current checkout layout.
+        path = workspace_path(root, Path("rdf") / source.name)
     if not path.is_file() or digest(path.read_bytes()) != entry["sha256"].lower():
         raise EvaluationInputError("A frozen source file is missing or has changed.")
     return path
@@ -303,8 +308,9 @@ def preflight(root: Path, case: dict[str, Any], support: list[dict[str, Any]], s
     if snapshot in paths or any(path.name == "EC.ttl" for path in paths):
         raise EvaluationInputError("A scenario snapshot must replace the original EC source.")
     paths.append(snapshot)
-    kwargs = {"skolemize_blank_nodes": skolemize} if skolemize is not None else {}
-    client = RDFLibGraphClient.from_files(paths, **kwargs)
+    public_ids = {path: workspace_path(root, entry["path"]).as_uri()
+                  for path, entry in zip(paths, [*support, case], strict=True)}
+    client = RDFLibGraphClient.from_files(paths, skolemize_blank_nodes=skolemize, public_ids=public_ids)
     repository = AASChangeRepository(client)
     list_uri = case.get("change_list_uri")
     records = repository.list_records(list_uri=list_uri)

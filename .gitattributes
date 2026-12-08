@@ -1,6 +1,6 @@
 # Preserve the original checkout bytes used by the evaluation hashes.
-/AML.ttl text eol=crlf
-/KG_links.ttl text eol=crlf
-"/RDF-based EC Senarios/*.ttl" text eol=crlf
+/rdf/AML.ttl text eol=crlf
+/rdf/KG_links.ttl text eol=crlf
+/rdf/EC[0-9][0-9].ttl text eol=crlf
 /evaluation/scenarios.json text eol=crlf
 /evaluation/development-source-review.json text eol=crlf
