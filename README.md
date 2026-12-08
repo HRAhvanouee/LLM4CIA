@@ -91,8 +91,7 @@ engineering accuracy.
 
 ## Architecture benchmark
 
-[Interactive results dashboard](https://darvishiyan.github.io/llm4cia-benchmark/) ·
-[Benchmark report (PDF)](docs/LLM4CIA-benchmark.pdf)
+[Interactive results dashboard](https://hrahvanouee.github.io/LLM4CIA/)
 
 The benchmark compares Direct LLM, Single agent, and Multi-agent workflows with
 and without access to the AutomationML knowledge graph. All six configurations
@@ -117,7 +116,7 @@ reference impacts.
 The [benchmark suite branch](https://github.com/HRAhvanouee/LLM4CIA/blob/benchmark/evaluation-suite/benchmark/README.md)
 contains the runner, scoring code, and report interface for the original
 10-scenario development experiments and the separate synthetic pilot. The
-dashboard and PDF report summarize the expanded 48-scenario benchmark.
+dashboard summarizes the expanded 48-scenario benchmark.
 
 ## Manuscript and contact
 
